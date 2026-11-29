@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'por-que-mi-negocio-no-aparece-en-google-maps',
   titulo: 'Por qué tu negocio no aparece en Google Maps',
-  tituloSeo: 'Por qué tu Negocio no Aparece en Google Maps | Panamá',
+  tituloSeo: 'Por qué tu Negocio no Aparece en Google Maps en Panamá',
   descripcion:
     'Descubre las razones reales por las que tu local en Panamá no sale en Google Maps y el paso a paso exacto para solucionarlo según las políticas de Google.',
   resumen:

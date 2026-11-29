@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'como-pedir-resenas-google-sin-penalizacion',
   titulo: 'Cómo pedir reseñas de Google sin que te penalicen',
-  tituloSeo: 'Cómo Pedir Reseñas de Google sin Penalización | starTAP',
+  tituloSeo: 'Cómo Pedir Reseñas de Google sin Penalización en Panamá',
   descripcion:
     'Pedir reseñas es legal; filtrarlas o pagarlas no. Conoce las políticas de Google, qué prácticas causan sanciones y cómo conseguirlas en tu negocio.',
   resumen:

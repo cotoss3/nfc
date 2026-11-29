@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'optimizar-ficha-google-negocio-panama',
   titulo: 'Cómo optimizar la ficha de Google de tu negocio en Panamá',
-  tituloSeo: 'Optimizar la Ficha de Google en Panamá | starTAP',
+  tituloSeo: 'Cómo Optimizar la Ficha de Google de tu Negocio en Panamá',
   descripcion:
     'Qué campos de tu ficha de Google mueven el mapa en Panamá: categoría, nombre, fotos y horario. Lo que dice la documentación oficial y lo que no arregla.',
   resumen:

@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'que-es-nfc-y-para-que-sirve-en-un-negocio',
   titulo: 'Qué es NFC y para qué sirve en un negocio',
-  tituloSeo: 'Qué es NFC y para qué Sirve en un Negocio | starTAP',
+  tituloSeo: 'Qué es NFC y para qué Sirve en un Negocio en Panamá',
   descripcion:
     'Qué es el chip NFC, cómo funciona sin batería y para qué sirve en un local: reseñas, wifi, menú y contacto. Los tres casos donde no responde y qué hacer.',
   resumen:

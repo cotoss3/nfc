@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'negocio-sin-local-google-maps-panama',
   titulo: 'Cómo poner en Google Maps un negocio que no tiene local',
-  tituloSeo: 'Google Maps para Negocios sin Local en Panamá | starTAP',
+  tituloSeo: 'Google Maps para Negocios sin Local Físico en Panamá',
   descripcion:
     'Negocio desde casa o a domicilio: cómo usar Google Maps para negocios en Panamá sin local físico, configurar la zona de servicio y evitar suspensiones.',
   resumen:

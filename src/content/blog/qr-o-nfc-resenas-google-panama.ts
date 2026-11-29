@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'qr-o-nfc-resenas-google-panama',
   titulo: '¿Código QR o NFC para pedir reseñas de Google en tu negocio?',
-  tituloSeo: '¿QR o NFC para Reseñas de Google? Guía Panamá | starTAP',
+  tituloSeo: '¿QR o NFC para Reseñas de Google? Guía y Placas en Panamá',
   descripcion:
     '¿Conviene más código QR o chip NFC para reseñas de Google en Panamá? Comparativa de velocidad, compatibilidad de celulares y ubicación en el local.',
   resumen:
@@ -137,6 +137,17 @@ Si atiendes en la ciudad y el cliente está a un brazo, la placa en el mostrador
 Si entregas a domicilio, el QR va impreso en la factura o en la bolsa, y la tarjeta de bolsillo va con quien entrega.
 
 ![Cliente con teléfono junto a la placa de mostrador starTAP con chip NFC y código QR en un comercio de Panamá](/blog/placa-nfc-qr-mostrador-cobro-panama.webp)
+
+## Precios y modelos híbridos disponibles en Panamá
+
+Para evitar perder reseñas por clientes con celulares sin NFC o con fundas metálicas gruesas, todos nuestros dispositivos combinan ambas tecnologías en un solo pago (sin mensualidades ni suscripciones):
+
+- **[Placa de Mostrador de Acrílico ($35.00)](/catalogo/placa-nfc-mostrador):** La más elegida para cajas de cobro, recepciones médicas, salones y mostradores en Panamá. Acrílico rígido de 3 mm con adhesivo industrial 3M incluido.
+- **[Stand de Mesa / Barra ($30.00)](/catalogo/stand-nfc-mesa):** Ideal para mesas de restaurantes, cafeterías o barras donde el cliente espera su pedido. Se mantiene en pie solo sin perforar ni pegar.
+- **[Tarjeta de Bolsillo ($20.00)](/catalogo/tarjeta-nfc-bolsillo):** Tamaño tarjeta de crédito para deliveries, técnicos a domicilio y atención personalizada.
+- **[Pack Trío Comercial ($50.00)](/catalogo/pack-trio-comercial):** Incluye Placa de Mostrador + Stand de Mesa + Tarjeta de Bolsillo con **envío gratis a todo Panamá**. Es el más rentable si tienes caja fija y atención en mesa o entregas.
+
+Puedes pedirlos listos y vinculados a tu ficha de Google Maps pagando por Yappy, tarjeta o transferencia con entrega en 24 a 48 horas en Ciudad de Panamá y envíos al interior por Uno Express o Servientrega.
 
 ## Lo que ninguno de los dos arregla
 

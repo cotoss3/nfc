@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'como-conseguir-100-resenas-google-maps',
   titulo: 'Cómo conseguir 100 reseñas reales en Google Maps sin rogarle al cliente',
-  tituloSeo: '100 Reseñas en Google Maps sin Rogar al Cliente | starTAP',
+  tituloSeo: '100 Reseñas en Google Maps sin Rogar al Cliente en Panamá',
   descripcion:
     'Por qué tus clientes no dejan reseñas, cuál es el momento exacto para pedirlas y el método paso a paso para llegar a 100 opiniones de forma natural.',
   resumen:
@@ -139,9 +139,11 @@ Google Business Profile te da un enlace directo que abre la ventana de puntuaci�
 Funciona bien si tu presupuesto es cero, aunque el papel se desgasta, no todos abren la cámara para escanear y a veces se ve improvisado.
 
 ### Opción 2: Dispositivo NFC de mostrador o tarjeta física
-Puedes instalar una [placa NFC para mostrador](/catalogo/placa-nfc-mostrador), colocar un [stand de mesa](/catalogo/stand-nfc-mesa) o equipar a tus meseros y repartidores con una [tarjeta NFC de bolsillo](/catalogo/tarjeta-nfc-bolsillo). Con las soluciones de [tarjetas NFC en Panamá](/) de starTAP, el cliente solo acerca su teléfono —igual a cuando paga con tarjeta contactless o Apple Pay— y se le abre automáticamente la pantalla de 5 estrellas de tu negocio en Google Maps.
+Puedes instalar una [placa NFC para mostrador ($35.00)](/catalogo/placa-nfc-mostrador), colocar un [stand de mesa ($30.00)](/catalogo/stand-nfc-mesa) o equipar a tus meseros y repartidores con una [tarjeta NFC de bolsillo ($20.00)](/catalogo/tarjeta-nfc-bolsillo). Con las soluciones de [tarjetas NFC en Panamá](/) de starTAP, el cliente solo acerca su teléfono —igual a cuando paga con tarjeta contactless o Apple Pay— y se le abre automáticamente la pantalla de 5 estrellas de tu negocio en Google Maps.
 
 Sin abrir cámara, sin escribir en el buscador y sin buscar links. Toca el stand, marca las 5 estrellas y listo. Tarda 8 segundos reloj.
+
+> 💡 **Para acelerar la meta:** El formato más usado por comercios en Panamá es el **[Pack Trío Comercial ($50.00 con envío gratis)](/catalogo/pack-trio-comercial)**, que incluye la Placa fija para tu caja de cobro, el Stand para el área de espera y la Tarjeta de bolsillo para el personal. Al cubrir los tres puntos de contacto simultáneamente, la meta de 100 reseñas se alcanza en menos de 4 semanas.
 
 ## La matemática para llegar a tus primeras 100 reseñas
 
