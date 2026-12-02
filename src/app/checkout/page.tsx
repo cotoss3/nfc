@@ -46,6 +46,7 @@ import { trackTikTok, itemsParaTikTok } from '@/lib/tiktokpixel';
 import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
 import TilopayCardForm, { type TilopayCardFormHandle } from '@/components/checkout/TilopayCardForm';
 import YappyButton from '@/components/checkout/YappyButton';
+import GoogleCustomerReviewsOptIn from '@/components/checkout/GoogleCustomerReviewsOptIn';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -444,12 +445,14 @@ export default function CheckoutPage() {
 
   const displayEmail =
     completedOrder?.email ||
+    completedOrder?.customer_email ||
     email ||
     (typeof window !== 'undefined' ? sessionStorage.getItem('current_user_email') || '' : '');
   const displayOrderId =
     completedOrder?.id ||
     (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('order') || '' : '');
   const displayMethod = completedOrder?.paymentMethod || paymentMethod;
+  const displayProvince = completedOrder?.shipping_province || province;
   const crossSellProducts = PRODUCTS.filter((p) => !p.isPack && p.type !== 'test').slice(0, 2);
 
   if (cart.length === 0 && !isSuccess) return null;
@@ -458,6 +461,11 @@ export default function CheckoutPage() {
     <div className="bg-brand-50 min-h-screen">
       {isSuccess ? (
         <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 space-y-8">
+          <GoogleCustomerReviewsOptIn
+            orderId={displayOrderId}
+            email={displayEmail}
+            province={displayProvince}
+          />
           {/* Main Success Hero Header */}
           <div className="bg-white border border-brand-200 rounded-2xl p-6 sm:p-10 shadow-sm text-center space-y-6">
             <div className="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center mx-auto text-accent-600 border-2 border-accent-200 shadow-inner">
