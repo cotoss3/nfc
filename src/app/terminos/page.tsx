@@ -5,8 +5,8 @@ import { Shield, FileText, ArrowLeft, Phone, Mail, Building } from 'lucide-react
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Términos y Condiciones de Uso | StarTAP Panamá',
-  description: 'Términos y condiciones legales de compra y uso de los dispositivos NFC y servicios de StarTAP en Panamá. Operado por KoreNet Cloud & Web.',
+  title: 'Términos y Condiciones de Uso',
+  description: 'Términos y condiciones legales de compra y uso de los dispositivos NFC de starTAP en Panamá. Operado por KoreNet Cloud & Web.',
   alternates: {
     canonical: `${BASE_URL}/terminos`,
   },

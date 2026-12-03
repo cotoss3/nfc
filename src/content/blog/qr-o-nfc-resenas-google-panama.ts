@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'qr-o-nfc-resenas-google-panama',
   titulo: '¿Código QR o NFC para pedir reseñas de Google en tu negocio?',
-  tituloSeo: '¿QR o NFC para Reseñas de Google? Guía y Placas en Panamá',
+  tituloSeo: '¿QR o NFC para Reseñas de Google en Panamá?',
   descripcion:
     '¿Conviene más código QR o chip NFC para reseñas de Google en Panamá? Comparativa de velocidad, compatibilidad de celulares y ubicación en el local.',
   resumen:

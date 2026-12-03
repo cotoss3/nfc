@@ -70,7 +70,7 @@ export default function RealTimeTracker() {
       try {
         const host = new URL(document.referrer).hostname;
         if (host.includes('google')) referrer = 'Google Search (SEO Organico)';
-        else if (host.includes('instagram')) referrer = 'Instagram Ads (@startap.pa)';
+        else if (host.includes('instagram')) referrer = 'Instagram Ads (@startap507)';
         else if (host.includes('facebook')) referrer = 'Facebook Ads';
         else referrer = host;
       } catch (e) {

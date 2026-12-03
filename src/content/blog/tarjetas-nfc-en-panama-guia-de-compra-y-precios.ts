@@ -3,9 +3,9 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'tarjetas-nfc-en-panama-guia-de-compra-y-precios',
   titulo: 'Tarjetas NFC en Panamá: Guía de Compra, Precios y Dónde Conseguirlas Sin Mensualidades',
-  tituloSeo: 'Tarjetas NFC en Panamá: Guía de Compra y Precios 2026',
+  tituloSeo: 'Tarjetas NFC en Panamá: Precios y Guía 2026',
   descripcion:
-    'Cuánto cuestan las tarjetas NFC en Panamá, cómo funcionan sin suscripciones mensuales y qué formato elegir (bolsillo o mostrador) para tu negocio. Precios reales desde $20.',
+    'Guía de compra de tarjetas NFC en Panamá 2026: precios reales desde $20 pago único, tipos de chip, compatibilidad iPhone/Android y envíos.',
   resumen:
     'Precios reales en el mercado panameño, tipos de chips, materiales y la trampa de las plataformas que cobran mensualidades por usar tu propia tarjeta.',
   fecha: '2026-11-25',

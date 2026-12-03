@@ -193,9 +193,10 @@ export default function Footer() {
               <li><Link href="/catalogo/stand-nfc-mesa" className="hover:text-white transition-colors">Stands NFC de Mesa</Link></li>
               <li><Link href="/catalogo/tarjeta-nfc-bolsillo" className="hover:text-white transition-colors">Tarjetas de Bolsillo</Link></li>
               <li><Link href="/catalogo/pack-trio-comercial" className="hover:text-white transition-colors">Pack Comercio (3 en 1)</Link></li>
+              <li><Link href="/tarjetas-de-presentacion-digitales-panama" className="text-sky-400 font-semibold hover:text-sky-300 transition-colors">Tarjetas Digitales NFC</Link></li>
               <li>
                 <Link href="/corporativo" className="text-amber-400 font-bold hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
-                  <span>Pedidos B2B al Mayor</span>
+                  <span>Artículos Promocionales NFC (B2B)</span>
                 </Link>
               </li>
               <li>

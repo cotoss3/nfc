@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'reclamar-ficha-google-mi-negocio-panama',
   titulo: 'Cómo reclamar la ficha de Google de tu negocio cuando ya existe',
-  tituloSeo: 'Cómo Reclamar la Ficha de Google de tu Negocio en Panamá',
+  tituloSeo: 'Cómo Reclamar tu Ficha de Google en Panamá',
   descripcion:
     'Tu negocio sale en Google Maps y no lo pusiste. Descubre cómo saber si tu ficha de Google en Panamá está sin reclamar y cómo tomar el control paso a paso.',
   resumen:

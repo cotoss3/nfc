@@ -12,15 +12,18 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const autor = getAutor(params.slug);
   if (!autor) return { title: 'Autor no encontrado' };
 
+  const shortDesc =
+    autor.bio.length > 152 ? `${autor.bio.slice(0, 149).trimEnd()}...` : autor.bio;
+
   return {
-    title: `${autor.nombre}, ${autor.cargo}`,
-    description: autor.bio,
+    title: `${autor.nombre} — SEO Local y NFC Panamá`,
+    description: shortDesc,
     alternates: { canonical: `/autor/${autor.slug}` },
     openGraph: {
       type: 'profile',
       url: `${BASE_URL}/autor/${autor.slug}`,
       title: `${autor.nombre} | starTAP`,
-      description: autor.bio,
+      description: shortDesc,
     },
   };
 }

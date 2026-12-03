@@ -5,8 +5,9 @@ import { Truck, Clock, ArrowLeft, ShieldCheck, MapPin, Package, CheckCircle2, Al
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Política de Envíos y Tiempos de Entrega | StarTAP Panamá',
-  description: 'Conoce los tiempos de configuración (24-48h), despacho y entrega de dispositivos NFC y QR en Ciudad de Panamá y Provincias por Uno Express y Servientrega.',
+  title: 'Envíos a Todo Panamá (24–48h) y Tarifas',
+  description:
+    'Envíos de dispositivos NFC en 24-48h a todo Panamá: $3.75 Panamá Centro, $6.50 Uno Express y $7.50 Servientrega. Envío gratis desde $50.',
   alternates: {
     canonical: `${BASE_URL}/envios`,
   },

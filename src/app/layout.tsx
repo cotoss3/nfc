@@ -14,11 +14,11 @@ import RealTimeTracker from '@/components/RealTimeTracker';
 export const metadata: Metadata = {
   metadataBase: new URL('https://startap.com.pa'),
   title: {
-    default: 'Tarjetas NFC Panamá y Placas de Reseñas Google | starTAP',
-    template: '%s | starTAP Panamá',
+    default: 'Tarjetas y Placas NFC en Panamá | Reseñas Google | starTAP',
+    template: '%s | starTAP',
   },
   description:
-    'Tarjetas de presentación digitales y placas NFC para reseñas de Google en Panamá. Hardware contactless sin mensualidades. Envíos 24-48h a todo Panamá.',
+    'Tarjetas NFC y placas de mostrador en Panamá desde $20. Multiplica tus reseñas de Google Maps sin mensualidades. Envío gratis desde $50.',
   keywords: [
     'tarjetas nfc panama',
     'tarjetas de presentacion digitales panama',

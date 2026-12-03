@@ -5,32 +5,35 @@ import { POSTS, AUTORES } from '@/lib/blog';
 
 const BASE_URL = 'https://startap.com.pa';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+// Fechas estables reales (evita falsos cambios de lastmod en cada rastreo de Googlebot)
+const LAST_SITE_UPDATE = new Date('2026-12-03T00:00:00Z');
+const LAST_LEGAL_UPDATE = new Date('2026-10-19T00:00:00Z');
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${BASE_URL}/catalogo`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE_URL}/corporativo`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${BASE_URL}/distribuidores`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/resenas-google`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE_URL}/envios`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/devoluciones`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${BASE_URL}/terminos`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE_URL}/privacidad`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 1 },
+    { url: `${BASE_URL}/catalogo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/tarjetas-de-presentacion-digitales-panama`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/resenas-google`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/corporativo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/distribuidores`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${BASE_URL}/envios`, lastModified: LAST_LEGAL_UPDATE, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/devoluciones`, lastModified: LAST_LEGAL_UPDATE, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${BASE_URL}/terminos`, lastModified: LAST_LEGAL_UPDATE, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/privacidad`, lastModified: LAST_LEGAL_UPDATE, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const industriaRoutes: MetadataRoute.Sitemap = INDUSTRIAS.map((i) => ({
     url: `${BASE_URL}/resenas-google/${i.slug}`,
-    lastModified: now,
+    lastModified: LAST_SITE_UPDATE,
     changeFrequency: 'weekly' as const,
-    priority: 0.95,
+    priority: 0.9,
   }));
 
   const productRoutes: MetadataRoute.Sitemap = PRODUCTS.map((p) => ({
     url: `${BASE_URL}/catalogo/${p.id}`,
-    lastModified: now,
+    lastModified: LAST_SITE_UPDATE,
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }));
@@ -44,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const autorRoutes: MetadataRoute.Sitemap = Object.keys(AUTORES).map((slug) => ({
     url: `${BASE_URL}/autor/${slug}`,
-    lastModified: now,
+    lastModified: LAST_SITE_UPDATE,
     changeFrequency: 'monthly' as const,
     priority: 0.5,
   }));

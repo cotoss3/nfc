@@ -51,7 +51,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'restaurantes',
     nombreSingular: 'restaurante',
     h1: 'Más reseñas y comentarios de Google para restaurantes en Panamá',
-    title: 'Comentarios y Reseñas de Google para Restaurantes en Panamá',
+    title: 'Reseñas de Google para Restaurantes en Panamá',
     description:
       'Más comentarios y reseñas de 5 estrellas para tu restaurante en Panamá. Stand NFC en la mesa: el cliente acerca el celular y deja su opinión.',
     intro:
@@ -170,7 +170,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'clínicas y consultorios',
     nombreSingular: 'clínica',
     h1: 'Más reseñas y comentarios de Google para clínicas y consultorios en Panamá',
-    title: 'Comentarios y Reseñas de Google para Clínicas en Panamá',
+    title: 'Reseñas de Google para Clínicas en Panamá',
     description:
       'Más comentarios y opiniones en Google para tu clínica o consultorio en Panamá. Placa NFC en recepción: el paciente deja su reseña al salir.',
     intro:
@@ -179,6 +179,73 @@ export const INDUSTRIAS: Industria[] = [
       'Un paciente satisfecho con la atención médica lo comenta con su familia, pero rara vez escribe una opinión en internet. En cambio, los comentarios negativos suelen llegar solos de quienes tuvieron algún reclamo puntual.',
     momento:
       'Al salir de la consulta, mientras espera la próxima cita o paga en recepción. Una placa NFC visible en el mostrador convierte la satisfacción del paciente en una opinión positiva.',
+    momentoDetalle: {
+      titulo: 'El Flujo de Recepción en Clínicas y Consultorios en Panamá',
+      subtitulo: 'En salud la confianza lo es todo. Solicitar la opinión con respeto y privacidad multiplica los comentarios positivos sin incomodar al paciente:',
+      pasos: [
+        {
+          paso: '1',
+          titulo: 'Validación de Atención en Consultorio',
+          descripcion: 'Al cerrar la consulta o limpieza dental, el especialista confirma que todas las dudas quedaron resueltas y entrega las indicaciones por escrito o WhatsApp.'
+        },
+        {
+          paso: '2',
+          titulo: 'Cierre en Mostrador de Recepción',
+          descripcion: 'Mientras el paciente agenda su control o cancela en recepción (Yappy o seguro), la asistente señala la Placa NFC acrílica fija en el escritorio.'
+        },
+        {
+          paso: '3',
+          titulo: 'Invitación Discreta de 1 Toque',
+          descripcion: '"Si quedó conforme con la atención de hoy, acercando su celular aquí nos ayuda a que más pacientes en Panamá encuentren el consultorio en Google". Sin pedir datos médicos.'
+        }
+      ]
+    },
+    manejoPreventivo: {
+      titulo: 'Protocolo Ético y Preventivo para Reseñas en Salud',
+      subtitulo: 'Cuidar la privacidad del paciente y la reputación médica evita reclamos públicos innecesarios:',
+      reglas: [
+        {
+          alerta: 'Nunca menciones diagnósticos ni tratamientos al responder',
+          explicacion: 'Por ética médica y Ley 81 de protección de datos en Panamá, toda respuesta pública en Google Maps debe ser cordial y general, invitando a continuar cualquier consulta por canal privado.'
+        },
+        {
+          alerta: 'No solicites reseña tras demoras largas en sala de espera',
+          explicacion: 'Si hubo retraso inusual o el paciente salió incómodo por un procedimiento doloroso, prioriza el seguimiento telefónico privado al día siguiente.'
+        },
+        {
+          alerta: 'Cero incentivos o descuentos por calificación',
+          explicacion: 'Ofrecer rebajas en limpiezas o consultas a cambio de 5 estrellas viola la política de Google y puede suspender la ficha de la clínica.'
+        }
+      ],
+      protocolo: 'Ante una queja de tiempo de espera o facturación, el coordinador de la clínica debe contactar al paciente ese mismo día para resolverlo y dejar una respuesta empática y breve en Google Maps.'
+    },
+    ubicacionVisual: {
+      titulo: 'Dónde Ubicar el Hardware NFC en tu Clínica',
+      subtitulo: 'Puntos discretos, higiénicos y de fácil limpieza en consultorios médicos, odontológicos y veterinarias:',
+      puntos: [
+        {
+          lugar: 'Mostrador Principal de Recepción',
+          dispositivo: 'Placa Acrílica Adhesiva 3mm',
+          razon: 'Pegada con adhesivo 3M frente al punto de cobro; se limpia con alcohol sin deteriorarse.'
+        },
+        {
+          lugar: 'Escritorio de cada Especialista',
+          dispositivo: 'Stand NFC Autoportante',
+          razon: 'Ideal si cada doctor gestiona su propia ficha de Google Business Profile dentro de una torre médica.'
+        },
+        {
+          lugar: 'Visitas a Domicilio / Terapias',
+          dispositivo: 'Tarjeta NFC de Bolsillo PVC',
+          razon: 'Para fisioterapeutas, enfermeros o veterinarios a domicilio que atienden fuera del local.'
+        }
+      ]
+    },
+    ctaDescriptivo: {
+      textoCatalogo: 'Ver Placa NFC para Recepción de Clínicas ($35)',
+      urlCatalogo: '/catalogo/placa-nfc-mostrador',
+      textoWhatsapp: 'Cotizar Placas NFC para Clínica o Consultorios por WhatsApp',
+      mensajeWhatsapp: 'Hola starTAP, tengo una clínica/consultorio en Panamá y quiero cotizar placas NFC para reseñas de Google.'
+    },
     beneficios: [
       'Apareces más arriba cuando los pacientes buscan tu especialidad médica en tu zona',
       'Balanceas los comentarios negativos con la opinión real de la mayoría de pacientes conformes',
@@ -222,7 +289,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'barberías y salones de belleza',
     nombreSingular: 'barbería',
     h1: 'Más reseñas y comentarios de Google para barberías y salones en Panamá',
-    title: 'Comentarios y Reseñas para Barberías y Salones en Panamá',
+    title: 'Reseñas Google para Barberías y Salones Panamá',
     description:
       'Más comentarios y opiniones en Google para tu barbería o salón en Panamá. Tarjeta o stand NFC: el cliente deja su reseña con un toque.',
     intro:
@@ -337,7 +404,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'talleres y mecánicas',
     nombreSingular: 'taller',
     h1: 'Más reseñas y comentarios de Google para talleres y mecánicas en Panamá',
-    title: 'Comentarios y Reseñas de Google para Talleres en Panamá',
+    title: 'Reseñas de Google para Talleres en Panamá',
     description:
       'Más comentarios y opiniones de confianza en Google para tu taller en Panamá. Placa NFC en mostrador: el cliente deja su reseña al retirar el auto.',
     intro:
@@ -346,6 +413,73 @@ export const INDUSTRIAS: Industria[] = [
       'La confianza que construyes reparando bien un motor se queda en el local si el cliente no publica su opinión. En Google, un taller sin comentarios recientes genera dudas frente a competidores con decenas de valoraciones.',
     momento:
       'Cuando el cliente recoge el auto reparado y confirma que todo quedó perfecto. Es el momento de mayor satisfacción para solicitar su reseña.',
+    momentoDetalle: {
+      titulo: 'El Momento Exacto en Talleres Automotrices en Panamá',
+      subtitulo: 'En mecánica y chapistería el cliente llega con incertidumbre y se va aliviado cuando su auto queda bien:',
+      pasos: [
+        {
+          paso: '1',
+          titulo: 'Entrega Transparente del Vehículo',
+          descripcion: 'El asesor o jefe de taller muestra el trabajo realizado, explica las piezas cambiadas y entrega la factura clara sin sorpresas en el precio.'
+        },
+        {
+          paso: '2',
+          titulo: 'Entrega de Llaves en Caja',
+          descripcion: 'Justo cuando el conductor recibe las llaves y realiza el pago en caja, la placa NFC está visible sobre el mostrador junto al punto de venta.'
+        },
+        {
+          paso: '3',
+          titulo: 'Solicitud Natural de Reseña',
+          descripcion: '"Si quedó contento con la reparación de su carro, acercando su teléfono aquí nos apoya con su comentario en Google Maps". Toma menos de 10 segundos.'
+        }
+      ]
+    },
+    manejoPreventivo: {
+      titulo: 'Cómo Blindar la Reputación de tu Taller en Google Maps',
+      subtitulo: 'El sector automotriz es sensible a malentendidos de tiempo y garantía. Aplica estas tres reglas:',
+      reglas: [
+        {
+          alerta: 'Confirma prueba de manejo antes de pedir opinión',
+          explicacion: 'En reparaciones de frenos, suspensión o aire acondicionado, valida con el cliente que el ruido o fallo desapareció por completo.'
+        },
+        {
+          alerta: 'Comunica atrasos de repuestos por adelantado',
+          explicacion: 'Casi todas las reseñas de 1 estrella en talleres de Panamá nacen por falta de comunicación cuando una pieza demora en llegar.'
+        },
+        {
+          alerta: 'Responde toda reseña mencionando el servicio',
+          explicacion: 'Agradecer la confianza en mantenimiento preventivo, diagnóstico o frenos refuerza las palabras clave locales de tu ficha en Google.'
+        }
+      ],
+      protocolo: 'Si un vehículo regresa por garantía, atiéndelo con prioridad el mismo día. Un cliente bien respaldado en garantía suele actualizar su comentario a 5 estrellas.'
+    },
+    ubicacionVisual: {
+      titulo: 'Ubicación Ideal del Hardware en tu Taller',
+      subtitulo: 'Materiales rígidos fáciles de limpiar que resisten el ritmo diario del taller:',
+      puntos: [
+        {
+          lugar: 'Mostrador de Caja y Entrega de Llaves',
+          dispositivo: 'Placa Acrílica Adhesiva 3mm',
+          razon: 'Adherida al mostrador o vidrio de oficina donde todo conductor firma la salida de su vehículo.'
+        },
+        {
+          lugar: 'Sala de Espera de Clientes',
+          dispositivo: 'Stand NFC Autoportante',
+          razon: 'Visible mientras el cliente espera alineamiento, cambio de aceite o lavado.'
+        },
+        {
+          lugar: 'Asesores de Servicio / Auxilio Vial',
+          dispositivo: 'Tarjeta NFC de Bolsillo PVC',
+          razon: 'Perfecta para grúas, cerrajería automotriz o técnicos de batería a domicilio en Panamá.'
+        }
+      ]
+    },
+    ctaDescriptivo: {
+      textoCatalogo: 'Comprar Placa NFC Resistente para Taller ($35)',
+      urlCatalogo: '/catalogo/placa-nfc-mostrador',
+      textoWhatsapp: 'Cotizar Dispositivos NFC para Taller por WhatsApp',
+      mensajeWhatsapp: 'Hola starTAP, tengo un taller mecánico/automotriz en Panamá y quiero dispositivos NFC para conseguir más reseñas en Google.'
+    },
     beneficios: [
       'Apareces en primeras posiciones cuando buscan "taller mecánico cerca de mí" o tu especialidad automotriz',
       'Los comentarios y opiniones de clientes dan la confianza que una foto del taller no puede transmitir',
@@ -389,7 +523,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'hoteles y hospedajes',
     nombreSingular: 'hotel',
     h1: 'Más reseñas y comentarios de Google para hoteles y hospedajes en Panamá',
-    title: 'Comentarios y Reseñas de Google para Hoteles en Panamá',
+    title: 'Reseñas de Google para Hoteles en Panamá',
     description:
       'Más comentarios y opiniones en Google para tu hotel, hostal o alquiler en Panamá. Stand NFC en recepción, con un toque y sin apps.',
     intro:
@@ -398,6 +532,73 @@ export const INDUSTRIAS: Industria[] = [
       'Los huéspedes que disfrutaron su estadía siguen su viaje sin dejar una opinión escrita. En cambio, quien tuvo una queja corre a publicar su molestia, dejando un promedio de comentarios distorsionado.',
     momento:
       'Al hacer el check-out en el mostrador principal, o dejando el dispositivo en la habitación junto a la tarjeta de bienvenida.',
+    momentoDetalle: {
+      titulo: 'Secuencia de Captación en Hoteles y Hospedajes de Panamá',
+      subtitulo: 'Aprovecha el check-out antes de que el huésped suba al taxi o regrese al aeropuerto:',
+      pasos: [
+        {
+          paso: '1',
+          titulo: 'Pregunta de Despedida en Recepción',
+          descripcion: 'Al recibir la llave o tarjeta de habitación, recepción consulta: "¿Cómo estuvo su estadía en Ciudad de Panamá / Boquete / Bocas?".'
+        },
+        {
+          paso: '2',
+          titulo: 'Stand NFC Visible en el Front Desk',
+          descripcion: 'Con el celular ya en mano para pedir Uber o revisar el vuelo, el huésped solo acerca el teléfono al Stand NFC sobre el mostrador.'
+        },
+        {
+          paso: '3',
+          titulo: 'Idioma Automático para Turistas',
+          descripcion: 'Google Maps abre el formulario en inglés, español, francés o portugués según el idioma del celular del viajero, eliminando barreras.'
+        }
+      ]
+    },
+    manejoPreventivo: {
+      titulo: 'Protege tu Calificación Hotelera en Temporada Alta',
+      subtitulo: 'Un promedio sobre 4.6 en Google Maps reduce tu dependencia de comisiones de OTAs:',
+      reglas: [
+        {
+          alerta: 'Detecta fallos en el primer día de estadía',
+          explicacion: 'Un mensaje corto de bienvenida por WhatsApp al primer día permite corregir aire acondicionado, Wi-Fi o limpieza antes del check-out.'
+        },
+        {
+          alerta: 'Evita usar Wi-Fi del hotel para reseñas masivas simultáneas',
+          explicacion: 'Cada huésped escanea desde su propio celular y su cuenta de Google personal, garantizando reseñas orgánicas verificadas.'
+        },
+        {
+          alerta: 'Responde en el idioma del viajero',
+          explicacion: 'Contestar reseñas en inglés o español dentro de 48 horas transmite hospitalidad profesional a futuros huéspedes.'
+        }
+      ],
+      protocolo: 'Para grupos corporativos o estadías largas, invita al coordinador del grupo a dejar su opinión al entregar el cierre de factura en recepción.'
+    },
+    ubicacionVisual: {
+      titulo: 'Puntos Clave para Colocar Stands NFC en tu Hospedaje',
+      subtitulo: 'Instalación limpia sin cables ni baterías, ideal para hoteles boutique, hostales y cabañas:',
+      puntos: [
+        {
+          lugar: 'Recepción / Front Desk',
+          dispositivo: 'Stand NFC Autoportante',
+          razon: 'Ubicación principal para el momento exacto del check-out de todos los huéspedes.'
+        },
+        {
+          lugar: 'Área de Desayuno o Lobby',
+          dispositivo: 'Placa Acrílica Adhesiva 3mm',
+          razon: 'Captura opiniones relajadas mientras el huésped toma café antes de salir.'
+        },
+        {
+          lugar: 'Mesa de Noche en Habitaciones o Cabañas',
+          dispositivo: 'Stand NFC por Habitación',
+          razon: 'Permite medir qué habitaciones o cabañas generan más escaneos desde el panel starTAP.'
+        }
+      ]
+    },
+    ctaDescriptivo: {
+      textoCatalogo: 'Ver Stand NFC de Recepción para Hoteles ($30)',
+      urlCatalogo: '/catalogo/stand-nfc-mesa',
+      textoWhatsapp: 'Cotizar Stands NFC para Hotel o Hostal por WhatsApp',
+      mensajeWhatsapp: 'Hola starTAP, administro un hotel/hospedaje en Panamá y quiero cotizar stands NFC para reseñas de Google.'
+    },
     beneficios: [
       'Subes en el mapa de hoteles de Google y en las búsquedas turísticas de tu zona en Panamá',
       'Compensas quejas aisladas con el volumen real de comentarios de huéspedes satisfechos',
@@ -441,7 +642,7 @@ export const INDUSTRIAS: Industria[] = [
     nombre: 'tiendas y comercios',
     nombreSingular: 'tienda',
     h1: 'Más reseñas y comentarios de Google para tiendas y comercios en Panamá',
-    title: 'Comentarios y Reseñas para Tiendas y Comercios en Panamá',
+    title: 'Reseñas Google para Tiendas y Comercios Panamá',
     description:
       'Más comentarios y reseñas en Google para tu tienda, minisúper o comercio en Panamá. Dispositivo NFC en la caja: opiniones al instante.',
     intro:
@@ -450,6 +651,73 @@ export const INDUSTRIAS: Industria[] = [
       'Atiendes a decenas de personas al día en tu mostrador, pero tu ficha de Google Maps se queda sin opiniones nuevas. Para Google, la falta de comentarios recientes hace que tu comercio pierda posiciones locales.',
     momento:
       'En la caja de cobro, mientras el cliente recibe su comprobante o empaca su compra. Son los diez segundos ideales para capturar su opinión.',
+    momentoDetalle: {
+      titulo: 'Cómo Capturar Reseñas en Caja sin Frenar la Fila',
+      subtitulo: 'En retail, boutiques, ferreterías y tiendas de tecnología, la velocidad en caja define la conversión:',
+      pasos: [
+        {
+          paso: '1',
+          titulo: 'Momento del Pago con Yappy o Tarjeta',
+          descripcion: 'El cliente ya tiene el celular desbloqueado en la mano para pagar por Yappy o revisar su comprobante digital.'
+        },
+        {
+          paso: '2',
+          titulo: 'Toque al Stand Junto al Punto de Venta',
+          descripcion: 'Mientras el cajero empaca el producto, invita brevemente: "Si encontró todo lo que buscaba, con acercar su celular aquí nos apoya en Google".'
+        },
+        {
+          paso: '3',
+          titulo: 'Reseña en 5 Segundos Antes de Salir',
+          descripcion: 'La ventana de 5 estrellas abre directo en su pantalla sin buscar el nombre del comercio ni escribir direcciones web.'
+        }
+      ]
+    },
+    manejoPreventivo: {
+      titulo: 'Buenas Prácticas para Comercios y Retail en Panamá',
+      subtitulo: 'Mantén un flujo constante y seguro de opiniones que te mantenga en el Local 3-Pack:',
+      reglas: [
+        {
+          alerta: 'Constancia semanal en lugar de picos artificiales',
+          explicacion: 'Recibir 5 a 10 opiniones reales cada semana posiciona mejor tu tienda que conseguir 50 en un solo día y pasar meses sin actividad.'
+        },
+        {
+          alerta: 'Combina reseñas en caja y en entregas a domicilio',
+          explicacion: 'Si vendes por Instagram o WhatsApp con delivery en Ciudad de Panamá, tu repartidor puede llevar una Tarjeta NFC de Bolsillo.'
+        },
+        {
+          alerta: 'Nunca ofrezcas rifas ni descuentos por reseñas',
+          explicacion: 'Google elimina reseñas incentivadas. Un trato amable y un mostrador con NFC visible bastan para duplicar tus opiniones cada mes.'
+        }
+      ],
+      protocolo: 'Configura tu ficha con horarios actualizados (incluyendo feriados panameños) y responde las reseñas mencionando tu ubicación y productos principales.'
+    },
+    ubicacionVisual: {
+      titulo: 'Distribución Recomendada en Tiendas y Locales Comerciales',
+      subtitulo: 'Aprovecha cada punto donde el cliente interactúa con tu equipo:',
+      puntos: [
+        {
+          lugar: 'Junto a la Caja Registradora / POS',
+          dispositivo: 'Stand NFC Autoportante',
+          razon: 'Máxima visibilidad al momento de cobrar; no requiere pegarse ni perforar el mostrador.'
+        },
+        {
+          lugar: 'Vitrina o Mostrador de Asesoría',
+          dispositivo: 'Placa Acrílica Adhesiva 3mm',
+          razon: 'Fija con adhesivo 3M para locales con alto tráfico diario en centros comerciales.'
+        },
+        {
+          lugar: 'Entregas a Domicilio / Ferias',
+          dispositivo: 'Tarjeta NFC de Bolsillo PVC',
+          razon: 'Ideal para vendedores de piso o mensajeros que entregan pedidos fuera del local.'
+        }
+      ]
+    },
+    ctaDescriptivo: {
+      textoCatalogo: 'Comprar Stand NFC para Caja Registradora ($30)',
+      urlCatalogo: '/catalogo/stand-nfc-mesa',
+      textoWhatsapp: 'Cotizar Pack para Tienda y Entregas por WhatsApp',
+      mensajeWhatsapp: 'Hola starTAP, tengo una tienda/comercio en Panamá y quiero dispositivos NFC para conseguir más reseñas en Google.'
+    },
     beneficios: [
       'Apareces en las búsquedas "cerca de mí" de tu corregimiento, centro comercial o avenida',
       'Comentarios y opiniones continuas le confirman a Google que tu comercio está activo y es popular',

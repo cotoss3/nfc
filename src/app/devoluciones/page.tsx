@@ -5,9 +5,9 @@ import { ArrowLeft, RotateCcw, Clock, ShieldCheck, CheckCircle2, AlertTriangle, 
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Política de Devoluciones y Reembolsos | starTAP Panamá',
+  title: 'Política de Devoluciones y Garantía',
   description:
-    'Conoce las condiciones, plazos de 7 días, tarifas de reposición de B/. 4 y proceso de reembolso de dispositivos NFC en starTAP Panamá.',
+    'Condiciones, plazo de 7 días, tarifa de reposición de B/. 4 y garantía de reemplazo de dispositivos NFC en starTAP Panamá.',
   alternates: {
     canonical: `${BASE_URL}/devoluciones`,
   },

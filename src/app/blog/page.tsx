@@ -4,7 +4,7 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import { BASE_URL, getPostsOrdenados, getAutor, formatearFecha } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog de SEO Local y Reseñas de Google en Panamá',
+  title: 'Blog de SEO Local y Reseñas Google en Panamá',
   description:
     'Guías para que tu negocio en Panamá salga en Google Maps: cómo pedir reseñas sin que te penalicen, por qué no apareces y cómo reclamar tu ficha.',
   alternates: { canonical: '/blog' },

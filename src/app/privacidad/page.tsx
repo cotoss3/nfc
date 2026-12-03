@@ -5,8 +5,8 @@ import { Shield, Lock, ArrowLeft, Mail, Phone, Building, CheckCircle2 } from 'lu
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidad y Protección de Datos | StarTAP Panamá',
-  description: 'Política de privacidad y tratamiento de datos personales de StarTAP Panamá conforme a la Ley 81 de 2019. Operado por KoreNet Cloud & Web.',
+  title: 'Política de Privacidad y Protección de Datos',
+  description: 'Política de privacidad y tratamiento de datos personales de starTAP Panamá conforme a la Ley 81 de 2019. Operado por KoreNet Cloud & Web.',
   alternates: {
     canonical: `${BASE_URL}/privacidad`,
   },

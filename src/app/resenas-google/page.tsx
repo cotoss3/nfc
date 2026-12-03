@@ -30,9 +30,9 @@ import { INDUSTRIAS } from '@/lib/industrias';
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Placas y Tarjetas de Reseñas Google Maps en Panamá | starTAP',
+  title: 'Reseñas Google Maps en Panamá con Placas NFC',
   description:
-    'Consigue más reseñas de 5 estrellas en Google Maps. Placas y stands acrílicos con chip NFC y código QR para tu mostrador en Panamá. Pago único sin mensualidades.',
+    'Consigue más reseñas de 5 estrellas en Google Maps en Panamá con placas y stands NFC. Soluciones por industria sin mensualidades. Envío 24-48h.',
   keywords: [
     'placas de reseñas google panamá',
     'tarjeta de reseña de google',

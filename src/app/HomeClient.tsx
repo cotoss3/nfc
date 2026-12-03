@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Testimonios from '@/components/Testimonios';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -30,7 +30,13 @@ import {
   ShoppingBag
 } from 'lucide-react';
 import { ProductConfig } from '@/config/products';
-import AutoConfigGuide from '@/components/AutoConfigGuide';
+
+const AutoConfigGuide = dynamic(() => import('@/components/AutoConfigGuide'), {
+  ssr: true,
+});
+const Testimonios = dynamic(() => import('@/components/Testimonios'), {
+  ssr: true,
+});
 
 interface HomeClientProps {
   initialProducts?: ProductConfig[];
@@ -230,12 +236,13 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
             <div className="aspect-square bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 relative">
               <Image
                 src="/images/startap_negocio_resenas.webp"
-                alt="Empresario usando placa NFC StarTAP para conseguir reseñas en Google Maps en Panamá"
-                title="Placas y Tarjetas NFC para Reseñas de Google en Panamá | StarTAP"
-                fill
+                alt="Empresario usando placa NFC starTAP para conseguir reseñas en Google Maps en Panamá"
+                title="Placas y Tarjetas NFC para Reseñas de Google en Panamá | starTAP"
+                width={640}
+                height={640}
                 priority
-                sizes="(max-width: 768px) 100vw, 480px"
-                className="object-cover"
+                sizes="(max-width: 768px) 92vw, 480px"
+                className="w-full h-full object-cover"
               />
             </div>
 
@@ -884,6 +891,88 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                   Leer artículo <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
+
+              <Link
+                href="/blog/que-es-nfc-y-para-que-sirve-en-un-negocio"
+                className="p-5 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/40 hover:bg-brand-50/20 transition group flex flex-col justify-between space-y-2"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase text-brand-700">Tecnología NFC</span>
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition">
+                    ¿Qué es NFC y para qué sirve en un negocio en Panamá?
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    Usos prácticos del chip contactless para reseñas, contacto digital y mostradores.
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-brand-700 inline-flex items-center gap-1 pt-2">
+                  Leer artículo <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/blog/tarjetas-nfc-en-panama-guia-de-compra-y-precios"
+                className="p-5 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/40 hover:bg-brand-50/20 transition group flex flex-col justify-between space-y-2"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase text-brand-700">Guía de Compra 2026</span>
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition">
+                    Tarjetas NFC en Panamá: precios reales y cómo elegir
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    Comparativa de formatos (tarjeta, placa y stand), compatibilidad y envíos locales.
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-brand-700 inline-flex items-center gap-1 pt-2">
+                  Leer artículo <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/blog/optimizar-ficha-google-negocio-panama"
+                className="p-5 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/40 hover:bg-brand-50/20 transition group flex flex-col justify-between space-y-2"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase text-brand-700">SEO Local Panamá</span>
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition">
+                    Cómo optimizar tu ficha de Google Business Profile en Panamá
+                  </h3>
+                  <p className="text-xs text-slate-600">
+                    Checklist paso a paso para escalar al Local 3-Pack en Google Maps.
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-brand-700 inline-flex items-center gap-1 pt-2">
+                  Leer artículo <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </div>
+
+            {/* Bloque GEO citable + enlaces directos a soluciones complementarias (rastreo SSR garantizado) */}
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
+              <p className="text-sm text-slate-700 leading-relaxed">
+                <strong className="text-slate-950">¿Cuánto cuesta un dispositivo NFC en Panamá?</strong>{' '}
+                En starTAP Panamá las tarjetas NFC cuestan <strong>$20</strong>, los stands de mesa{' '}
+                <strong>$30</strong>, las placas acrílicas de mostrador <strong>$35</strong> y el Pack Trío
+                Comercial <strong>$50 con envío gratis</strong>. Todos son de pago único sin mensualidades,
+                incluyen chip NFC + código QR y se entregan en 24–48 horas en todo el país.
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <Link href="/tarjetas-de-presentacion-digitales-panama" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
+                  Tarjetas de Presentación Digitales NFC
+                </Link>
+                <Link href="/corporativo" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
+                  Artículos Promocionales NFC con Logo
+                </Link>
+                <Link href="/catalogo/placa-nfc-instagram" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
+                  Placa NFC para Instagram ($35)
+                </Link>
+                <Link href="/catalogo/stand-nfc-instagram" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
+                  Stand NFC para Instagram ($30)
+                </Link>
+                <Link href="/catalogo/tarjeta-nfc-instagram" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
+                  Tarjeta NFC para Instagram ($20)
+                </Link>
+              </div>
             </div>
           </div>
 

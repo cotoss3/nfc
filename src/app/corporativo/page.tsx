@@ -3,24 +3,26 @@ import CorporativoClient from './CorporativoClient';
 
 const BASE_URL = 'https://startap.com.pa';
 
+// Reposicionado para atacar "articulos promocionales panama" (170/mes, KD 0) y
+// "tarjetas nfc personalizadas" eliminando "Planes Corporativos" / "posicionamiento móvil"
+// que en GSC traía tráfico irrelevante de planes de telefonía celular.
 export const metadata: Metadata = {
-  title: 'Planes Corporativos y Multi-Sucursal en Panamá | starTAP',
+  title: 'Artículos Promocionales NFC y Placas con Logo PA',
   description:
-    'Dispositivos NFC para reseñas de Google en varias sucursales, con precio por volumen y cada equipo configurado con la ficha de su local.',
+    'Artículos promocionales NFC, tarjetas personalizadas y placas con el logo de tu empresa en Panamá. Descuentos por volumen y despacho multi-sucursal.',
   keywords: [
-    'servicio seo local panama',
-    'top local business panama',
-    'posicionamiento movil en panama',
-    'posicionamiento tienda online en panama',
-    'planes corporativos nfc panama',
-    'seo local panama',
-    'marketing nfc empresas panama',
+    'articulos promocionales panama',
+    'articulos publicitarios panama',
+    'tarjetas nfc personalizadas panama',
+    'placas nfc con logo empresas panama',
+    'senaletica nfc corporativa panama',
+    'dispositivos nfc por volumen panama',
   ],
   alternates: { canonical: `${BASE_URL}/corporativo` },
   openGraph: {
-    title: 'Servicio de SEO Local & Planes Corporativos en Panamá | starTAP',
+    title: 'Artículos Promocionales NFC y Placas con Logo en Panamá | starTAP',
     description:
-      'Servicio de SEO Local, posicionamiento móvil y soluciones B2B multi-sucursal en Panamá. Convierte tus locales en Top Local Business en Google Maps.',
+      'Tarjetas NFC personalizadas, stands y placas con el logo de tu marca para empresas, eventos y franquicias en Panamá. Precios por volumen.',
     url: `${BASE_URL}/corporativo`,
     siteName: 'starTAP Panamá',
   },
@@ -30,12 +32,12 @@ export default function Page() {
   const corporateSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Planes Corporativos y Multi-Sucursal starTAP Panamá',
+    name: 'Artículos Promocionales NFC y Señalética Corporativa con Logo en Panamá',
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'Country', name: 'Panamá' },
     description:
-      'Solución empresarial para cadenas, franquicias y grupos comerciales en Panamá que buscan centralizar y escalar la captura de reseñas de Google Maps en múltiples sucursales.',
-    serviceType: 'Marketing SEO Local y Hardware NFC',
+      'Producción e impresión de artículos promocionales NFC personalizados con logo corporativo (tarjetas inteligentes, placas acrílicas y stands de mostrador) para empresas, eventos y cadenas multi-sucursal en Panamá.',
+    serviceType: 'Artículos Promocionales NFC y Hardware Personalizado B2B',
   };
 
   const breadcrumbSchema = {
@@ -51,7 +53,7 @@ export default function Page() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Corporativo & SEO Local B2B',
+        name: 'Corporativo y Artículos Promocionales NFC',
         item: `${BASE_URL}/corporativo`,
       },
     ],

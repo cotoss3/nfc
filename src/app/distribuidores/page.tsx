@@ -4,9 +4,9 @@ import DistribuidoresClient from './DistribuidoresClient';
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Distribuidores de Dispositivos NFC en Panamá | starTAP',
+  title: 'Distribuidores de Placas y Tarjetas NFC Panamá',
   description:
-    'Programa de distribuidores de dispositivos NFC para reseñas de Google. Para agencias, imprentas, consultores y empresas de punto de venta en Panamá.',
+    'Programa de distribuidores de dispositivos NFC en Panamá. Precios mayoristas para agencias, imprentas, consultores y revendedores.',
   keywords: [
     'distribuidores tarjetas nfc panama',
     'mayorista nfc panama',

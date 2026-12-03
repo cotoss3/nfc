@@ -28,37 +28,37 @@ export async function generateMetadata({
 
   const PRODUCT_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
     'placa-nfc-mostrador': {
-      title: 'Placa NFC para Reseñas Google Panamá | $35 starTAP',
-      description: 'Placa acrílica de mostrador con chip NFC y QR. Consigue reseñas de Google en tu caja o recepción. Pago único de $35. Envío a todo Panamá.',
+      title: 'Placa NFC Reseñas Google Panamá ($35 Pago Único)',
+      description: 'Placa acrílica NFC + QR para mostrador en Panamá. Consigue reseñas en Google Maps con 1 toque. Pago único $35 sin mensualidades. Envío 24-48h.',
     },
     'tarjeta-nfc-bolsillo': {
-      title: 'Tarjeta NFC en Panamá para Reseñas ($20) | starTAP',
-      description: 'Tarjeta inteligente con chip NFC y QR para pedir reseñas de Google al instante. Pago único de $20 sin mensualidad. Envío a todo Panamá en 24h.',
+      title: 'Tarjeta NFC en Panamá ($20) — Reseñas y Contacto',
+      description: 'Tarjeta inteligente NFC + QR en Panamá para reseñas de Google o contacto digital. Pago único de $20 sin mensualidad. Envío 24-48h a todo Panamá.',
     },
     'stand-nfc-mesa': {
-      title: 'Stand NFC para Reseñas Google Panamá | $30 starTAP',
-      description: 'Stand autoportante con NFC y QR para mesas y mostradores. Tus clientes califican en Google con 1 toque. $30 pago único. Envío a todo Panamá.',
+      title: 'Stand NFC de Mesa para Reseñas Google ($30)',
+      description: 'Stand autoportante NFC + QR para mesas y mostradores en Panamá. Tus clientes califican en Google con 1 toque. $30 pago único sin mensualidades.',
     },
     'pack-trio-comercial': {
-      title: 'Pack Trío NFC Reseñas Panamá | $50 Envío Gratis',
-      description: 'Incluye 1 Placa de mostrador y 2 Tarjetas de bolsillo NFC + QR. Ahorra $25. Pago único de $50 con envío gratis a todo Panamá.',
+      title: 'Pack Trío NFC Panamá ($50 Envío Gratis)',
+      description: '1 Placa NFC de mostrador + 2 Tarjetas de bolsillo NFC y QR. Ahorra $25. Pago único de $50 con envío gratis a todo Panamá.',
     },
     'placa-nfc-instagram': {
-      title: 'Placa NFC para Instagram Panamá | $35 starTAP',
-      description: 'Placa acrílica de mostrador con chip NFC y QR para Instagram. Consigue seguidores reales al instante en tu local. Pago único de $35. Envío a todo Panamá.',
+      title: 'Placa Instagram NFC para Seguidores ($35)',
+      description: 'Placa acrílica NFC + QR para ganar seguidores reales de Instagram en tu mostrador en Panamá. Pago único $35 sin mensualidades.',
     },
     'tarjeta-nfc-instagram': {
-      title: 'Tarjeta NFC para Instagram Panamá | $20 starTAP',
-      description: 'Tarjeta de PVC con chip NFC y QR para conseguir seguidores de Instagram en eventos y entregas. Pago único de $20 sin mensualidad. Envío a todo Panamá.',
+      title: 'Tarjeta Instagram NFC para Seguidores ($20)',
+      description: 'Tarjeta PVC NFC + QR para abrir tu perfil de Instagram al instante en eventos y entregas en Panamá. Pago único $20 sin mensualidades.',
     },
     'stand-nfc-instagram': {
-      title: 'Stand NFC para Instagram Panamá | $30 starTAP',
-      description: 'Stand autoportante con NFC y QR para mesas y mostradores. Tus clientes te siguen en Instagram con 1 toque. $30 pago único. Envíos a todo Panamá.',
+      title: 'Stand Instagram NFC para Seguidores ($30)',
+      description: 'Stand autoportante NFC + QR para mesas y cajas en Panamá. Tus clientes siguen tu cuenta de Instagram con 1 toque. $30 pago único.',
     },
   };
 
   const override = PRODUCT_SEO_OVERRIDES[product.id];
-  const metaTitle = override ? override.title : `${product.name} en Panamá | $${product.price} starTAP`.slice(0, 60);
+  const metaTitle = override ? override.title : `${product.name} ($${product.price})`.slice(0, 50);
   const metaDesc = override ? override.description : `${product.description} Pago único sin mensualidades. Envíos a todo Panamá.`.slice(0, 155);
 
   return {
@@ -170,6 +170,11 @@ export default function Page({ params }: { params: { id: string } }) {
             merchantReturnDays: 7,
             returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/ReturnShippingFees',
+            returnShippingFeesAmount: {
+              '@type': 'MonetaryAmount',
+              value: '3.75',
+              currency: 'USD',
+            },
             restockingFee: {
               '@type': 'MonetaryAmount',
               value: '4.00',

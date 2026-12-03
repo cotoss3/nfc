@@ -21,6 +21,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: 'https://startap.com.pa/sitemap.xml',
-    host: 'https://startap.com.pa',
   };
 }

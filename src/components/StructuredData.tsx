@@ -1,49 +1,24 @@
 const BASE_URL = 'https://startap.com.pa';
 
-// Negocio con ZONA DE SERVICIO: con cobertura en Ciudad de Panamá y envíos a todo Panamá.
+// Entidad unificada Organization + LocalBusiness (zona de servicio en todo Panamá).
+// Evita triplicación (Organization + ProfessionalService + LocalBusiness) y omite
+// aggregateRating auto-referencial global; las reseñas verificadas viven en los Product PDPs.
 const organizationSchema = {
-  '@type': 'Organization',
+  '@type': ['Organization', 'LocalBusiness'],
   '@id': `${BASE_URL}/#organization`,
   name: 'starTAP Panamá',
-  alternateName: ['starTAP', 'StarTAP', 'Star TAP'],
+  alternateName: ['starTAP', 'StarTAP'],
   url: BASE_URL,
-  logo: `${BASE_URL}/logos/Logo.webp`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${BASE_URL}/logos/Logo.webp`,
+  },
+  image: `${BASE_URL}/images/posicionamiento-seo-google-maps-panama-startap.webp`,
   description:
-    'Dispositivos NFC y códigos QR para que los negocios en Panamá multipliquen sus reseñas de Google Maps, sin mensualidades.',
+    'Dispositivos físicos NFC y códigos QR en Panamá (tarjetas de presentación digitales, placas acrílicas y stands) de pago único y sin mensualidades para multiplicar reseñas de Google Maps.',
   telephone: '+507 6483-9004',
   email: 'info@startap.com.pa',
-  areaServed: {
-    '@type': 'Country',
-    name: 'Panamá',
-  },
-  sameAs: [
-    'https://maps.app.goo.gl/MG3YyRykfUTvL4B79',
-    'https://www.datakorex.com',
-    'https://www.facebook.com/startap507',
-    'https://www.tiktok.com/@startap507',
-    'https://www.instagram.com/startap507',
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ciudad de Panamá',
-    addressRegion: 'Panamá',
-    addressCountry: 'PA',
-  },
-  parentOrganization: {
-    '@type': 'Organization',
-    name: 'DataKorex',
-    url: 'https://www.datakorex.com',
-  },
-};
-
-const serviceSchema = {
-  '@type': 'ProfessionalService',
-  '@id': `${BASE_URL}/#service`,
-  name: 'starTAP Panamá',
-  image: `${BASE_URL}/logos/Logo.webp`,
-  url: BASE_URL,
-  telephone: '+507 6483-9004',
-  priceRange: '$$',
+  priceRange: '$20 - $50',
   currenciesAccepted: 'USD',
   paymentAccepted: 'Yappy, Visa, Mastercard',
   address: {
@@ -53,6 +28,7 @@ const serviceSchema = {
     addressCountry: 'PA',
   },
   areaServed: [
+    { '@type': 'Country', name: 'Panamá' },
     { '@type': 'AdministrativeArea', name: 'Panamá' },
     { '@type': 'AdministrativeArea', name: 'Panamá Oeste' },
     { '@type': 'City', name: 'Ciudad de Panamá' },
@@ -63,7 +39,17 @@ const serviceSchema = {
     { '@type': 'City', name: 'David' },
   ],
   hasMap: 'https://maps.app.goo.gl/MG3YyRykfUTvL4B79',
-  parentOrganization: { '@id': `${BASE_URL}/#organization` },
+  sameAs: [
+    'https://maps.app.goo.gl/MG3YyRykfUTvL4B79',
+    'https://www.facebook.com/startap507',
+    'https://www.tiktok.com/@startap507',
+    'https://www.instagram.com/startap507',
+  ],
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'KoreNet Cloud & Web',
+    url: 'https://www.datakorex.com',
+  },
 };
 
 const websiteSchema = {
@@ -75,56 +61,9 @@ const websiteSchema = {
   publisher: { '@id': `${BASE_URL}/#organization` },
 };
 
-const storeSchema = {
-  '@type': 'LocalBusiness',
-  '@id': `${BASE_URL}/#store`,
-  name: 'starTAP Panamá',
-  alternateName: ['StarTAP', 'starTAP'],
-  url: BASE_URL,
-  logo: `${BASE_URL}/logos/Logo.webp`,
-  image: `${BASE_URL}/images/posicionamiento-seo-google-maps-panama-startap.webp`,
-  description:
-    'Venta de placas y tarjetas NFC contactless en Panamá para captar reseñas de Google Maps sin pagos mensuales ni suscripciones.',
-  telephone: '+507 6483-9004',
-  email: 'info@startap.com.pa',
-  priceRange: '$20.00 - $50.00',
-  currenciesAccepted: 'USD',
-  paymentAccepted: 'Yappy, Visa, Mastercard',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '6',
-    bestRating: '5',
-    worstRating: '1',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Panamá',
-  },
-  hasMap: 'https://maps.app.goo.gl/MG3YyRykfUTvL4B79',
-  sameAs: [
-    'https://maps.app.goo.gl/MG3YyRykfUTvL4B79',
-    'https://www.datakorex.com',
-    'https://www.facebook.com/startap507',
-    'https://www.tiktok.com/@startap507',
-    'https://www.instagram.com/startap507',
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ciudad de Panamá',
-    addressRegion: 'Panamá',
-    addressCountry: 'PA',
-  },
-};
-
 const unifiedGraphSchema = {
   '@context': 'https://schema.org',
-  '@graph': [
-    organizationSchema,
-    serviceSchema,
-    websiteSchema,
-    storeSchema,
-  ],
+  '@graph': [organizationSchema, websiteSchema],
 };
 
 export default function StructuredData() {
@@ -135,4 +74,3 @@ export default function StructuredData() {
     />
   );
 }
-

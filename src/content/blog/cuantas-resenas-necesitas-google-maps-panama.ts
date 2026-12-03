@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'cuantas-resenas-necesitas-google-maps-panama',
   titulo: 'Cuántas reseñas necesitas para salir primero en Google Maps en Panamá',
-  tituloSeo: 'Cuántas Reseñas Necesitas en Google Maps en Panamá',
+  tituloSeo: 'Cuántas Reseñas Necesitas en Google Maps Panamá',
   descripcion:
     'Descubre cuántas reseñas necesitas para superar a tu competencia en Google Maps en Panamá. Dispositivos NFC desde $20 y envío gratis sobre $49.99.',
   resumen:

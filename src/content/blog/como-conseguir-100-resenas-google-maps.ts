@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'como-conseguir-100-resenas-google-maps',
   titulo: 'Cómo conseguir 100 reseñas reales en Google Maps sin rogarle al cliente',
-  tituloSeo: '100 Reseñas en Google Maps sin Rogar al Cliente en Panamá',
+  tituloSeo: 'Cómo Conseguir 100 Reseñas en Google Maps Panamá',
   descripcion:
     'Por qué tus clientes no dejan reseñas, cuál es el momento exacto para pedirlas y el método paso a paso para llegar a 100 opiniones de forma natural.',
   resumen:

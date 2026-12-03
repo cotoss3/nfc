@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'ver-y-responder-resenas-de-tu-negocio-en-google',
   titulo: 'Cómo ver y responder las reseñas que le dejan a tu negocio en Google',
-  tituloSeo: 'Cómo Ver y Responder Reseñas de Google de tu Negocio en Panamá',
+  tituloSeo: 'Cómo Ver y Responder Reseñas de Google en Panamá',
   descripcion:
     'Aprende dónde ver las reseñas de tu negocio en Google Maps, cómo responderlas desde el celular y cómo denunciar opiniones falsas paso a paso.',
   resumen:

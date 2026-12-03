@@ -3,9 +3,9 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'placas-nfc-para-resenas-google-panama-guia-mostrador-precios',
   titulo: 'Placas NFC para Reseñas de Google en Panamá: Guía de Mostrador, Precios y Modelos de Acrílico (2026)',
-  tituloSeo: 'Placas NFC Reseñas Google Panamá: Guía, Precios y Modelos',
+  tituloSeo: 'Placas NFC Reseñas Google Panamá: Guía y Precios',
   descripcion:
-    'Guía comercial de placas y stands NFC para reseñas de Google en Panamá. Conoce precios ($30-$35), material de acrílico 3mm, adhesivo 3M y chips NTAG para tu mostrador.',
+    'Guía de placas NFC para reseñas de Google en Panamá: modelos de mostrador, precios desde $20 pago único, cómo funcionan y envíos 24-48h.',
   resumen:
     'Todo sobre las placas y stands NFC para conseguir reseñas de Google en mostradores y cajas en Panamá: materiales, precios desde $30, chip NTAG + QR y tiempos de entrega.',
   fecha: '2026-11-28',

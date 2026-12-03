@@ -3,7 +3,7 @@ import { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'responder-resenas-negativas-google-panama',
   titulo: 'Cómo responder a una reseña negativa en Google Maps en Panamá',
-  tituloSeo: 'Cómo Responder Reseñas Negativas en Google Maps en Panamá',
+  tituloSeo: 'Cómo Responder Reseñas Negativas en Google Maps',
   descripcion:
     'Aprende a responder malas reseñas en Google Maps en Panamá con plantillas reales. Protege tu ficha con pago único desde $20 y envío gratis sobre $49.99.',
   resumen:
