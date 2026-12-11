@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar, MessageCircle } from 'lucide-react';
 import { BASE_URL, getPostsOrdenados, getAutor, formatearFecha } from '@/lib/blog';
 
 export const metadata: Metadata = {
@@ -157,13 +157,24 @@ export default function BlogHub() {
             Tenemos guías separadas por tipo de negocio, con el momento exacto para pedir la
             reseña en cada caso.
           </p>
-          <Link
-            href="/resenas-google"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#01A6D2] hover:underline"
-          >
-            Ver las guías por industria
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <a
+              href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, estuve viendo el blog y quiero asesoría sobre placas NFC y reseñas en Google Maps para mi negocio.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Consultar por WhatsApp</span>
+            </a>
+            <Link
+              href="/resenas-google"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#01A6D2] hover:underline"
+            >
+              Ver las guías por industria
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
       </div>
     </>

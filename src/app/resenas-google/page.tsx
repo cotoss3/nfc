@@ -23,7 +23,8 @@ import {
   Globe,
   Search,
   Award,
-  HelpCircle
+  HelpCircle,
+  MessageCircle
 } from 'lucide-react';
 import { INDUSTRIAS } from '@/lib/industrias';
 
@@ -194,6 +195,25 @@ export default function ResenasGoogleHub() {
               <span className="bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-blue-400" /> Acorde a las Políticas de Google
               </span>
+            </div>
+
+            <div className="pt-3 flex flex-col sm:flex-row justify-center gap-3">
+              <a
+                href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, quiero asesoría para aumentar las reseñas en Google Maps de mi negocio.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-7 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-lg transition"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Asesoría Gratis por WhatsApp</span>
+              </a>
+              <Link
+                href="/catalogo"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-7 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-lg transition"
+              >
+                <span>Ver Catálogo NFC</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -551,6 +571,15 @@ export default function ResenasGoogleHub() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+              <a
+                href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, quiero equipar mi negocio con placas o stands NFC para reseñas de Google Maps.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-4 px-7 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-widest rounded-xl shadow-lg transition inline-flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Cotizar por WhatsApp</span>
+              </a>
               <Link
                 href="/catalogo"
                 className="py-4 px-8 bg-slate-950 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-widest rounded-xl shadow-lg transition text-center"

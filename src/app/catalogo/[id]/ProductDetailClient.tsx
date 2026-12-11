@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { dbLocal, Product } from '@/lib/db';
 import { getProductById as getCentralProductById } from '@/config/products';
 import { useCart } from '@/context/CartContext';
-import { ArrowLeft, Upload, Check, Zap, QrCode, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Upload, Check, Zap, QrCode, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin, CheckCircle2, MessageCircle } from 'lucide-react';
+import { track } from '@/lib/fbpixel';
+import { trackTikTok } from '@/lib/tiktokpixel';
 import ProductLanding from '@/components/landings/ProductLanding';
 import { getLandingCopy } from '@/lib/landings';
 import AutoConfigGuide from '@/components/AutoConfigGuide';
@@ -490,6 +492,23 @@ export default function ProductDetailClient({
                 )}
               </button>
             </div>
+
+            {/* Direct WhatsApp Order / Inquiry CTA */}
+            <a
+              href={`https://wa.me/50764839004?text=${encodeURIComponent(
+                `Hola starTAP Panamá, quiero pedir o consultar por:\n- Producto: ${product.name}\n- Cantidad: ${quantity}\n- Acabado: ${color}${businessName ? `\n- Negocio: ${businessName}` : ''}${hasCustomLogo ? '\n- Con logo personalizado' : ''}${hasQrCode ? '\n- Con código QR impreso' : ''}\n- Total estimado: $${totalPrice.toFixed(2)} USD`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                track('Contact', { method: 'whatsapp_product_detail', product: product.id });
+                trackTikTok('Contact', { method: 'whatsapp_product_detail', product: product.id });
+              }}
+              className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all"
+            >
+              <MessageCircle className="w-5 h-5" />
+              <span>Pedir o Consultar por WhatsApp</span>
+            </a>
           </form>
         </div>
       </div>
@@ -531,6 +550,27 @@ export default function ProductDetailClient({
                 <p className="leading-relaxed text-brand-700">{faq.a}</p>
               </div>
             ))}
+          </div>
+
+          {/* CTA WhatsApp después de FAQs */}
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-1 text-center sm:text-left">
+              <h3 className="text-base sm:text-lg font-black text-emerald-950 uppercase tracking-tight">
+                ¿Tienes dudas sobre {product.name}?
+              </h3>
+              <p className="text-xs sm:text-sm text-emerald-800">
+                Escríbenos por WhatsApp y te respondemos al instante sobre tiempos de entrega, logo o pago con Yappy.
+              </p>
+            </div>
+            <a
+              href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, tengo una consulta sobre ${product.name} ($${product.price.toFixed(2)} USD).`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition shrink-0"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Consultar por WhatsApp</span>
+            </a>
           </div>
 
           {/* Enlaces Internos Contextuales Estratégicos */}

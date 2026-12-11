@@ -204,10 +204,10 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shopify-btn-secondary text-center py-4 px-6 tracking-wider text-xs sm:text-sm uppercase font-bold rounded-xl border-2 border-slate-950 text-slate-950 hover:bg-slate-950 hover:text-white transition-all flex items-center justify-center gap-2 bg-white shadow-sm"
+                className="text-center py-4 px-6 tracking-wider text-xs sm:text-sm uppercase font-extrabold rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Pedir con Logo por WhatsApp</span>
+                <MessageSquare className="w-4 h-4 text-white flex-shrink-0" />
+                <span>Pedir por WhatsApp</span>
               </a>
             </div>
 
@@ -477,6 +477,16 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                           }`}
                         />
                       </button>
+                      <a
+                        href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, quiero pedir o consultar por: ${product.name} ($${product.price.toFixed(2)} USD).`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl transition flex items-center justify-center shrink-0 shadow-xs"
+                        title={`Pedir ${product.name} por WhatsApp`}
+                        aria-label={`Pedir ${product.name} por WhatsApp`}
+                      >
+                        <MessageSquare className="w-4 h-4" />
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -588,6 +598,15 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                   <ShoppingBag className="w-4 h-4" />
                   <span>Comprar Pack (${packPrice.toFixed(2)} USD)</span>
                 </button>
+                <a
+                  href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, quiero pedir el Pack Comercio Completo (1 Placa + 2 Tarjetas NFC) por $${packPrice.toFixed(2)} USD con envío gratis.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs uppercase px-5 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Pedir Pack por WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -1002,27 +1021,39 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shopify-btn-secondary py-4 px-8 uppercase font-bold tracking-wider text-xs inline-block rounded-xl border border-slate-700 text-white hover:bg-slate-800"
+              className="py-4 px-8 uppercase font-extrabold tracking-wider text-xs inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg transition"
             >
-              Consulta por WhatsApp
+              <MessageSquare className="w-4 h-4" />
+              <span>Escribir por WhatsApp</span>
             </a>
           </div>
         </div>
       </section>
 
       {/* 7. STICKY MOBILE BOTTOM FLOATING ACTION BAR */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950 text-white border-t border-slate-800 p-3 flex items-center justify-between shadow-2xl">
-        <div>
-          <div className="text-xs font-black text-amber-400 font-mono">Dispositivos desde $20</div>
-          <div className="text-[10px] text-slate-400 font-medium">Envío Panamá · Yappy & Tarjetas</div>
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950 text-white border-t border-slate-800 p-3 flex items-center justify-between gap-2 shadow-2xl">
+        <div className="min-w-0">
+          <div className="text-xs font-black text-amber-400 font-mono truncate">Desde $20 USD</div>
+          <div className="text-[10px] text-slate-400 font-medium truncate">Envío Panamá · Yappy</div>
         </div>
-        <a
-          href="#catalogo-home"
-          className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl uppercase tracking-wider flex items-center gap-1.5 shadow-md"
-        >
-          <ShoppingCart className="w-3.5 h-3.5" />
-          <span>Comprar</span>
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs px-3.5 py-2.5 rounded-xl uppercase tracking-wider flex items-center gap-1.5 shadow-md"
+          >
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href="#catalogo-home"
+            className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl uppercase tracking-wider flex items-center gap-1.5 shadow-md"
+          >
+            <ShoppingCart className="w-3.5 h-3.5" />
+            <span>Comprar</span>
+          </a>
+        </div>
       </div>
 
     </div>

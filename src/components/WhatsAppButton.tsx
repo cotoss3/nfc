@@ -5,15 +5,67 @@ import { track } from '@/lib/fbpixel';
 import { trackTikTok } from '@/lib/tiktokpixel';
 
 const WHATSAPP_NUMBER = '50764839004';
-const HELP_MESSAGE = 'Hola starTAP Panamá, estoy en la web y necesito ayuda con sus productos.';
+
+function getContextualMessage(pathname: string): { message: string; label: string } {
+  if (pathname.startsWith('/checkout')) {
+    return {
+      message: 'Hola starTAP Panamá, estoy en el checkout y necesito ayuda para completar mi pedido.',
+      label: '¿Ayuda con tu pago?',
+    };
+  }
+  if (pathname.startsWith('/cart')) {
+    return {
+      message: 'Hola starTAP Panamá, tengo una consulta sobre los productos en mi carrito.',
+      label: '¿Dudas con tu carrito?',
+    };
+  }
+  if (pathname.startsWith('/catalogo/')) {
+    return {
+      message: 'Hola starTAP Panamá, estoy viendo un dispositivo en el catálogo y quiero cotizarlo o pedirlo por WhatsApp.',
+      label: '¿Quieres pedirlo por WhatsApp?',
+    };
+  }
+  if (pathname.startsWith('/catalogo')) {
+    return {
+      message: 'Hola starTAP Panamá, estoy viendo el catálogo y me gustaría asesoría para elegir el mejor dispositivo NFC.',
+      label: '¿Te ayudo a elegir?',
+    };
+  }
+  if (pathname.startsWith('/corporativo')) {
+    return {
+      message: 'Hola starTAP Panamá, quiero cotizar dispositivos NFC corporativos con logo para mi empresa.',
+      label: 'Cotizar para empresas',
+    };
+  }
+  if (pathname.startsWith('/distribuidores')) {
+    return {
+      message: 'Hola starTAP Panamá, me interesa información sobre el programa de distribuidores mayoristas.',
+      label: 'Hablar sobre distribución',
+    };
+  }
+  if (pathname.startsWith('/blog')) {
+    return {
+      message: 'Hola starTAP Panamá, leí un artículo en su blog y quiero información sobre placas y tarjetas NFC para mi negocio.',
+      label: '¿Te asesoramos por WhatsApp?',
+    };
+  }
+  if (pathname.startsWith('/resenas-google')) {
+    return {
+      message: 'Hola starTAP Panamá, quiero aumentar las reseñas en Google Maps de mi negocio con sus dispositivos NFC.',
+      label: 'Cotizar para mi negocio',
+    };
+  }
+  return {
+    message: 'Hola starTAP Panamá, estoy en la web y quiero información para pedir dispositivos NFC para mi negocio.',
+    label: '¿Necesitas ayuda? Escríbenos',
+  };
+}
 
 export default function WhatsAppButton() {
   const pathname = usePathname() || '';
 
-  // Excluir áreas solicitadas: carrito, checkout, admin (master-control) y panel de tarjeta (dashboard)
+  // Excluir únicamente áreas internas/administrativas y redirecciones NFC
   const isExcluded =
-    pathname.startsWith('/cart') ||
-    pathname.startsWith('/checkout') ||
     pathname.startsWith('/master-control') ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/r/');
@@ -22,27 +74,29 @@ export default function WhatsAppButton() {
     return null;
   }
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(HELP_MESSAGE)}`;
+  const { message, label } = getContextualMessage(pathname);
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   const handleClick = () => {
     track('Contact', { method: 'whatsapp_floating_button', page: pathname });
     trackTikTok('Contact', { method: 'whatsapp_floating_button', page: pathname });
   };
 
-  const isProductPage = pathname.startsWith('/catalogo/') || pathname.startsWith('/shop/');
-
   return (
-    <aside aria-label="Atención por WhatsApp" className={`fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex items-center group ${isProductPage ? 'hidden md:flex' : ''}`}>
+    <aside
+      aria-label="Atención por WhatsApp"
+      className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 flex items-center group"
+    >
       {/* Tooltip / Píldora de ayuda en pantallas medianas y grandes */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="hidden md:flex items-center mr-3 px-3.5 py-1.5 bg-white/95 backdrop-blur-sm text-slate-800 text-xs font-semibold rounded-full shadow-lg border border-slate-200/80 hover:border-emerald-300 hover:text-emerald-700 transition-all duration-200"
+        className="hidden md:flex items-center mr-3 px-3.5 py-2 bg-white/95 backdrop-blur-sm text-slate-800 text-xs font-bold rounded-full shadow-lg border border-emerald-200 hover:border-emerald-400 hover:text-emerald-700 transition-all duration-200"
       >
         <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" />
-        ¿Necesitas ayuda? Escríbenos
+        {label}
       </a>
 
       {/* Botón flotante principal de WhatsApp */}

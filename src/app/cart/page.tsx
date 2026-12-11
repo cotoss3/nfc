@@ -118,14 +118,23 @@ export default function CartPage() {
               Aún no has agregado placas o tarjetas inteligentes NFC a tu pedido. Explora nuestro catálogo y empieza a capturar reseñas para tu negocio.
             </p>
           </div>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/catalogo"
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all"
             >
               <span>Explorar Catálogo</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola starTAP Panamá, necesito ayuda para elegir un dispositivo NFC para mi negocio.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Escribir por WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>

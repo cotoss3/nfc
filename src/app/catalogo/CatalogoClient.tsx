@@ -82,6 +82,18 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
               <Zap className="w-4 h-4 text-brand-600" /> Lectura Instantánea en 2 Segundos
             </span>
           </div>
+
+          <div className="pt-3 flex justify-center">
+            <a
+              href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, estoy en el catálogo y necesito asesoría para elegir el mejor dispositivo NFC para mi negocio.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>¿Dudas o quieres tu logo? Escríbenos por WhatsApp</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -310,10 +322,11 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       href={getWhatsAppLink(product.name)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 p-3 rounded-xl transition-all"
-                      title="Consultar por WhatsApp"
+                      className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase px-3.5 py-3 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-xs shrink-0"
+                      title="Pedir por WhatsApp"
                     >
-                      <MessageCircle className="w-4 h-4 text-emerald-600" />
+                      <MessageCircle className="w-4 h-4 text-white" />
+                      <span>WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -362,6 +375,30 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
         </section>
 
         <Testimonios titulo="Lo que dicen los negocios que ya lo tienen" />
+
+        {/* Banner Final CTA WhatsApp en Catálogo */}
+        <section className="bg-slate-950 text-white rounded-3xl p-7 sm:p-10 shadow-xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center md:text-left max-w-xl">
+            <span className="inline-block text-[11px] font-black uppercase tracking-widest text-emerald-400">
+              Atención Directa en Panamá
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+              ¿Prefieres pedir directo por WhatsApp o cotizar con tu logo?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Escríbenos y te ayudamos a elegir el formato ideal para tu mostrador, mesas o equipo de ventas. Pago por Yappy o tarjeta y entrega en 24-48h.
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, vi el catálogo y quiero hacer un pedido o cotizar dispositivos NFC por WhatsApp.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-xl shadow-lg transition-all shrink-0"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>Escribir por WhatsApp</span>
+          </a>
+        </section>
 
       </div>
     </div>

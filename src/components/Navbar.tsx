@@ -4,7 +4,13 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { ShoppingBag, Menu, X, Shield, LayoutDashboard } from 'lucide-react';
+import { ShoppingBag, Menu, X, Shield, LayoutDashboard, MessageCircle } from 'lucide-react';
+import { track } from '@/lib/fbpixel';
+import { trackTikTok } from '@/lib/tiktokpixel';
+
+const NAVBAR_WHATSAPP_URL =
+  'https://wa.me/50764839004?text=' +
+  encodeURIComponent('Hola starTAP Panamá, estoy en la web y me gustaría información sobre las placas y tarjetas NFC.');
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -60,7 +66,22 @@ export default function Navbar() {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            {/* WhatsApp Direct CTA */}
+            <a
+              href={NAVBAR_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                track('Contact', { method: 'whatsapp_navbar', page: pathname || '/' });
+                trackTikTok('Contact', { method: 'whatsapp_navbar', page: pathname || '/' });
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-xs"
+              aria-label="Escribir por WhatsApp a starTAP Panamá"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden xs:inline sm:inline">WhatsApp</span>
+            </a>
             {/* Activar / Gestionar TAP */}
             <Link
               href="/dashboard"
@@ -139,7 +160,21 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <div className="pt-2 border-t border-brand-100 mt-2">
+          <div className="pt-2 border-t border-brand-100 mt-2 space-y-2">
+            <a
+              href={NAVBAR_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setIsOpen(false);
+                track('Contact', { method: 'whatsapp_navbar_mobile', page: pathname || '/' });
+                trackTikTok('Contact', { method: 'whatsapp_navbar_mobile', page: pathname || '/' });
+              }}
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-extrabold tracking-wide uppercase text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors shadow-xs"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Escribir por WhatsApp</span>
+            </a>
             <Link
               href="/dashboard"
               onClick={() => setIsOpen(false)}

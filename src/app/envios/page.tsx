@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Truck, Clock, ArrowLeft, ShieldCheck, MapPin, Package, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Truck, Clock, ArrowLeft, ShieldCheck, MapPin, Package, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
 
 const BASE_URL = 'https://startap.com.pa';
 
@@ -154,6 +154,17 @@ export default function EnviosPage() {
             <p className="text-xs bg-amber-50 p-4 rounded-xl border border-amber-200 text-amber-950 font-medium">
               Si requieres alguna indicación especial para tu envío o necesitas coordinar el retiro en una sucursal específica de Uno Express, comunícate directamente con nuestro equipo al WhatsApp +507 6483-9004 antes del despacho.
             </p>
+            <div className="pt-2">
+              <a
+                href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, tengo una consulta sobre los envíos y tiempos de entrega.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Consultar Envío por WhatsApp</span>
+              </a>
+            </div>
           </section>
 
         </div>

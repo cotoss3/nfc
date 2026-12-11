@@ -293,6 +293,27 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
 
               {post.herramienta === 'diagnostico-ficha' && <DiagnosticoFicha />}
 
+              {/* Inline WhatsApp CTA Banner (visible on mobile & desktop before FAQs) */}
+              <div className="not-prose my-10 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-sm sm:text-base font-black text-emerald-950">
+                    ¿Quieres implementar esto en tu negocio en Panamá?
+                  </p>
+                  <p className="text-xs sm:text-sm text-emerald-800">
+                    Escríbenos por WhatsApp y te asesoramos sin compromiso sobre placas, stands o tarjetas NFC.
+                  </p>
+                </div>
+                <a
+                  href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, leí el artículo "${post.titulo}" y quiero cotizar dispositivos NFC para mi negocio.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition shrink-0"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>Escribir por WhatsApp</span>
+                </a>
+              </div>
+
               {/* FAQs */}
               {post.faqs.length > 0 && (
                 <section className="mt-16 pt-10 border-t border-brand-200" aria-labelledby="faq">
@@ -335,7 +356,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                         href="https://wa.me/50764839004?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20tarjetas%20NFC%20en%20el%20blog%20de%20starTAP%20y%20quiero%20cotizar%20dispositivos%20para%20mi%20negocio."
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 font-bold transition text-white shadow-md hover:shadow-lg"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] font-bold transition text-white shadow-md hover:shadow-lg"
                       >
                         <MessageCircle className="w-5 h-5" aria-hidden="true" />
                         Cotizar por WhatsApp
@@ -360,7 +381,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                         href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 font-bold transition text-white shadow-md hover:shadow-lg"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] font-bold transition text-white shadow-md hover:shadow-lg"
                       >
                         <MessageCircle className="w-5 h-5" aria-hidden="true" />
                         Escríbenos por WhatsApp
@@ -480,7 +501,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-bold text-xs transition shadow-xs"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs transition shadow-xs"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Consultar por WhatsApp

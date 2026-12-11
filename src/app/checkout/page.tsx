@@ -1245,6 +1245,19 @@ export default function CheckoutPage() {
                     <Link href="/terminos" className="underline hover:text-slate-600">Términos y Condiciones</Link> y{' '}
                     <Link href="/privacidad" className="underline hover:text-slate-600">Política de Privacidad</Link>.
                   </div>
+
+                  {/* Mobile / Direct WhatsApp Fallback inside Checkout Form */}
+                  <div className="lg:hidden pt-3 border-t border-slate-100">
+                    <a
+                      href={generateCheckoutWhatsAppMessage()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>¿Dudas o prefieres pedir por WhatsApp?</span>
+                    </a>
+                  </div>
                 </form>
               </div>
 
@@ -1392,6 +1405,17 @@ export default function CheckoutPage() {
                       <li>• Soporte personalizado por WhatsApp en Panamá.</li>
                     </ul>
                   </div>
+
+                  {/* Direct WhatsApp Checkout Assistance */}
+                  <a
+                    href={generateCheckoutWhatsAppMessage()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-extrabold uppercase tracking-wider shadow-md transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>¿Prefieres pedir por WhatsApp?</span>
+                  </a>
                 </div>
               </div>
 

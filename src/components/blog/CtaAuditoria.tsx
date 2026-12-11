@@ -74,7 +74,7 @@ export default function CtaAuditoria() {
           href={WHATSAPP_REVISION}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-bold text-sm transition shadow-xs hover:shadow-md"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm transition shadow-xs hover:shadow-md"
         >
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
           Escribir por WhatsApp
