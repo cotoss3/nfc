@@ -6,17 +6,17 @@ const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Tarjetas y Placas NFC en Panamá | Reseñas Google | starTAP',
+    absolute: 'Tarjetas y Placas NFC en Panamá | Sin Mensualidad | starTAP',
   },
   description:
-    'Tarjetas NFC y placas de mostrador en Panamá desde $20. Multiplica tus reseñas de Google Maps sin mensualidades. Envío gratis desde $50.',
+    'Placas de mostrador, stands y tarjetas NFC + QR en Panamá desde $20. Multiplica tus reseñas en Google Maps en 1 toque. Pago con Yappy y envío a todo el país.',
   alternates: {
     canonical: `${BASE_URL}/`,
   },
   openGraph: {
-    title: 'Tarjetas y Placas NFC en Panamá | Reseñas Google | starTAP',
+    title: 'Tarjetas y Placas NFC en Panamá | Sin Mensualidad | starTAP',
     description:
-      'Tarjetas NFC y placas de mostrador en Panamá desde $20. Multiplica tus reseñas de Google Maps sin mensualidades. Envío gratis desde $50.',
+      'Placas de mostrador, stands y tarjetas NFC + QR en Panamá desde $20. Multiplica tus reseñas en Google Maps en 1 toque. Pago con Yappy y envío a todo el país.',
     url: `${BASE_URL}/`,
     siteName: 'starTAP Panamá',
     images: [

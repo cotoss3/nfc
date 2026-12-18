@@ -6,16 +6,18 @@ import CatalogoClient from './CatalogoClient';
 const BASE_URL = 'https://startap.com.pa';
 
 export const metadata: Metadata = {
-  title: 'Comprar Dispositivos NFC en Panamá (Desde $20)',
+  title: {
+    absolute: 'NFC Panamá: Tarjetas, Placas y Stands Desde $20 | starTAP',
+  },
   description:
-    'Compra tarjetas, placas acrílicas y stands NFC en Panamá desde $20. Pago único sin mensualidades y envío gratis desde $50 a todo el país.',
+    'Compra tarjetas NFC, placas acrílicas y stands en Panamá desde $20. Para reseñas de Google e Instagram. Pago único sin mensualidades y envío en 24-48h.',
   alternates: {
     canonical: `${BASE_URL}/catalogo`,
   },
   openGraph: {
-    title: 'Comprar Dispositivos NFC en Panamá (Desde $20) | starTAP',
+    title: 'NFC Panamá: Tarjetas, Placas y Stands Desde $20 | starTAP',
     description:
-      'Catálogo oficial de placas, stands y tarjetas NFC + QR en Panamá. Pago único sin suscripciones y envío gratis desde $50.',
+      'Compra tarjetas NFC, placas acrílicas y stands en Panamá desde $20. Para reseñas de Google e Instagram. Pago único sin mensualidades y envío en 24-48h.',
     url: `${BASE_URL}/catalogo`,
     siteName: 'starTAP Panamá',
     locale: 'es_PA',
@@ -32,7 +34,7 @@ export default async function CatalogoPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': `${BASE_URL}/catalogo#collection`,
-    name: 'Catálogo de Dispositivos NFC y QR en Panamá — starTAP',
+    name: 'NFC Panamá: Catálogo de Tarjetas, Placas y Stands NFC + QR — starTAP',
     url: `${BASE_URL}/catalogo`,
     description:
       'Placas acrílicas de mostrador, tarjetas NFC de bolsillo y stands autoportantes para reseñas de Google Maps e Instagram en Panamá.',

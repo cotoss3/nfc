@@ -976,6 +976,9 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                 incluyen chip NFC + código QR y se entregan en 24–48 horas en todo el país.
               </p>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <Link href="/catalogo" className="px-3 py-1.5 rounded-lg bg-slate-950 text-white border border-slate-950 hover:bg-slate-800 transition">
+                  Catálogo NFC Panamá (Desde $20)
+                </Link>
                 <Link href="/tarjetas-de-presentacion-digitales-panama" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
                   Tarjetas de Presentación Digitales NFC
                 </Link>

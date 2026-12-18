@@ -64,7 +64,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 uppercase tracking-tight">
-            Catálogo de Dispositivos NFC & QR
+            NFC Panamá: Tarjetas, Placas y Stands NFC + QR
           </h1>
 
           <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
