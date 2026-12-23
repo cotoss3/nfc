@@ -32,6 +32,7 @@ export default function Navbar() {
     { name: 'Inicio', href: '/' },
     { name: 'Catálogo', href: '/catalogo' },
     { name: 'Por Industria', href: '/resenas-google' },
+    { name: 'Calculadora', href: '/calculadora-resenas-google' },
     { name: 'Distribuidores', href: '/distribuidores' },
     { name: 'Corporativo', href: '/corporativo' },
     { name: 'Blog', href: '/blog' },

@@ -226,6 +226,7 @@ export default function Footer() {
           <div className="space-y-3">
             <h3 className="text-white font-bold text-xs uppercase tracking-wider">Información</h3>
             <ul className="space-y-2 text-xs">
+              <li><Link href="/calculadora-resenas-google" className="text-amber-300 font-semibold hover:text-white transition-colors">Calculadora de Reseñas (Gratis)</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog y Guías Google Maps</Link></li>
               <li><Link href="/blog/reclamar-ficha-google-mi-negocio-panama" className="hover:text-white transition-colors">Reclamar Ficha de Google</Link></li>
               <li><Link href="/blog/ver-y-responder-resenas-de-tu-negocio-en-google" className="hover:text-white transition-colors">Ver y Responder Reseñas</Link></li>

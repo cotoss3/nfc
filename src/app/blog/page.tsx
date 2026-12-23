@@ -168,6 +168,13 @@ export default function BlogHub() {
               <span>Consultar por WhatsApp</span>
             </a>
             <Link
+              href="/calculadora-resenas-google"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-400 font-extrabold text-xs uppercase tracking-wider shadow-sm transition"
+            >
+              <span>Calculadora de Reseñas</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Link
               href="/resenas-google"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#01A6D2] hover:underline"
             >

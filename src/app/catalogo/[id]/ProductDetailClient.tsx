@@ -578,6 +578,12 @@ export default function ProductDetailClient({
             <p className="font-semibold text-slate-900">
               💡 Descubre la gama completa de <Link href="/" className="text-brand-950 underline font-bold hover:text-amber-600">tarjetas NFC en Panamá</Link> y placas de reseñas de starTAP.
             </p>
+            <p>
+              🧮 ¿Quieres saber cuántas reseñas de 5 estrellas te faltan para subir tu nota en Google Maps? Prueba gratis nuestra{' '}
+              <Link href="/calculadora-resenas-google" className="text-brand-950 underline font-bold hover:text-amber-600">
+                Calculadora de Reseñas de Google
+              </Link>.
+            </p>
             {product.id === 'tarjeta-nfc-bolsillo' ? (
               <p>
                 ¿También cuentas con un punto de cobro fijo o mostrador de recepción? Revisa nuestra <Link href="/catalogo/placa-nfc-mostrador" className="text-brand-950 underline font-bold hover:text-amber-600">placa NFC para mostrador</Link> en acrílico de 3mm con adhesivo industrial 3M para captar opiniones antes de que el cliente se retire de tu local.

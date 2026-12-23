@@ -219,6 +219,28 @@ export default function ResenasGoogleHub() {
         </section>
 
         <div className="max-w-6xl mx-auto px-4 pt-12 space-y-16">
+          {/* BANNER CALCULADORA INTERACTIVA */}
+          <section className="bg-amber-50 border border-amber-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+            <div className="space-y-1.5 text-center md:text-left max-w-2xl">
+              <span className="inline-block text-[11px] font-black uppercase tracking-widest text-amber-800">
+                Herramienta Gratuita · SEO Local
+              </span>
+              <h2 className="text-lg sm:text-2xl font-black text-slate-950 uppercase tracking-tight">
+                ¿Cuántas reseñas de 5★ te faltan para subir tu nota en Google?
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Usa nuestra calculadora gratuita para saber cuántas reseñas necesitas para pasar de 4.2★ a 4.8★ y en cuántas semanas lograrlo en tu local.
+              </p>
+            </div>
+            <Link
+              href="/calculadora-resenas-google"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-400 font-black text-xs uppercase tracking-wider shadow-md transition shrink-0"
+            >
+              <span>Abrir Calculadora Gratis</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </section>
+
           {/* GRID DE INDUSTRIAS */}
           <section className="space-y-8">
             <div className="text-center space-y-2">
