@@ -185,7 +185,8 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                     src={specialPacks[0].image}
                     alt={specialPacks[0].name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 380px"
+                    priority
+                    sizes="(max-width: 768px) 90vw, 380px"
                     className="object-cover rounded-xl group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -246,7 +247,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, idx) => (
               <div 
                 key={product.id}
                 className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between"
@@ -275,7 +276,8 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       src={product.image}
                       alt={product.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 380px"
+                      priority={idx < 2}
+                      sizes="(max-width: 768px) 92vw, 380px"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </Link>

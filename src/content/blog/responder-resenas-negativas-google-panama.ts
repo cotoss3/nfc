@@ -29,6 +29,10 @@ export const post: BlogPost = {
   },
   relacionados: [
     {
+      titulo: 'Calculadora de Reseñas de Google (cuántas 5★ necesitas para subir tu nota)',
+      href: '/calculadora-resenas-google',
+    },
+    {
       titulo: 'Cómo ver y responder las reseñas de tu negocio en Google',
       href: '/blog/ver-y-responder-resenas-de-tu-negocio-en-google',
     },

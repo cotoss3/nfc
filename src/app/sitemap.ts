@@ -6,7 +6,7 @@ import { POSTS, AUTORES } from '@/lib/blog';
 const BASE_URL = 'https://startap.com.pa';
 
 // Fechas estables reales (evita falsos cambios de lastmod en cada rastreo de Googlebot)
-const LAST_SITE_UPDATE = new Date('2026-12-03T00:00:00Z');
+const LAST_SITE_UPDATE = new Date('2026-12-23T00:00:00Z');
 const LAST_LEGAL_UPDATE = new Date('2026-10-19T00:00:00Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/catalogo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/tarjetas-de-presentacion-digitales-panama`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/resenas-google`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/calculadora-resenas-google`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/corporativo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/distribuidores`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.85 },

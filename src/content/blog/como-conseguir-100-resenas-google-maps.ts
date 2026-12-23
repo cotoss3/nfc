@@ -28,6 +28,7 @@ export const post: BlogPost = {
     alto: 675,
   },
   relacionados: [
+    { titulo: 'Calculadora de Reseñas de Google (cuántas 5★ necesitas)', href: '/calculadora-resenas-google' },
     { titulo: 'Cómo pedir reseñas sin que te penalicen', href: '/blog/como-pedir-resenas-google-sin-penalizacion' },
     { titulo: 'Por qué tu negocio no aparece en Google Maps', href: '/blog/por-que-mi-negocio-no-aparece-en-google-maps' },
     { titulo: 'Cómo ver y responder reseñas en Google', href: '/blog/ver-y-responder-resenas-de-tu-negocio-en-google' },

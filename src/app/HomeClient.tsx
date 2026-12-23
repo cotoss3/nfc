@@ -979,6 +979,9 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                 <Link href="/catalogo" className="px-3 py-1.5 rounded-lg bg-slate-950 text-white border border-slate-950 hover:bg-slate-800 transition">
                   Catálogo NFC Panamá (Desde $20)
                 </Link>
+                <Link href="/calculadora-resenas-google" className="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 hover:border-amber-500 transition">
+                  Calculadora de Reseñas de Google (Gratis)
+                </Link>
                 <Link href="/tarjetas-de-presentacion-digitales-panama" className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-900 transition">
                   Tarjetas de Presentación Digitales NFC
                 </Link>

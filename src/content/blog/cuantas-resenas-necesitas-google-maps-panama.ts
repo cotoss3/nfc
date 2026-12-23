@@ -29,6 +29,10 @@ export const post: BlogPost = {
   },
   relacionados: [
     {
+      titulo: 'Calculadora de Reseñas de Google (calcula cuántas 5★ necesitas)',
+      href: '/calculadora-resenas-google',
+    },
+    {
       titulo: 'Cómo conseguir 100 reseñas en Google Maps sin rogar a los clientes',
       href: '/blog/como-conseguir-100-resenas-google-maps',
     },
