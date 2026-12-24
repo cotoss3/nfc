@@ -3,13 +3,13 @@ import type { BlogPost } from '@/lib/blog';
 export const post: BlogPost = {
   slug: 'ver-y-responder-resenas-de-tu-negocio-en-google',
   titulo: 'Cómo ver y responder las reseñas que le dejan a tu negocio en Google',
-  tituloSeo: 'Cómo Ver y Responder Reseñas de Google en Panamá',
+  tituloSeo: 'Cómo Ver, Responder y Reportar Reseñas en Google (2027)',
   descripcion:
-    'Aprende dónde ver las reseñas de tu negocio en Google Maps, cómo responderlas desde el celular y cómo denunciar opiniones falsas paso a paso.',
+    'Entra directo a tus reseñas de Google Maps en 1 minuto, aprende qué responder a quejas de 1 estrella y cuándo Google sí borra opiniones falsas.',
   resumen:
     'Si buscaste "ver mis reseñas de Google", hay dos cosas distintas con el mismo nombre: las que tú escribiste como cliente y las que te dejaron a ti. Aquí vemos cómo gestionar las segundas.',
   fecha: '2026-09-25',
-  actualizado: '2026-09-25',
+  actualizado: '2026-12-24',
   categoria: 'SEO local',
   autor: 'fernando-contreras',
   minutosLectura: 5,
@@ -152,9 +152,10 @@ Responder y reportar no sube tu posición por sí solo. Lo que mueve la aguja es
 el flujo de reseñas nuevas, y eso depende de cuántos clientes satisfechos
 terminan escribiendo algo. En nuestra [guía de reseñas de Google por industria](/resenas-google) vemos en qué momento pedirlas según el tipo de negocio.
 
-Nosotros vendemos [placas NFC para mostrador](/catalogo/placa-nfc-mostrador) y [tarjetas NFC de bolsillo](/catalogo/tarjeta-nfc-bolsillo) que acortan ese camino, y eso es lo
-único de esta página que te cobramos. Ver, responder y reportar es gratis y lo
-haces tú en media hora.
+Nosotros fabricamos e instalamos en Panamá [placas NFC para mostrador](/catalogo/placa-nfc-mostrador) y [tarjetas NFC de bolsillo](/catalogo/tarjeta-nfc-bolsillo) para que tus clientes dejen su reseña de 5 estrellas en 3 segundos con solo acercar el celular (sin buscar tu negocio ni escribir enlaces). Ver, responder y reportar es gratis y lo haces tú en media hora.
+
+> **¿Quieres multiplicar tus reseñas reales cada semana?**  
+> Conoce la [Placa NFC de Mostrador para Reseñas de Google](/catalogo/placa-nfc-mostrador) (pago único, sin mensualidades y entrega en Panamá) o [cotiza directo por WhatsApp aquí](https://wa.me/50764839004?text=Hola%20starTAP%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20rese%C3%B1as%20de%20Google%20y%20quiero%20cotizar%20una%20placa%20NFC%20para%20mi%20negocio).
 
 Si tu problema es que tienes cuatro reseñas, ningún manejo de reseñas te va a
 servir: primero hay que tener reseñas que manejar.`,

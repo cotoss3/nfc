@@ -332,7 +332,7 @@ export const INDUSTRIAS: Industria[] = [
           explicacion: 'Si el cliente tuvo que esperar 30 minutos a pesar de tener reserva previa, aunque el corte haya quedado impecable, la probabilidad de que mencione la tardanza en Google es alta.'
         },
         {
-          alerta: 'Cumplimiento con la política de Google 2026',
+          alerta: 'Cumplimiento con la política de Google 2027',
           explicacion: 'No le pidas al cliente que escriba el nombre del barbero textualmente en la reseña ni fijes cuotas obligatorias por empleado; usa el panel starTAP para medir escaneos de forma interna y privada.'
         }
       ],

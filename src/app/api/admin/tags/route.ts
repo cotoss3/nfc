@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { dbLocal } from '@/lib/db';
+import { syncAllSalesFromSupabase, syncCardSaleToSupabase } from '@/lib/admin-sales-sync';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -79,11 +80,18 @@ export async function GET(request: NextRequest) {
 
   // ACCIÓN: Sincronizar ventas y pruebas retroactivas en el reporte de órdenes (OMS)
   if (action === 'sync_sales') {
-    const res = await dbLocal.sincronizarVentasRetroactivas();
+    const [sbRes, localRes] = await Promise.all([
+      syncAllSalesFromSupabase(supabase),
+      dbLocal.sincronizarVentasRetroactivas(),
+    ]);
+    const totalSync = (sbRes.sincronizadas || 0) + (localRes.sincronizadas || 0);
     return NextResponse.json({
       success: true,
-      message: `Sincronizadas ${res.sincronizadas} ventas/activaciones en el reporte de órdenes`,
-      sincronizadas: res.sincronizadas
+      message: `Sincronizadas ${totalSync} ventas/activaciones en el reporte de órdenes`,
+      sincronizadas: totalSync,
+      supabase_sincronizadas: sbRes.sincronizadas,
+      evaluadas: sbRes.evaluadas,
+      error_supabase: sbRes.error || null,
     });
   }
 
@@ -430,32 +438,36 @@ async function configureSingleTag(params: {
     }
   }
 
-  // 3. Sincronización con Inventario y Pedidos (OMS)
+  // 3. Sincronización con Inventario y Pedidos (OMS) — local + Supabase Admin (await garantizado)
   let orderInfo: any = null;
-  const isExplicitVenta = is_active && tipo_activacion === 'venta' && typeof precio_venta === 'number' && precio_venta > 0;
-  const isExplicitRegalia = is_active && tipo_activacion === 'regalia';
+  const isExplicitVenta = is_active && ((tipo_activacion === 'venta' && typeof precio_venta === 'number' && precio_venta > 0) || (typeof precio_venta === 'number' && precio_venta > 0));
+  const isExplicitRegalia = is_active && !isExplicitVenta && tipo_activacion === 'regalia';
 
-  if (isExplicitVenta) {
+  if (isExplicitVenta || isExplicitRegalia) {
+    const resolvedTipo = isExplicitVenta ? 'venta' : 'regalia';
+    const resolvedPrice = isExplicitVenta ? Number(precio_venta || 0) : 0;
+
     orderInfo = dbLocal.registrarVentaVisita({
       cardId: cleanId,
-      precioVenta: precio_venta,
+      precioVenta: resolvedPrice,
       customerName: cleanOwnerName,
       customerEmail: cleanOwnerEmail,
       customerPhone,
       label: finalLabel,
       targetUrl: finalUrl,
-      tipoActivacion: 'venta'
+      tipoActivacion: resolvedTipo
     });
-  } else if (isExplicitRegalia) {
-    orderInfo = dbLocal.registrarVentaVisita({
-      cardId: cleanId,
-      precioVenta: 0,
-      customerName: cleanOwnerName,
-      customerEmail: cleanOwnerEmail,
-      customerPhone,
+
+    await syncCardSaleToSupabase(supabase, {
+      card_id: cleanId,
       label: finalLabel,
-      targetUrl: finalUrl,
-      tipoActivacion: 'regalia'
+      target_url: finalUrl,
+      owner_name: cleanOwnerName,
+      owner_email: cleanOwnerEmail,
+      customer_phone: customerPhone,
+      is_active,
+      tipo_activacion: resolvedTipo,
+      precio_venta: resolvedPrice,
     });
   }
 

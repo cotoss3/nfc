@@ -2,7 +2,7 @@ import type { BlogPost } from '@/lib/blog';
 
 export const post: BlogPost = {
   slug: 'placas-nfc-para-resenas-google-panama-guia-mostrador-precios',
-  titulo: 'Placas NFC para Reseñas de Google en Panamá: Guía de Mostrador, Precios y Modelos de Acrílico (2026)',
+  titulo: 'Placas NFC para Reseñas de Google en Panamá: Guía de Mostrador, Precios y Modelos de Acrílico (2027)',
   tituloSeo: 'Placas NFC Reseñas Google Panamá: Guía y Precios',
   descripcion:
     'Guía de placas NFC para reseñas de Google en Panamá: modelos de mostrador, precios desde $20 pago único, cómo funcionan y envíos 24-48h.',

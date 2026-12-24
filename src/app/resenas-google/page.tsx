@@ -473,7 +473,7 @@ export default function ResenasGoogleHub() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-wider">
                 <XCircle className="w-4 h-4 text-rose-400" />
-                Cumplimiento de Políticas de Google Maps 2026
+                Cumplimiento de Políticas de Google Maps 2027
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
                 Lo Que NUNCA Debes Hacer al Solicitar Reseñas

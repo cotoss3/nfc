@@ -934,7 +934,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                 className="p-5 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/40 hover:bg-brand-50/20 transition group flex flex-col justify-between space-y-2"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase text-brand-700">Guía de Compra 2026</span>
+                  <span className="text-[10px] font-bold uppercase text-brand-700">Guía de Compra 2027</span>
                   <h3 className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition">
                     Tarjetas NFC en Panamá: precios reales y cómo elegir
                   </h3>

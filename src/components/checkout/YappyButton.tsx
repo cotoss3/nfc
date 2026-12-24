@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { trackGA } from '@/lib/googleanalytics';
 
 interface YappyButtonProps {
   onInitiatePayment: () => Promise<{ 
@@ -59,7 +58,6 @@ export default function YappyButton({ onInitiatePayment, onSuccess, onError, the
       console.log('[Yappy] eventSuccess:', e.detail);
       setLoading(false);
       const orderId = currentOrderIdRef.current;
-      if (orderId) trackGA('purchase', { transaction_id: orderId });
       if (onSuccessRef.current && orderId) {
         onSuccessRef.current(orderId);
       }

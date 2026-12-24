@@ -26,6 +26,43 @@ export function trackGA(eventName: GAEventName, params?: Record<string, unknown>
   }
 }
 
+/**
+ * Envía el evento oficial GA4 'purchase' deduplicado por transaction_id en la sesión
+ * para evitar dobles conteos si el cliente recarga la página de confirmación.
+ */
+export function trackPurchaseOnce(params: {
+  transaction_id: string;
+  value: number;
+  currency?: string;
+  affiliation?: string;
+  payment_type?: string;
+  shipping?: number;
+  coupon?: string;
+  items?: ReturnType<typeof itemsParaGA>;
+}): void {
+  if (typeof window === 'undefined') return;
+  const txId = String(params.transaction_id || '').trim();
+  const value = Number(params.value || 0);
+  if (!txId || value <= 0) return;
+
+  const dedupeKey = `ga4_purchase_sent_${txId}`;
+  try {
+    if (window.sessionStorage.getItem(dedupeKey)) return;
+    window.sessionStorage.setItem(dedupeKey, '1');
+  } catch {}
+
+  trackGA('purchase', {
+    transaction_id: txId,
+    value,
+    currency: params.currency || 'USD',
+    ...(params.affiliation ? { affiliation: params.affiliation } : {}),
+    ...(params.payment_type ? { payment_type: params.payment_type } : {}),
+    ...(typeof params.shipping === 'number' ? { shipping: params.shipping } : {}),
+    ...(params.coupon ? { coupon: params.coupon } : {}),
+    ...(params.items && params.items.length > 0 ? { items: params.items } : {}),
+  });
+}
+
 /** Formatea los artículos al estándar oficial de GA4 para e-commerce */
 export function itemsParaGA(
   items: {

@@ -32,7 +32,7 @@ import {
   Boxes,
   X
 } from 'lucide-react';
-import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
+import { trackGA, itemsParaGA, registrarEventoVentaFisicaGA } from '@/lib/googleanalytics';
 
 export default function CardsManagementPage() {
   const [cards, setCards] = useState<NfcCard[]>([]);
@@ -72,6 +72,8 @@ export default function CardsManagementPage() {
   const [editOwnerName, setEditOwnerName] = useState('');
   const [editOwnerEmail, setEditOwnerEmail] = useState('');
   const [editIsActive, setEditIsActive] = useState(true);
+  const [editTipoActivacion, setEditTipoActivacion] = useState<'venta' | 'regalia' | 'prueba'>('venta');
+  const [editPrecioVenta, setEditPrecioVenta] = useState<string>('35.00');
 
   // QR Modal State
   const [qrModalCard, setQrModalCard] = useState<NfcCard | null>(null);
@@ -350,6 +352,15 @@ export default function CardsManagementPage() {
     setEditOwnerName(card.owner_name || '');
     setEditOwnerEmail(card.owner_email || '');
     setEditIsActive(card.is_active);
+    const defaultTipo = card.tipo_activacion || (Number(card.precio_venta || 0) > 0 ? 'venta' : 'venta');
+    setEditTipoActivacion(defaultTipo);
+    const defaultPrice =
+      typeof card.precio_venta === 'number' && card.precio_venta > 0
+        ? card.precio_venta.toFixed(2)
+        : card.card_id.toUpperCase().startsWith('STTT-')
+        ? '15.00'
+        : '35.00';
+    setEditPrecioVenta(defaultTipo === 'venta' ? defaultPrice : '0.00');
   };
 
   // Save Full Edit Modal
@@ -360,6 +371,7 @@ export default function CardsManagementPage() {
     const cleanEmail = editOwnerEmail.trim().toLowerCase();
     const isClientEmail = Boolean(cleanEmail && cleanEmail !== 'admin@startap.com.pa' && cleanEmail !== 'info@startap.com.pa');
     const sanitizedLabel = editLabel.replace(/\s*\((?:Tarjeta|Regal[íi]a)\s+Paquete\)/gi, '').trim();
+    const numericEditPrice = editTipoActivacion === 'venta' ? Math.max(0, parseFloat(editPrecioVenta) || 0) : 0;
 
     const updatedCard: NfcCard = {
       ...editingCard,
@@ -371,8 +383,10 @@ export default function CardsManagementPage() {
       owner_name: editOwnerName.trim() || (isClientEmail ? cleanEmail.split('@')[0] : 'Cliente starTAP'),
       owner_email: cleanEmail || 'admin@startap.com.pa',
       is_active: editIsActive,
-      claimed: isClientEmail ? true : editingCard.claimed,
-      estado: isClientEmail ? (editUrl.trim() ? 'configurado' : 'asignado') : editingCard.estado,
+      tipo_activacion: editTipoActivacion,
+      precio_venta: numericEditPrice,
+      claimed: isClientEmail || editTipoActivacion === 'venta' || editTipoActivacion === 'regalia' ? true : editingCard.claimed,
+      estado: isClientEmail || editTipoActivacion === 'venta' || editTipoActivacion === 'regalia' ? (editUrl.trim() ? 'configurado' : 'asignado') : editingCard.estado,
     };
 
     const updatedList = cards.map(c => (c.card_id === editingCard.card_id ? updatedCard : c));
@@ -380,6 +394,33 @@ export default function CardsManagementPage() {
     dbLocal.setStorageItem('nfc_cards', updatedList);
 
     callAdminCardsApi({ action: 'upsert', card: updatedCard });
+
+    if (editIsActive && (editTipoActivacion === 'venta' || editTipoActivacion === 'regalia')) {
+      const resEditVenta = dbLocal.registrarVentaVisita({
+        cardId: editingCard.card_id,
+        precioVenta: numericEditPrice,
+        customerName: updatedCard.owner_name,
+        customerEmail: cleanEmail || undefined,
+        label: sanitizedLabel,
+        targetUrl: editUrl.trim(),
+        tipoActivacion: editTipoActivacion,
+      });
+
+      registrarEventoVentaFisicaGA({
+        transactionId: resEditVenta.order?.id || `PED-VISITA-${editingCard.card_id.replace(/[^A-Za-z0-9]/g, '')}`,
+        cardId: editingCard.card_id,
+        total: numericEditPrice,
+        tipoActivacion: editTipoActivacion,
+        paymentType: 'Master Control (Activación Manual)',
+      });
+    } else if (editIsActive && editTipoActivacion === 'prueba') {
+      registrarEventoVentaFisicaGA({
+        transactionId: `DEMO-${editingCard.card_id}`,
+        cardId: editingCard.card_id,
+        total: 0,
+        tipoActivacion: 'prueba',
+      });
+    }
 
     setEditingCard(null);
   };
@@ -1237,6 +1278,42 @@ export default function CardsManagementPage() {
                     value={editOwnerEmail}
                     onChange={e => setEditOwnerEmail(e.target.value)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-900 outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl">
+                <div className="space-y-1">
+                  <label className="font-bold text-slate-800">Tipo de Activación (Master Control)</label>
+                  <select
+                    value={editTipoActivacion}
+                    onChange={e => {
+                      const val = e.target.value as 'venta' | 'regalia' | 'prueba';
+                      setEditTipoActivacion(val);
+                      if (val !== 'venta') {
+                        setEditPrecioVenta('0.00');
+                      } else if (!parseFloat(editPrecioVenta)) {
+                        setEditPrecioVenta(editingCard.card_id.toUpperCase().startsWith('STTT-') ? '15.00' : '35.00');
+                      }
+                    }}
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                  >
+                    <option value="venta">🤝 Venta (Registra ingreso en Master Control)</option>
+                    <option value="regalia">🎁 Regalía / Cortesía ($0.00)</option>
+                    <option value="prueba">🧪 Demo / Prueba Interna ($0.00)</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="font-bold text-slate-800">Precio de Venta (USD)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    disabled={editTipoActivacion !== 'venta'}
+                    value={editPrecioVenta}
+                    onChange={e => setEditPrecioVenta(e.target.value)}
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none disabled:bg-slate-100 disabled:text-slate-400"
                   />
                 </div>
               </div>

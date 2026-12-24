@@ -355,7 +355,7 @@ export default function InventarioPage() {
     dbLocal.setStorageItem('inventory_kardex', cleanMovements);
 
     setBatchProductSelect(dbProducts[0]?.id || '');
-    setBatchCodeInput(`LOTE-2026-${(cleanBatches.length + 10).toString()}`);
+    setBatchCodeInput(`LOTE-2027-${(cleanBatches.length + 10).toString()}`);
     const initialTagCode = dbLocal.getNextStickerCode('stand');
     setTagCode(initialTagCode);
     setTagLabel(`Stand NFC de Mesa (${initialTagCode})`);
@@ -691,7 +691,7 @@ export default function InventarioPage() {
     setBatchQtyInput('');
     setBatchCostInput('');
     setBatchNotesInput('');
-    setBatchCodeInput(`LOTE-2026-${(updatedBatches.length + 10).toString()}`);
+    setBatchCodeInput(`LOTE-2027-${(updatedBatches.length + 10).toString()}`);
     setTimeout(() => setBatchSuccessMsg(''), 4000);
   };
 
@@ -1399,7 +1399,7 @@ export default function InventarioPage() {
                         required
                         value={batchCodeInput}
                         onChange={e => setBatchCodeInput(e.target.value)}
-                        placeholder="LOTE-2026-09C"
+                        placeholder="LOTE-2027-09C"
                         className="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl font-mono font-bold text-slate-900 outline-none focus:ring-2 focus:ring-slate-900"
                       />
                     </div>

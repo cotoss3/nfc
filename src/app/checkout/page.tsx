@@ -43,7 +43,7 @@ import { PRODUCTS, getProductById } from '@/config/products';
 import confetti from 'canvas-confetti';
 import { track, itemsParaMeta } from '@/lib/fbpixel';
 import { trackTikTok, itemsParaTikTok } from '@/lib/tiktokpixel';
-import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
+import { trackGA, itemsParaGA, trackPurchaseOnce } from '@/lib/googleanalytics';
 import TilopayCardForm, { type TilopayCardFormHandle } from '@/components/checkout/TilopayCardForm';
 import YappyButton from '@/components/checkout/YappyButton';
 import GoogleCustomerReviewsOptIn from '@/components/checkout/GoogleCustomerReviewsOptIn';
@@ -121,6 +121,14 @@ export default function CheckoutPage() {
             ...itemsParaTikTok(pedido.items),
             value: pedido.total,
             currency: 'USD',
+          });
+          trackPurchaseOnce({
+            transaction_id: pedido.id,
+            value: Number(pedido.total || 0),
+            currency: 'USD',
+            affiliation: 'Tienda Online starTAP',
+            payment_type: pedido.payment_method || 'Tarjeta',
+            items: itemsParaGA(pedido.items || []),
           });
           setCompletedOrder(pedido);
         }
@@ -1219,9 +1227,32 @@ export default function CheckoutPage() {
                             return data;
                           }}
                           onSuccess={(orderId) => {
+                            const grandTotal = getGrandTotal();
+                            const shippingCost = getShippingCost();
                             dbLocal.updateOrderDetails(orderId, {
                               payment_status: 'completed',
                               status: 'processing'
+                            });
+                            trackPurchaseOnce({
+                              transaction_id: orderId,
+                              value: grandTotal,
+                              currency: 'USD',
+                              affiliation: 'Tienda Online starTAP',
+                              payment_type: 'Yappy',
+                              shipping: shippingCost,
+                              coupon: appliedCoupon?.code,
+                              items: itemsParaGA(cart),
+                            });
+                            track('Purchase', {
+                              ...itemsParaMeta(cart),
+                              value: grandTotal,
+                              currency: 'USD',
+                              order_id: orderId,
+                            });
+                            trackTikTok('CompletePayment', {
+                              ...itemsParaTikTok(cart),
+                              value: grandTotal,
+                              currency: 'USD',
                             });
                             setCompletedOrder({ id: orderId, paymentMethod: 'yappy', email });
                             setIsProcessing(false);

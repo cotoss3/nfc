@@ -478,7 +478,7 @@ export default function BulkAddBatchModal({
                     type="text"
                     value={batchId}
                     onChange={(e) => setBatchId(e.target.value)}
-                    placeholder="LOTE-2026-XX"
+                    placeholder="LOTE-2027-XX"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
                     required
                   />

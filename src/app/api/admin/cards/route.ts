@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { syncCardSaleToSupabase } from '@/lib/admin-sales-sync';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -120,13 +121,18 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, error: 'card_id e is_active son obligatorios' }, { status: 400 });
       }
 
-      const { error } = await supabaseAdmin
+      const cleanId = String(card_id).trim().toUpperCase();
+      const { data: updatedRows, error } = await supabaseAdmin
         .from('nfc_cards')
         .update({ is_active, updated_at: new Date().toISOString() })
-        .eq('card_id', String(card_id).trim().toUpperCase());
+        .eq('card_id', cleanId)
+        .select('*');
 
       if (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      }
+      if (is_active && updatedRows && updatedRows[0]) {
+        await syncCardSaleToSupabase(supabaseAdmin, updatedRows[0]);
       }
       return NextResponse.json({ success: true, message: `Estado actualizado a ${is_active}` });
     }
@@ -149,7 +155,16 @@ export async function POST(request: NextRequest) {
       if (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
       }
-      return NextResponse.json({ success: true, message: 'Tarjeta guardada exitosamente' });
+
+      const saleSync = await syncCardSaleToSupabase(supabaseAdmin, cardPayload);
+      return NextResponse.json({
+        success: true,
+        order_id: saleSync.orderId || null,
+        sale_synced: saleSync.synced,
+        message: saleSync.synced
+          ? `Tarjeta guardada y venta registrada en Master Control (${saleSync.orderId})`
+          : 'Tarjeta guardada exitosamente'
+      });
     }
 
     if (action === 'bulk_upsert') {
