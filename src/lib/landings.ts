@@ -12,6 +12,8 @@ export interface LandingBeneficio {
   icono: 'zap' | 'shield' | 'sparkles';
   /** Texto alt de la foto que acompaña al beneficio (importante para SEO de imágenes) */
   imagenAlt: string;
+  /** Ruta explícita opcional para fijar una imagen específica en este beneficio */
+  imagen?: string;
 }
 
 export interface LandingCopy {
@@ -171,7 +173,8 @@ export const LANDINGS: LandingCopy[] = [
         texto:
           'El chip NFC va sellado dentro de la placa de acrílico de 3 mm. Aguanta el calor de Panamá, las salpicaduras y la limpieza diaria sin dañarse.',
         icono: 'shield',
-        imagenAlt: 'Placa NFC acrílica resistiendo salpicaduras de agua',
+        imagen: '/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp',
+        imagenAlt: 'Placa NFC acrílica resistiendo salpicaduras de agua en exterior en Panamá',
       },
     ],
     pasos: [

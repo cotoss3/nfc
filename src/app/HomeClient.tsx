@@ -688,7 +688,36 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
             </div>
           </div>
 
-          <div className="mt-8 bg-slate-950 text-white rounded-2xl p-4 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-300">
+          {/* Vista previa real del Panel Gratuito starTAP */}
+          <div className="mt-8 bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-slate-950 text-white border-b border-slate-800">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <span className="ml-2 text-xs font-bold text-slate-200">
+                  Vista real de tu Panel Gratuito starTAP
+                </span>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">
+                Sin mensualidades · Acceso de por vida
+              </span>
+            </div>
+            <img
+              src="/images/panel-gestion-dispositivos-nfc-startap-panama.webp"
+              alt="Panel gratuito de administración de placas, stands y tarjetas NFC en Panamá de starTAP para configurar enlaces NFC y QR"
+              width={1400}
+              height={513}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block"
+            />
+            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 text-center text-xs text-slate-600 font-medium">
+              Activa tus dispositivos, edita tus enlaces de NFC y QR, organiza tus sucursales y revisa estadísticas desde cualquier celular o computadora.
+            </div>
+          </div>
+
+          <div className="mt-6 bg-slate-950 text-white rounded-2xl p-4 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-300">
             <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> 0 Mensualidades ni suscripciones</span>
             <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-amber-400" /> Cambios de enlace ilimitados en el panel</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Doble tecnología NFC + Código QR HD</span>

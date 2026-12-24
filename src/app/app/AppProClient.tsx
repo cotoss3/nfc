@@ -628,24 +628,20 @@ export default function AppProClient() {
           ],
           benefit: 'Dominio absoluto sobre tus herramientas físicas de captura.',
           mockup: (
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-lg space-y-2.5">
-              <span className="text-xs font-bold text-gray-900 block border-b border-gray-100 pb-2">Dispositivos Físicos Activos</span>
-              
-              <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg text-xs">
-                <div className="flex items-center space-x-2">
-                  <Smartphone className="h-4 w-4 text-brand-600" />
-                  <span className="font-semibold text-gray-900">Tarjeta PVC - Mesero #1</span>
-                </div>
-                <span className="font-bold text-emerald-600">142 toques</span>
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-lg">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950 text-white text-[11px] font-bold">
+                <span>Panel Real de Gestión de Dispositivos TAP</span>
+                <span className="text-emerald-400 text-[10px] uppercase">100% Gratis</span>
               </div>
-
-              <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg text-xs">
-                <div className="flex items-center space-x-2">
-                  <QrCode className="h-4 w-4 text-amber-600" />
-                  <span className="font-semibold text-gray-900">Placa Mostrador - Caja</span>
-                </div>
-                <span className="font-bold text-emerald-600">380 toques</span>
-              </div>
+              <img
+                src="/images/panel-gestion-dispositivos-nfc-startap-panama.webp"
+                alt="Panel real de gestión y diagnóstico de dispositivos NFC y códigos QR de starTAP Panamá"
+                width={1400}
+                height={513}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block"
+              />
             </div>
           )
         },
@@ -757,17 +753,25 @@ export default function AppProClient() {
 
             {/* Right Visual */}
             <div className="lg:col-span-5">
-              <div className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md shadow-2xl space-y-6 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-3xl flex items-center justify-center mx-auto shadow-lg text-brand-950">
-                  <Smartphone className="w-10 h-10" />
+              <div className="bg-white/5 border border-white/10 p-4 sm:p-5 rounded-3xl backdrop-blur-md shadow-2xl space-y-4 text-center">
+                <div className="rounded-2xl overflow-hidden border border-white/15 bg-white shadow-lg">
+                  <img
+                    src="/images/panel-gestion-dispositivos-nfc-startap-panama.webp"
+                    alt="Vista del panel web de gestión de dispositivos NFC y código QR de starTAP Panamá"
+                    width={1400}
+                    height={513}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-auto block"
+                  />
                 </div>
-                <div>
+                <div className="px-2 pb-1">
                   <span className="text-[10px] font-extrabold bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full uppercase tracking-widest">
                     Plataforma Integrada
                   </span>
-                  <h3 className="text-xl font-black text-white mt-3">Infraestructura Física + IA</h3>
-                  <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                    Gestiona desde un toque NFC en mesa hasta analíticas avanzadas de sentimiento en Google Maps.
+                  <h3 className="text-lg sm:text-xl font-black text-white mt-2.5">Infraestructura Física + Panel Cloud</h3>
+                  <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Gestiona desde un toque NFC en mesa hasta tus sucursales y analíticas en Google Maps desde un solo lugar.
                   </p>
                 </div>
               </div>

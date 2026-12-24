@@ -42,7 +42,8 @@ export const PRODUCTS: ProductConfig[] = [
       '/products/tarjeta-nfc/tarjeta-nfc-bolsillo-resenas-google-panama.webp',
       '/products/tarjeta-nfc/tarjeta-nfc-en-lanyard-empleado.webp',
       '/products/tarjeta-nfc/tarjeta-nfc-contactless-google-maps-panama.webp',
-      '/products/tarjeta-nfc/tarjeta-nfc-bolsillo-dimensiones-especificaciones.webp'
+      '/products/tarjeta-nfc/tarjeta-nfc-bolsillo-dimensiones-especificaciones.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     spec: 'Impermeable HD + Impresión de Alta Durabilidad',
     type: 'google'
@@ -64,7 +65,8 @@ export const PRODUCTS: ProductConfig[] = [
     image: '/products/NFC_10001/NFC_10001_Placa.webp',
     images: [
       '/products/NFC_10001/NFC_10001_Placa.webp',
-      '/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp'
+      '/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     spec: 'Acrílico 3mm Pulido + Chip NTAG Integrado',
     type: 'google'
@@ -111,7 +113,8 @@ export const PRODUCTS: ProductConfig[] = [
     useCase: 'Eventos, meseros, repartidores, influencers y atención móvil.',
     image: '/products/instagram/tarjeta-nfc-instagram-bolsillo.webp',
     images: [
-      '/products/instagram/tarjeta-nfc-instagram-bolsillo.webp'
+      '/products/instagram/tarjeta-nfc-instagram-bolsillo.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     spec: 'Impermeable HD + Chip NTAG Ultrarrápido',
     type: 'instagram'
@@ -132,7 +135,8 @@ export const PRODUCTS: ProductConfig[] = [
     useCase: 'Mesas de restaurantes, cafeterías, escritorios, barras y clínicas.',
     image: '/products/instagram/stand-nfc-instagram-mesa.webp',
     images: [
-      '/products/instagram/stand-nfc-instagram-mesa.webp'
+      '/products/instagram/stand-nfc-instagram-mesa.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     spec: 'Ángulo Inclinado Ergonómico + Antena NFC Dual',
     type: 'instagram'
@@ -153,7 +157,8 @@ export const PRODUCTS: ProductConfig[] = [
     useCase: 'Caja de cobro, recepción, mostrador y vitrina de atención.',
     image: '/products/instagram/placa-nfc-instagram-mostrador.webp',
     images: [
-      '/products/instagram/placa-nfc-instagram-mostrador.webp'
+      '/products/instagram/placa-nfc-instagram-mostrador.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     spec: 'Acrílico 3mm Pulido + Chip NTAG Integrado',
     type: 'instagram'
@@ -176,7 +181,8 @@ export const PRODUCTS: ProductConfig[] = [
     images: [
       '/products/NFC_10001/NFC_10001_Placa.webp',
       '/products/tarjeta-nfc/tarjeta-nfc-bolsillo-resenas-google-panama.webp',
-      '/products/pack-trio/pack-trio-comercial-beneficios-resenas-google-panama.webp'
+      '/products/pack-trio/pack-trio-comercial-beneficios-resenas-google-panama.webp',
+      '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
     isPack: true,
     savingsText: 'Ahorro de $25.00 (33% OFF) vs compra individual',

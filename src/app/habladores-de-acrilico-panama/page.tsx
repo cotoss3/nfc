@@ -543,6 +543,25 @@ export default function HabladoresAcrilicoPanamaPage() {
                 </ul>
               </div>
             </div>
+
+            <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-950 text-white">
+                <span className="text-xs font-bold text-slate-100">
+                  Panel gratuito incluido con cada hablador starTAP
+                </span>
+                <span className="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">
+                  Cambia enlaces sin reimprimir
+                </span>
+              </div>
+              <Image
+                src="/images/panel-gestion-dispositivos-nfc-startap-panama.webp"
+                alt="Panel gratuito de gestión para habladores de mesa y placas NFC con código QR en Panamá de starTAP"
+                width={1400}
+                height={513}
+                sizes="(max-width: 768px) 100vw, 1024px"
+                className="w-full h-auto block bg-white"
+              />
+            </div>
           </section>
 
           {/* USOS EN PANAMÁ */}

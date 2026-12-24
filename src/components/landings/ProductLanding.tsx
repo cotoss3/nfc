@@ -1269,13 +1269,27 @@ export default function ProductLanding({ product }: { product: Product }) {
 
             const imagenPrimero = i % 2 === 0;
 
+            const imagenesExplicitas = new Set(
+
+              copy.beneficios.map((item) => item.imagen).filter(Boolean)
+
+            );
+
+            const fotosBeneficio = fotos.filter(
+
+              (f, idx) => !f.includes('panel-') && (idx === 0 || !imagenesExplicitas.has(f))
+
+            );
+
+            const srcBeneficio = b.imagen || fotosBeneficio[i + 1];
+
             return (
 
               <div key={b.titulo} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
                 <Foto
 
-                  src={fotos[i + 1]}
+                  src={srcBeneficio}
 
                   alt={b.imagenAlt}
 
@@ -1415,11 +1429,11 @@ export default function ProductLanding({ product }: { product: Product }) {
 
             <Foto
 
-              src={fotos[copy.beneficios.length + 1]}
+              src={fotos.find((f) => f.includes('panel-')) || '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'}
 
-              alt={`Panel de control starTAP mostrando los escaneos del ${product.name}`}
+              alt={`Panel gratuito de control starTAP mostrando la gestión de dispositivos NFC y código QR del ${product.name}`}
 
-              ratio="aspect-[16/9]"
+              ratio="aspect-[1400/513]"
 
             />
 

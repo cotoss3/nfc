@@ -194,7 +194,11 @@ export default function ProductDetailClient({
           {/* Physical Photo Gallery Carousel */}
           <div className="space-y-4">
             <div className="relative bg-white border border-brand-200 rounded-2xl p-4 sm:p-6 shadow-premium flex items-center justify-center aspect-square overflow-hidden group">
-              <img src={selectedImage || product.image} alt={product.name} className="max-h-full max-w-full object-contain transition-all duration-300" />
+              <img
+                src={selectedImage || product.image}
+                alt={(selectedImage || product.image).includes('panel-') ? `Panel gratuito de gestión de dispositivos NFC y código QR incluido con ${product.name} en Panamá` : product.name}
+                className="max-h-full max-w-full object-contain transition-all duration-300"
+              />
 
               {product.images && product.images.length > 1 && (
                 <>
@@ -242,7 +246,12 @@ export default function ProductDetailClient({
                       (selectedImage || product.image) === img ? 'border-brand-950 ring-2 ring-brand-950' : 'border-brand-200'
                     }`}
                   >
-                    <img src={img} alt={`${product.name} - Foto miniatura ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                    <img
+                      src={img}
+                      alt={img.includes('panel-') ? `Panel gratuito de gestión NFC incluido con ${product.name}` : `${product.name} - Vista ${idx + 1}`}
+                      className={img.includes('panel-') ? 'w-full h-full object-contain bg-white p-1' : 'w-full h-full object-cover'}
+                      loading="lazy"
+                    />
                   </button>
                 ))}
               </div>
