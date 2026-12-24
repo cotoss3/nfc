@@ -493,22 +493,27 @@ export default function ProductDetailClient({
               </button>
             </div>
 
-            {/* Direct WhatsApp Order / Inquiry CTA */}
-            <a
-              href={`https://wa.me/50764839004?text=${encodeURIComponent(
-                `Hola starTAP Panamá, quiero pedir o consultar por:\n- Producto: ${product.name}\n- Cantidad: ${quantity}\n- Acabado: ${color}${businessName ? `\n- Negocio: ${businessName}` : ''}${hasCustomLogo ? '\n- Con logo personalizado' : ''}${hasQrCode ? '\n- Con código QR impreso' : ''}\n- Total estimado: $${totalPrice.toFixed(2)} USD`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                track('Contact', { method: 'whatsapp_product_detail', product: product.id });
-                trackTikTok('Contact', { method: 'whatsapp_product_detail', product: product.id });
-              }}
-              className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all"
-            >
-              <MessageCircle className="w-5 h-5" />
-              <span>Pedir o Consultar por WhatsApp</span>
-            </a>
+            {/* Direct WhatsApp Order / Inquiry CTA (Primary closing channel in Panama) */}
+            <div className="space-y-1.5">
+              <a
+                href={`https://wa.me/50764839004?text=${encodeURIComponent(
+                  `Hola starTAP Panamá, quiero pedir o consultar por:\n- Producto: ${product.name}\n- Cantidad: ${quantity}\n- Acabado: ${color}${businessName ? `\n- Negocio: ${businessName}` : ''}${hasCustomLogo ? '\n- Con logo personalizado' : ''}${hasQrCode ? '\n- Con código QR impreso' : ''}\n- Total estimado: $${totalPrice.toFixed(2)} USD`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  track('Contact', { method: 'whatsapp_product_detail', product: product.id });
+                  trackTikTok('Contact', { method: 'whatsapp_product_detail', product: product.id });
+                }}
+                className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-emerald-600/25 transition-all"
+              >
+                <MessageCircle className="w-5 h-5" />
+                <span>Pedir por WhatsApp • Respuesta Inmediata</span>
+              </a>
+              <p className="text-[11px] text-center text-brand-500 font-medium">
+                La mayoría de nuestros clientes en Panamá coordinan su pedido, logo y pago por Yappy directo en WhatsApp.
+              </p>
+            </div>
           </form>
         </div>
       </div>

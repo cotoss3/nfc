@@ -290,22 +290,22 @@ export default function HabladoresAcrilicoPanamaPage() {
                     <span className="text-2xl font-black text-slate-950">$30.00 <span className="text-xs font-semibold text-slate-500">USD</span></span>
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Pago único</span>
                   </div>
-                  <div className="flex gap-2">
-                    <Link
-                      href="/catalogo/stand-nfc-mesa"
-                      className="flex-1 py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase text-center transition"
-                    >
-                      Ver Stand
-                    </Link>
+                  <div className="space-y-2">
                     <a
                       href={WA_HABLADOR_MESA}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center gap-1.5 transition"
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center justify-center gap-2 shadow-md transition"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>WhatsApp</span>
+                      <span>Pedir Stand ($30) por WhatsApp</span>
                     </a>
+                    <Link
+                      href="/catalogo/stand-nfc-mesa"
+                      className="block w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:border-slate-400 text-slate-700 font-bold text-xs uppercase text-center transition"
+                    >
+                      Ver ficha / Comprar en línea
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -340,22 +340,22 @@ export default function HabladoresAcrilicoPanamaPage() {
                     <span className="text-2xl font-black text-slate-950">$35.00 <span className="text-xs font-semibold text-slate-500">USD</span></span>
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Pago único</span>
                   </div>
-                  <div className="flex gap-2">
-                    <Link
-                      href="/catalogo/placa-nfc-mostrador"
-                      className="flex-1 py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-black text-xs uppercase text-center transition"
-                    >
-                      Ver Placa
-                    </Link>
+                  <div className="space-y-2">
                     <a
                       href={WA_PLACA_ACRILICO}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center gap-1.5 transition"
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center justify-center gap-2 shadow-md transition"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>WhatsApp</span>
+                      <span>Pedir Placa ($35) por WhatsApp</span>
                     </a>
+                    <Link
+                      href="/catalogo/placa-nfc-mostrador"
+                      className="block w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:border-slate-400 text-slate-700 font-bold text-xs uppercase text-center transition"
+                    >
+                      Ver ficha / Comprar en línea
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -383,22 +383,22 @@ export default function HabladoresAcrilicoPanamaPage() {
                   </p>
                 </div>
                 <div className="space-y-3 pt-3 border-t border-slate-800">
-                  <div className="flex gap-2">
-                    <Link
-                      href="/corporativo"
-                      className="flex-1 py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase text-center transition"
-                    >
-                      Calcular Lote
-                    </Link>
+                  <div className="space-y-2">
                     <a
                       href={WA_HABLADOR_B2B}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center gap-1.5 transition"
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase inline-flex items-center justify-center gap-2 shadow-md transition"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>WhatsApp</span>
+                      <span>Cotizar Lote por WhatsApp</span>
                     </a>
+                    <Link
+                      href="/corporativo"
+                      className="block w-full py-2.5 px-4 rounded-xl border border-slate-700 hover:border-amber-400 text-slate-200 font-bold text-xs uppercase text-center transition"
+                    >
+                      Calcular descuento por volumen
+                    </Link>
                   </div>
                 </div>
               </div>

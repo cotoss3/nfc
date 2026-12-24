@@ -273,7 +273,7 @@ export default function CorporativoCalculator() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider py-4 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-center group"
+            className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs uppercase tracking-wider py-4 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-center group"
           >
             <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform" />
             <span>Formalizar Cotización por WhatsApp</span>
