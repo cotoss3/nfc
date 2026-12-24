@@ -10,20 +10,42 @@ import {
 import AdminAuthGuard from '@/components/AdminAuthGuard';
 import { authService } from '@/lib/auth';
 
-const navItems = [
-  { id: 'dashboard', label: 'Resumen Ejecutivo', shortLabel: 'Resumen', icon: BarChart2, href: '/master-control' },
-  { id: 'whatsapp-leads', label: 'Leads WhatsApp', shortLabel: 'WhatsApp', icon: MessageCircle, href: '/master-control/whatsapp-leads' },
-  { id: 'etiquetas-demo', label: 'Etiquetas Demo (STTD)', shortLabel: 'Demos STTD', icon: Gift, href: '/master-control/etiquetas-demo' },
-  { id: 'comportamiento', label: 'Comportamiento', shortLabel: 'Comport.', icon: Activity, href: '/master-control/comportamiento' },
-  { id: 'inventario', label: 'Inventario & Lotes', shortLabel: 'Inventario', icon: Layers, href: '/master-control/inventario' },
-  { id: 'tag-scanner', label: 'Scanner & APK NFC', shortLabel: 'NFC APK', icon: QrCode, href: '/master-control/tag-scanner' },
-  { id: 'distribuidores', label: 'Distribuidores', shortLabel: 'Distrib.', icon: Briefcase, href: '/master-control/distribuidores' },
-  { id: 'pedidos', label: 'Pedidos (OMS)', shortLabel: 'Pedidos', icon: ShoppingCart, href: '/master-control/pedidos' },
-  { id: 'productos', label: 'Productos', shortLabel: 'Productos', icon: Package, href: '/master-control/productos' },
-  { id: 'clientes', label: 'Clientes & CRM', shortLabel: 'Clientes', icon: Users, href: '/master-control/clientes' },
-  { id: 'cards', label: 'Dispositivos TAG', shortLabel: 'TAGs', icon: CreditCard, href: '/master-control/cards' },
-  { id: 'cupones', label: 'Cupones', shortLabel: 'Cupones', icon: Tag, href: '/master-control/cupones' },
+const navGroups = [
+  {
+    title: 'Operación Diaria',
+    items: [
+      { id: 'dashboard', label: 'Resumen Ejecutivo', shortLabel: 'Resumen', icon: BarChart2, href: '/master-control' },
+      { id: 'whatsapp-leads', label: 'Leads WhatsApp', shortLabel: 'WhatsApp', icon: MessageCircle, href: '/master-control/whatsapp-leads' },
+      { id: 'pedidos', label: 'Pedidos (OMS)', shortLabel: 'Pedidos', icon: ShoppingCart, href: '/master-control/pedidos' },
+    ],
+  },
+  {
+    title: 'Dispositivos NFC',
+    items: [
+      { id: 'inventario', label: 'Inventario & Lotes', shortLabel: 'Inventario', icon: Layers, href: '/master-control/inventario' },
+      { id: 'cards', label: 'Dispositivos TAG', shortLabel: 'TAGs', icon: CreditCard, href: '/master-control/cards' },
+      { id: 'etiquetas-demo', label: 'Etiquetas Demo (STTD)', shortLabel: 'Demos STTD', icon: Gift, href: '/master-control/etiquetas-demo' },
+      { id: 'comportamiento', label: 'Comportamiento', shortLabel: 'Comport.', icon: Activity, href: '/master-control/comportamiento' },
+      { id: 'tag-scanner', label: 'Scanner & APK NFC', shortLabel: 'NFC APK', icon: QrCode, href: '/master-control/tag-scanner' },
+    ],
+  },
+  {
+    title: 'Clientes & B2B',
+    items: [
+      { id: 'clientes', label: 'Clientes & CRM', shortLabel: 'Clientes', icon: Users, href: '/master-control/clientes' },
+      { id: 'distribuidores', label: 'Distribuidores', shortLabel: 'Distrib.', icon: Briefcase, href: '/master-control/distribuidores' },
+    ],
+  },
+  {
+    title: 'Tienda',
+    items: [
+      { id: 'productos', label: 'Productos', shortLabel: 'Productos', icon: Package, href: '/master-control/productos' },
+      { id: 'cupones', label: 'Cupones', shortLabel: 'Cupones', icon: Tag, href: '/master-control/cupones' },
+    ],
+  },
 ];
+
+const navItems = navGroups.flatMap((g) => g.items);
 
 export default function MasterControlLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -108,30 +130,37 @@ export default function MasterControlLayout({ children }: { children: React.Reac
                 </button>
               </div>
 
-              {/* Navigation Items */}
-              <nav className="flex-1 px-4 py-4 space-y-1.5 overflow-y-auto">
-                {navItems.map((tab) => {
-                  const isActive = Boolean(pathname && (pathname === tab.href || (tab.href !== '/master-control' && pathname.startsWith(tab.href))));
-                  const Icon = tab.icon;
-                  return (
-                    <Link
-                      key={tab.id}
-                      href={tab.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
-                        isActive
-                          ? 'bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className={`w-4 h-4 ${isActive ? 'text-amber-600' : 'text-slate-400'}`} />
-                        <span>{tab.label}</span>
-                      </div>
-                      <ChevronRight className={`w-4 h-4 opacity-60 ${isActive ? 'text-amber-700' : 'text-slate-400'}`} />
-                    </Link>
-                  );
-                })}
+              {/* Navigation Items Grouped */}
+              <nav className="flex-1 px-4 py-4 space-y-4 overflow-y-auto">
+                {navGroups.map((group) => (
+                  <div key={group.title} className="space-y-1">
+                    <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                      {group.title}
+                    </p>
+                    {group.items.map((tab) => {
+                      const isActive = Boolean(pathname && (pathname === tab.href || (tab.href !== '/master-control' && pathname.startsWith(tab.href))));
+                      const Icon = tab.icon;
+                      return (
+                        <Link
+                          key={tab.id}
+                          href={tab.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
+                            isActive
+                              ? 'bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs'
+                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Icon className={`w-4 h-4 ${isActive ? 'text-amber-600' : 'text-slate-400'}`} />
+                            <span>{tab.label}</span>
+                          </div>
+                          <ChevronRight className={`w-4 h-4 opacity-60 ${isActive ? 'text-amber-700' : 'text-slate-400'}`} />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
               </nav>
 
               {/* Drawer Footer */}
@@ -168,25 +197,32 @@ export default function MasterControlLayout({ children }: { children: React.Reac
             </Link>
           </div>
           
-          <nav className="flex-1 px-4 py-4 space-y-1.5 overflow-y-auto">
-            {navItems.map((tab) => {
-              const isActive = pathname === tab.href || (tab.href !== '/master-control' && pathname.startsWith(tab.href));
-              const Icon = tab.icon;
-              return (
-                <Link
-                  key={tab.id}
-                  href={tab.href}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 group ${
-                    isActive
-                      ? 'bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-amber-600' : 'text-slate-400 group-hover:text-slate-700'}`} />
-                  {tab.label}
-                </Link>
-              );
-            })}
+          <nav className="flex-1 px-4 py-4 space-y-5 overflow-y-auto">
+            {navGroups.map((group) => (
+              <div key={group.title} className="space-y-1">
+                <p className="px-3 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                  {group.title}
+                </p>
+                {group.items.map((tab) => {
+                  const isActive = pathname === tab.href || (tab.href !== '/master-control' && pathname.startsWith(tab.href));
+                  const Icon = tab.icon;
+                  return (
+                    <Link
+                      key={tab.id}
+                      href={tab.href}
+                      className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 group ${
+                        isActive
+                          ? 'bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-amber-600' : 'text-slate-400 group-hover:text-slate-700'}`} />
+                      {tab.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
           <div className="p-4 mt-auto border-t border-slate-100 bg-slate-50/50">

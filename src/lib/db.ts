@@ -895,17 +895,40 @@ class LocalDbService {
     const cards = this.getCards();
     const users = this.getUsers();
 
-    const map: { [email: string]: CustomerSummary } = {};
+    const map: { [key: string]: CustomerSummary } = {};
+
+    const isGenericOrderEmail = (em: string) =>
+      !em ||
+      em === 'venta.visita@startap.com.pa' ||
+      em === 'ventas.visita@startap.com.pa' ||
+      em === 'ventas.visitas@startap.com.pa' ||
+      em.endsWith('@whatsapp.startap.com.pa') ||
+      em === 'sin@correo.com';
+
+    const isOwnStorePhone = (ph?: string) => {
+      const digits = (ph || '').replace(/\D/g, '');
+      return digits.endsWith('64839004');
+    };
 
     orders.forEach((o) => {
-      const email = (o.customer_email || '').trim().toLowerCase();
-      if (!email || email === 'admin@startap.com.pa' || email === 'info@startap.com.pa') return;
+      const rawEmail = (o.customer_email || '').trim().toLowerCase();
+      if (rawEmail === 'admin@startap.com.pa' || rawEmail === 'info@startap.com.pa') return;
 
-      if (!map[email]) {
-        map[email] = {
-          email,
-          name: o.customer_name || email.split('@')[0],
-          phone: o.customer_phone || '',
+      const generic = isGenericOrderEmail(rawEmail);
+      const cleanName = (o.customer_name || '').trim();
+      const key = generic
+        ? `presencial::${(cleanName || o.id).toLowerCase()}`
+        : rawEmail;
+      if (!key) return;
+
+      const displayEmail = generic ? 'Sin correo (Venta presencial)' : rawEmail;
+      const clientPhone = o.customer_phone && !isOwnStorePhone(o.customer_phone) ? o.customer_phone : '';
+
+      if (!map[key]) {
+        map[key] = {
+          email: displayEmail,
+          name: cleanName || (generic ? `Cliente ${o.id}` : rawEmail.split('@')[0]),
+          phone: clientPhone,
           ordersCount: 0,
           totalSpent: 0,
           lastOrderDate: o.created_at,
@@ -915,26 +938,32 @@ class LocalDbService {
         };
       }
 
-      map[email].ordersCount += 1;
-      map[email].totalSpent += o.total || 0;
-      if (new Date(o.created_at) > new Date(map[email].lastOrderDate)) {
-        map[email].lastOrderDate = o.created_at;
+      map[key].ordersCount += 1;
+      map[key].totalSpent += o.total || 0;
+      if (new Date(o.created_at) > new Date(map[key].lastOrderDate)) {
+        map[key].lastOrderDate = o.created_at;
       }
-      if (o.customer_phone && !map[email].phone) {
-        map[email].phone = o.customer_phone;
+      if (clientPhone && !map[key].phone) {
+        map[key].phone = clientPhone;
       }
-      if (o.customer_name && map[email].name === email.split('@')[0]) {
-        map[email].name = o.customer_name;
+      if (cleanName && map[key].name === rawEmail.split('@')[0]) {
+        map[key].name = cleanName;
       }
       if (o.shipping_province) {
-        map[email].province = o.shipping_province;
-        map[email].district = o.shipping_district;
+        map[key].province = o.shipping_province;
+        map[key].district = o.shipping_district;
       }
     });
 
     cards.forEach((c) => {
       const email = (c.owner_email || '').trim().toLowerCase();
-      if (!email || email === 'admin@startap.com.pa' || email === 'info@startap.com.pa' || email === 'unassigned') return;
+      if (
+        !email ||
+        email === 'admin@startap.com.pa' ||
+        email === 'info@startap.com.pa' ||
+        email === 'unassigned' ||
+        isGenericOrderEmail(email)
+      ) return;
 
       if (!map[email]) {
         map[email] = {

@@ -251,7 +251,7 @@ export default function ClientesPage() {
                     : null;
 
                   return (
-                    <tr key={c.email} className="hover:bg-slate-50 transition-colors">
+                    <tr key={`${c.email}-${c.name}`} className="hover:bg-slate-50 transition-colors">
                       <td className="p-4">
                         <p className="font-bold text-slate-900">{c.name}</p>
                         <p className="text-[10px] text-slate-400 font-mono mt-0.5">{c.email}</p>
