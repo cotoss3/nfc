@@ -37,10 +37,10 @@ const WA_HABLADOR_B2B = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompon
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Habladores de Acrílico Panamá | QR y NFC ($30) | starTAP',
+    absolute: 'Habladores de Acrílico y de Mesa en Panamá | starTAP',
   },
   description:
-    'Habladores de acrílico y de mesa en Panamá desde $30 con chip NFC y código QR. Ideales para reseñas de Google, menú e Instagram. Pago único y envío 24-48h.',
+    'Habladores de acrílico, habladores de mesa y habladores publicitarios en Panamá desde $30. Con código QR interactivo para tu negocio. Envío 24-48h.',
   keywords: [
     'hablador de acrilico',
     'habladores de acrilico',
@@ -52,7 +52,6 @@ export const metadata: Metadata = {
     'habladores publicitarios panama',
     'hablador qr',
     'hablador codigo qr',
-    'hablador nfc',
     'hablador de mostrador',
     'hablador restaurante',
   ],
@@ -60,9 +59,9 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Habladores de Acrílico Panamá | QR y NFC ($30) | starTAP',
+    title: 'Habladores de Acrílico y de Mesa en Panamá | starTAP',
     description:
-      'Habladores de acrílico, habladores de mesa y habladores publicitarios en Panamá con NFC y código QR. Pago único desde $30 y envío en 24-48h.',
+      'Habladores de acrílico, habladores de mesa y habladores publicitarios en Panamá desde $30 con código QR interactivo. Pago único y envío 24-48h.',
     url: PAGE_URL,
     siteName: 'starTAP Panamá',
     locale: 'es_PA',
@@ -72,15 +71,15 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/products/NFC10002/stand-nfc-resenas-google-startap-panama.webp`,
         width: 1000,
         height: 1000,
-        alt: 'Hablador de acrílico y stand de mesa con NFC y código QR en Panamá - starTAP',
+        alt: 'Hablador de mesa y acrílico con código QR interactivo en Panamá - starTAP',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Habladores de Acrílico Panamá | QR y NFC ($30) | starTAP',
+    title: 'Habladores de Acrílico y de Mesa en Panamá | starTAP',
     description:
-      'Habladores de acrílico y de mesa con NFC + QR en Panamá desde $30. Pago único sin mensualidades.',
+      'Habladores de acrílico, habladores de mesa y habladores publicitarios en Panamá desde $30.',
     images: [`${BASE_URL}/products/NFC10002/stand-nfc-resenas-google-startap-panama.webp`],
   },
 };
@@ -197,9 +196,9 @@ export default function HabladoresAcrilicoPanamaPage() {
                 <span>Habladores Inteligentes en Panamá · Pago Único</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.12]">
-                Habladores de Acrílico y de Mesa con{' '}
-                <span className="text-amber-400">NFC y Código QR</span> en Panamá
+              <h1 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight leading-[1.12]">
+                Habladores de Acrílico y{' '}
+                <span className="text-amber-400">Habladores de Mesa</span> en Panamá
               </h1>
 
               <p className="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -495,8 +494,8 @@ export default function HabladoresAcrilicoPanamaPage() {
                 <ShieldCheck className="w-4 h-4" />
                 <span>Pago por Yappy o Tarjeta · Envío a todo Panamá</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
-                ¿Listo para pedir tus habladores con QR y NFC?
+              <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+                ¿Listo para pedir tus habladores de mesa o acrílico?
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Escríbenos por WhatsApp para asesorarte con medidas, personalización con logo o descuentos por volumen.

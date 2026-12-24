@@ -126,7 +126,7 @@ export default function CalculadoraResenasGooglePage() {
               <span>Herramienta Gratuita para Negocios</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight">
               Calculadora de Reseñas de Google Maps
             </h1>
 
@@ -176,7 +176,7 @@ export default function CalculadoraResenasGooglePage() {
                 <Star className="w-4 h-4 fill-amber-400" />
                 <span>Siguiente paso en Panamá</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
                 Acelera tus reseñas de 5★ desde hoy
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
