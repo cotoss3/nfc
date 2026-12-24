@@ -114,7 +114,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Cierra tratos y recolecta reseñas',
     h1Destacado: 'donde vayas.',
     subtitulo:
-      'Lleva el SEO local y el networking en el bolsillo. Tarjeta de PVC Contactless 0.76mm ideal para meseros, vendedores, ejecutivos y personal en movimiento.',
+      'Lleva el SEO local y el networking en el bolsillo. Tarjeta NFC personalizada en PVC Contactless 0.76mm con código QR, ideal para meseros, vendedores, ejecutivos y personal en movimiento.',
     nombreCorto: 'Tarjeta',
     heroImagenAlt:
       'Tarjeta NFC starTAP para reseñas de Google, tamaño billetera, en la mano de un vendedor',
@@ -142,7 +142,7 @@ export const LANDINGS: LandingCopy[] = [
     faqs: [
       { q: '¿Puedo llevar la tarjeta en la billetera o colgarla al cuello?', a: 'Sí. Tiene el tamaño estándar de una tarjeta de crédito (8.5 × 5.4 cm), fabricada en PVC técnico 0.76mm fino y resistente.' },
       { q: '¿Necesito pagar alguna suscripción mensual?', a: 'No. La tarjeta NFC starTAP es de pago único. No cobramos mensualidades por usarla ni por acceder a tu panel.' },
-      { q: '¿Puedo agregar el logo de mi negocio?', a: 'Sí. Si lo deseas, puedes solicitar la impresión de tu logo personalizado en la tarjeta (+ $5.00).' },
+      { q: '¿Puedo pedir una tarjeta NFC personalizada con el logo de mi negocio?', a: 'Sí. Fabricamos tarjetas NFC personalizadas en Panamá con el logo de tu marca (+ $5.00), además del diseño base listo para usar con chip NFC y código QR.' },
       { q: '¿Funciona con cualquier teléfono inteligente?', a: 'Sí, con iPhone y Android mediante el chip NFC, o con el código QR impreso en el reverso.' },
       { q: '¿Puedo saber qué vendedor genera más reseñas?', a: 'Sí. Cada tarjeta tiene su propio código y su propio contador de escaneos en el panel.' },
     ],
@@ -154,7 +154,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Transforma cada rincón en',
     h1Destacado: 'reseñas de 5 estrellas.',
     subtitulo:
-      'Placa de Acrílico Premium de 3mm. La solución ideal para mostradores, cajas de cobro, puertas de cristal y paredes de atención en Panamá.',
+      'Placa código QR y NFC en Acrílico Premium de 3mm. La solución ideal para mostradores, cajas de cobro, puertas de cristal y paredes de atención en Panamá.',
     nombreCorto: 'Placa',
     heroImagenAlt:
       'Placa acrílica NFC starTAP adherida al mostrador de un local comercial en Panamá',
@@ -181,6 +181,7 @@ export const LANDINGS: LandingCopy[] = [
     ],
     faqs: [
       { q: '¿De qué material está hecha la placa NFC para mostrador?', a: 'Está fabricada en Acrílico Premium pulido de 3 mm de grosor con impresión de alta definición, ideal como letrero NFC junto a tu caja de cobro.' },
+      { q: '¿Funciona como placa código QR para reseñas de Google si el celular no tiene NFC?', a: 'Sí. Todas nuestras placas QR y NFC incluyen un código QR reseñas Google de alta definición impreso en el frente. Si un cliente tiene un celular sin NFC o funda gruesa, solo escanea el código QR y califica en 5 segundos.' },
       { q: '¿Funciona como letrero NFC en puertas de vidrio, mostradores o paredes en Panamá?', a: 'Sí. Por su formato plano y ligero en acrílico de 3 mm, puedes fijarla o colocarla fácilmente sobre mostradores, cristal, madera o pared. El cliente acerca su teléfono o escanea el código QR impreso y califica en Google Maps en 5 segundos.' },
       { q: '¿Puedo pedir una placa NFC personalizada con el logo de mi negocio?', a: 'Sí. La placa viene con el diseño estándar de Google Reviews y puedes solicitarla como placa NFC personalizada con el logo de tu empresa (+ $5.00), con entrega en 24-48h en Ciudad de Panamá y envíos al interior por Uno Express o Servientrega.' },
       { q: '¿Soporta la intemperie o salpicaduras de agua?', a: 'Sí. El chip NFC está sellado dentro del cuerpo de acrílico de 3 mm. Es impermeable, resiste la limpieza con alcohol y el calor de Panamá.' },
@@ -267,7 +268,7 @@ export const LANDINGS: LandingCopy[] = [
       { titulo: 'Ganas un seguidor real', texto: 'El cliente te sigue en el acto y puede etiquetarte en historias y fotos.' },
     ],
     faqs: [
-      { q: '¿Abre directo la aplicación de Instagram?', a: 'Sí, al acercar el teléfono o escanear el código QR se lanza la app oficial de Instagram con tu perfil listo para seguir.' },
+      { q: '¿Abre directo la aplicación de Instagram con NFC o código QR Instagram?', a: 'Sí, al acercar el teléfono o escanear el código QR para Instagram impreso en el stand se lanza la app oficial de Instagram con tu perfil listo para seguir.' },
       { q: '¿Puedo cambiar mi usuario de Instagram después?', a: 'Sí, el enlace se puede actualizar en cualquier momento desde tu panel de starTAP sin necesidad de cambiar el dispositivo físico.' },
       { q: '¿Necesita baterías o conectarse a corriente?', a: 'No. El chip NFC se energiza por inducción electromagnética con la antena del teléfono móvil del cliente. No requiere cables ni mantenimiento.' },
     ],
@@ -279,7 +280,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Multiplica tus seguidores de Instagram en el mostrador.',
     h1Destacado: 'Sin fricción.',
     subtitulo:
-      'Placa acrílica pulida de 3mm con diseño oficial de Instagram. Colócala en tu caja o mostrador para que cada cliente que pague se convierta en seguidor de tu marca.',
+      'Placa código QR y NFC acrílica pulida de 3mm con diseño oficial de Instagram. Colócala en tu caja o mostrador para que cada cliente que pague se convierta en seguidor de tu marca.',
     nombreCorto: 'Placa Instagram',
     heroImagenAlt:
       'Placa acrílica de mostrador starTAP con chip NFC y QR para Instagram en Panamá',
@@ -312,6 +313,7 @@ export const LANDINGS: LandingCopy[] = [
       { titulo: 'Comunidad en crecimiento', texto: 'Convierte clientes presenciales en seguidores fieles que ven tus historias a diario.' },
     ],
     faqs: [
+      { q: '¿Incluye código QR para Instagram además del chip NFC?', a: 'Sí. Funciona como placa código QR Instagram y chip NFC en la misma pieza, para que el 100% de tus clientes pueda seguir tu cuenta sin importar el modelo de teléfono.' },
       { q: '¿En qué superficies se puede instalar?', a: 'Al ser una placa liviana de acrílico de 3mm, puedes colocarla o fijarla fácilmente sobre madera, vidrio, mármol, acrílico y melamina.' },
       { q: '¿El pago incluye mensualidades?', a: 'No. Es un pago único de $35.00 de por vida, sin contratos ni suscripciones mensuales.' },
       { q: '¿Qué garantía tiene?', a: 'Cuenta con 12 meses de garantía de fábrica sobre el funcionamiento del chip NFC.' },

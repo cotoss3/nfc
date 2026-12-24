@@ -33,7 +33,7 @@ export async function generateMetadata({
     },
     'tarjeta-nfc-bolsillo': {
       title: 'Tarjeta NFC en Panamá ($20) — Reseñas y Contacto',
-      description: 'Tarjeta inteligente NFC + QR en Panamá para reseñas de Google o contacto digital. Pago único de $20 sin mensualidad. Envío 24-48h a todo Panamá.',
+      description: 'Tarjeta NFC personalizada con código QR en Panamá para reseñas de Google o contacto digital. Pago único de $20 sin mensualidad. Envío 24-48h.',
     },
     'stand-nfc-mesa': {
       title: 'Stand NFC Panamá | Soporte Reseñas Google ($30)',
@@ -45,15 +45,15 @@ export async function generateMetadata({
     },
     'placa-nfc-instagram': {
       title: 'Placa Instagram NFC para Seguidores ($35)',
-      description: 'Placa acrílica NFC + QR para ganar seguidores reales de Instagram en tu mostrador en Panamá. Pago único $35 sin mensualidades.',
+      description: 'Placa código QR Instagram y chip NFC en acrílico 3mm para ganar seguidores reales en tu mostrador en Panamá. Pago único $35 sin mensualidades.',
     },
     'tarjeta-nfc-instagram': {
       title: 'Tarjeta Instagram NFC para Seguidores ($20)',
-      description: 'Tarjeta PVC NFC + QR para abrir tu perfil de Instagram al instante en eventos y entregas en Panamá. Pago único $20 sin mensualidades.',
+      description: 'Tarjeta PVC con chip NFC y código QR para Instagram en eventos y entregas en Panamá. Pago único $20 sin mensualidades. Envío 24-48h.',
     },
     'stand-nfc-instagram': {
       title: 'Stand Instagram NFC para Seguidores ($30)',
-      description: 'Stand autoportante NFC + QR para mesas y cajas en Panamá. Tus clientes siguen tu cuenta de Instagram con 1 toque. $30 pago único.',
+      description: 'Stand autoportante con chip NFC y código QR Instagram para mesas y cajas en Panamá. Tus clientes te siguen con 1 toque. $30 pago único.',
     },
   };
 
