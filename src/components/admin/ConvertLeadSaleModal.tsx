@@ -480,7 +480,7 @@ export default function ConvertLeadSaleModal({
                     type="text"
                     value={tagSearch}
                     onChange={(e) => setTagSearch(e.target.value.toUpperCase())}
-                    placeholder="Buscar código (ej. STT-1001, STTP-1005, STTS-1010)"
+                    placeholder="Buscar código (Placa STT-, Tarjeta STTT- o Stand STTS-)"
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none"
                   />
                 </div>
