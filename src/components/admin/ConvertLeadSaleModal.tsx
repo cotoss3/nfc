@@ -274,49 +274,79 @@ export default function ConvertLeadSaleModal({
       const session = await authService.getSession();
       const token = session?.access_token;
 
-      // Calcular precio proporcional por TAG respetando el total final (sin duplicar órdenes en /api/pedidos)
+      // Calcular precio proporcional por TAG respetando el total final facturado
       const ratio = computedTotal > 0 ? finalTotalNum / computedTotal : 1;
-      const activated: { cardId: string; targetUrl: string; productName: string }[] = [];
 
-      // 1. Activar CADA TAG individualmente con su propia URL, plataforma y precio en /api/admin/cards
-      //    (`/api/admin/cards` ya sincroniza la venta del TAG en `orders` vía syncCardSaleToSupabase)
-      for (const it of items) {
+      const orderItemsPayload = items.map((it) => {
         const extra = it.customization === 'design' ? 15 : it.customization === 'logo' ? 5 : 0;
         const itemPrice = Number(((it.basePrice + extra) * ratio).toFixed(2));
         const label = it.tagLabel.trim() ? `${cleanBusiness} - ${it.tagLabel.trim()}` : cleanBusiness;
+        return {
+          id: `item-${it.cardId}`,
+          product_id: it.productId,
+          product_name: `${it.productName} (${it.cardId})`,
+          quantity: 1,
+          price: itemPrice,
+          has_custom_logo: it.customization === 'logo',
+          has_custom_design: it.customization === 'design',
+          has_qr_code: it.channels !== 'nfc',
+          initial_redirect_url: it.targetUrl.trim(),
+          business_name: label,
+        };
+      });
 
-        const resCard = await fetch('/api/admin/cards', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      const cardsPayload = items.map((it) => {
+        const extra = it.customization === 'design' ? 15 : it.customization === 'logo' ? 5 : 0;
+        const itemPrice = Number(((it.basePrice + extra) * ratio).toFixed(2));
+        const label = it.tagLabel.trim() ? `${cleanBusiness} - ${it.tagLabel.trim()}` : cleanBusiness;
+        return {
+          card_id: it.cardId,
+          is_active: true,
+          tipo_activacion: 'venta',
+          precio_venta: itemPrice,
+          target_url: it.targetUrl.trim(),
+          type: it.platformType,
+          channel: it.channels,
+          business_name: label,
+          owner_name: cleanOwner,
+          owner_email: cleanEmail,
+        };
+      });
+
+      // 1. Guardar UNA sola orden consolidada con TODOS los productos + total facturado y activar TODOS los TAGs
+      const resComplete = await fetch('/api/admin/cards', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          action: 'complete_whatsapp_order',
+          order: {
+            id: orderId,
+            customer_name: cleanBusiness,
+            customer_email: cleanEmail,
+            customer_phone: ownerPhone.trim() || '',
+            shipping_province: 'Panamá',
+            shipping_district: `WhatsApp · ${originChannel}`,
+            shipping_address: `Cierre WhatsApp (${refCode}) · ${items.length} TAG(s): ${items.map((i) => i.cardId).join(', ')}`,
+            payment_method: paymentMethod,
+            total: finalTotalNum,
+            items: orderItemsPayload,
           },
-          body: JSON.stringify({
-            action: 'upsert',
-            card: {
-              card_id: it.cardId,
-              is_active: true,
-              tipo_activacion: 'venta',
-              precio_venta: itemPrice,
-              target_url: it.targetUrl.trim(),
-              type: it.platformType,
-              channel: it.channels,
-              business_name: label,
-              owner_name: cleanOwner,
-              owner_email: cleanEmail,
-            },
-          }),
-        });
-        const cardData = await resCard.json().catch(() => null);
-        if (!resCard.ok || !cardData?.success) {
-          throw new Error(cardData?.error || `Error activando el TAG ${it.cardId}`);
-        }
-        activated.push({
-          cardId: it.cardId,
-          targetUrl: it.targetUrl.trim(),
-          productName: it.productName,
-        });
+          cards: cardsPayload,
+        }),
+      });
+      const completeData = await resComplete.json().catch(() => null);
+      if (!resComplete.ok || !completeData?.success) {
+        throw new Error(completeData?.error || 'Error guardando la orden consolidada y activando los TAGs');
       }
+
+      const activated = items.map((it) => ({
+        cardId: it.cardId,
+        targetUrl: it.targetUrl.trim(),
+        productName: it.productName,
+      }));
 
       // 2. Registrar UN solo hito WHATSAPP_SALE en Supabase site_visits amarrado al session_id del visitante
       const summaryLabel = items.map((i) => `${i.productName} (${i.cardId})`).join(' + ');

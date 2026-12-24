@@ -172,6 +172,72 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    if (action === 'complete_whatsapp_order') {
+      const { order, cards: orderCards } = body;
+      if (!order || !order.id || !Array.isArray(orderCards) || orderCards.length === 0) {
+        return NextResponse.json(
+          { success: false, error: 'order y cards (al menos 1 TAG) son obligatorios' },
+          { status: 400 }
+        );
+      }
+
+      const nowIso = new Date().toISOString();
+      const orderId = String(order.id).trim();
+      const totalFacturado = Number(order.total || 0);
+
+      // 1. Insertar UNA sola orden consolidada en `orders` con TODOS los productos y el total exacto
+      const { error: orderErr } = await supabaseAdmin.from('orders').upsert(
+        [
+          {
+            id: orderId,
+            customer_name: order.customer_name || 'Cliente WhatsApp',
+            customer_email: order.customer_email || 'venta.visita@startap.com.pa',
+            customer_phone: order.customer_phone || '',
+            shipping_province: order.shipping_province || 'Panamá',
+            shipping_district: order.shipping_district || 'Venta WhatsApp',
+            shipping_address: order.shipping_address || `Pedido WhatsApp ${orderId}`,
+            payment_method: order.payment_method || 'yappy',
+            payment_status: 'completed',
+            status: 'delivered',
+            total: totalFacturado,
+            items: Array.isArray(order.items) ? order.items : [],
+            created_at: nowIso,
+          },
+        ],
+        { onConflict: 'id' }
+      );
+
+      if (orderErr) {
+        return NextResponse.json({ success: false, error: `Error creando orden: ${orderErr.message}` }, { status: 500 });
+      }
+
+      // 2. Activar TODOS los TAGs físicos en `nfc_cards` vinculados a esta única orden (`order_id`)
+      //    Al quedar `order_id` apuntando a una orden completed, sync_sales nunca duplicará pedidos PED-VISITA.
+      const cardRows = orderCards.map((c: any) => ({
+        ...c,
+        card_id: String(c.card_id).trim().toUpperCase(),
+        order_id: orderId,
+        is_active: true,
+        tipo_activacion: 'venta',
+      }));
+
+      const { error: cardsErr } = await supabaseAdmin.from('nfc_cards').upsert(cardRows);
+      if (cardsErr) {
+        return NextResponse.json(
+          { success: false, error: `Orden creada (${orderId}) pero error activando TAGs: ${cardsErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        orderId,
+        total: totalFacturado,
+        activatedCount: cardRows.length,
+        message: `Orden ${orderId} facturada por $${totalFacturado.toFixed(2)} con ${cardRows.length} TAG(s) activados`,
+      });
+    }
+
     if (action === 'bulk_upsert') {
       if (!Array.isArray(cards) || cards.length === 0) {
         return NextResponse.json({ success: false, error: 'cards array es obligatorio' }, { status: 400 });
