@@ -136,29 +136,33 @@ export function trackPurchaseOnce(params: {
 export function registrarEventoVentaFisicaGA(params: {
   cardId: string;
   total: number;
-  sale: ResultadoVentaTag;
+  sale?: ResultadoVentaTag;
+  transactionId?: string;
+  tipoActivacion?: string;
   paymentType?: string;
   esCombo?: boolean;
 }): void {
   const { sale } = params;
   const tag = normalizarTag(params.cardId);
-  if (!tag || (sale.tipo !== 'prueba' && !sale.isNew)) return;
+  if (!tag) return;
+  if (sale && sale.tipo !== 'prueba' && !sale.isNew) return;
 
+  const tipo = sale ? sale.tipo : (params.tipoActivacion || 'venta');
   const monto = Number(params.total || 0);
   const { productId, productName } = productoDeTag(tag, params.esCombo);
 
-  if (sale.tipo !== 'venta' || monto <= 0) {
+  if (tipo !== 'venta' || monto <= 0) {
     trackGA('regalia_demo', {
       item_id: tag,
       card_id: tag,
       item_category: productId,
-      tipo_activacion: sale.tipo,
+      tipo_activacion: tipo,
     });
     return;
   }
 
   trackPurchaseOnce({
-    transaction_id: idPedidoVisita(tag),
+    transaction_id: params.transactionId || idPedidoVisita(tag),
     value: monto,
     currency: 'USD',
     affiliation: 'Venta Física Presencial',
