@@ -166,7 +166,8 @@ export const LANDINGS: LandingCopy[] = [
         texto:
           'Su cuerpo rígido en acrílico de 3mm es liviano y fácil de colocar en mostradores, puertas de cristal, madera, azulejo o metal sin necesidad de taladrar.',
         icono: 'zap',
-        imagenAlt: 'Instalación de una placa NFC adhesiva sobre una puerta de cristal',
+        imagen: '/products/NFC_10001/instalacion-placa-nfc-acrilica-mostrador-pared-panama.webp',
+        imagenAlt: 'Instalación sencilla de placa NFC acrílica starTAP en la entrada de un comercio en Panamá',
       },
       {
         titulo: 'Impermeable y resistente al tráfico constante',

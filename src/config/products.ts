@@ -65,6 +65,7 @@ export const PRODUCTS: ProductConfig[] = [
     image: '/products/NFC_10001/NFC_10001_Placa.webp',
     images: [
       '/products/NFC_10001/NFC_10001_Placa.webp',
+      '/products/NFC_10001/instalacion-placa-nfc-acrilica-mostrador-pared-panama.webp',
       '/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp',
       '/images/panel-gestion-dispositivos-nfc-startap-panama.webp'
     ],
