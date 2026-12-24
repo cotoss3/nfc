@@ -28,6 +28,7 @@ export type GAEventName =
   | 'purchase'
   | 'contact'
   | 'whatsapp_click'
+  | 'whatsapp_sale'
   | 'generate_lead'
   | 'regalia_demo'
   | 'scan_startap'
