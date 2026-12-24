@@ -108,6 +108,10 @@ const FAQS = [
     a: 'Sí. A diferencia de un hablador impreso que debes desechar cuando cambia una promoción o enlace, en starTAP actualizas el destino desde tu panel en segundos sin volver a imprimir ni comprar otro hablador.',
   },
   {
+    q: '¿Puedo usar un hablador como soporte Yappy QR o stand menú en mi restaurante?',
+    a: 'Sí. Al ser personalizables, puedes usar el hablador de mesa o la placa acrílica como soporte Yappy con tu código QR de cobro en caja, o como stand menú / placa menú QR y hablador de restaurante para que el cliente vea la carta digital o deje su reseña en Google.',
+  },
+  {
     q: '¿Sirven como table tent, tent card, porta menú o exhibidor de mesa en restaurantes?',
     a: 'Sí. Nuestro hablador de mesa autoportante en PVC técnico funciona como table tent, tent card, porta menú QR o exhibidor de mesa para restaurantes, cafeterías, hoteles y recepciones, resistiendo salpicaduras y limpieza diaria con alcohol.',
   },
@@ -543,7 +547,7 @@ export default function HabladoresAcrilicoPanamaPage() {
               <Utensils className="w-6 h-6 text-amber-500" />
               <h3 className="text-sm font-black text-slate-950 uppercase">Restaurantes y Cafeterías</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Úsalos como hablador de mesa, table tent o porta menú QR para captar reseñas de Google al entregar la cuenta, mostrar tu carta digital o sumar seguidores en Instagram.
+                Úsalos como hablador de restaurante, stand restaurante, stand menú, table tent o porta menú acrílico para mostrar tu código QR menú, captar reseñas de Google al entregar la cuenta o sumar seguidores en Instagram.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
@@ -555,9 +559,9 @@ export default function HabladoresAcrilicoPanamaPage() {
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
               <ShoppingBag className="w-6 h-6 text-amber-500" />
-              <h3 className="text-sm font-black text-slate-950 uppercase">Tiendas, Ferias y Mostradores</h3>
+              <h3 className="text-sm font-black text-slate-950 uppercase">Tiendas, Cajas y Soporte Yappy QR</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Habladores publicitarios con tu logo junto al punto de venta para conectar clientes físicos con tu catálogo de WhatsApp o redes sociales.
+                Habladores publicitarios con tu logo junto al punto de venta: ideales como soporte Yappy para mostrar tu código QR Yappy en caja, placa menú o enlace directo a tu catálogo de WhatsApp y reseñas.
               </p>
             </div>
           </section>
