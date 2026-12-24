@@ -1,9 +1,24 @@
 /**
- * Google Analytics 4 (GA4) E-commerce & Physical Sales tracking helper para starTAP Panamá.
- * ID de medición: G-VQH5VW4KF9
+ * Google Analytics 4 (GA4): único punto de envío de eventos de comercio electrónico.
+ *
+ * - `ensureGtag` crea la cola de GA4 y la configura. Los eventos se encolan aunque
+ *   gtag.js todavía no haya cargado, así que no se pierden al abrir la página
+ *   (caso del retorno de Tilopay a /checkout?status=success).
+ * - `trackPurchaseOnce` envía `purchase` una sola vez por `transaction_id` y sesión.
+ * - `registrarEventoVentaFisicaGA` informa las activaciones de Master Control con el
+ *   código del TAG como SKU (`item_id`).
  */
+import { getProductById } from '@/config/products';
+import { ResultadoVentaTag, idPedidoVisita, normalizarTag, productoDeTag } from '@/lib/tag-ventas';
 
 export const GA_MEASUREMENT_ID = 'G-VQH5VW4KF9';
+
+declare global {
+  interface Window {
+    dataLayer: any[];
+    gtag?: (...args: any[]) => void;
+  }
+}
 
 export type GAEventName =
   | 'view_item'
@@ -12,18 +27,79 @@ export type GAEventName =
   | 'begin_checkout'
   | 'purchase'
   | 'contact'
+  | 'whatsapp_click'
+  | 'generate_lead'
   | 'regalia_demo'
   | 'scan_startap'
   | 'redirect_complete'
   | 'ad_click_startap';
 
+/** Prepara gtag una sola vez. `js` y `config` deben ir en la cola antes que cualquier evento. */
+export function ensureGtag(): void {
+  if (typeof window === 'undefined' || window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    // gtag.js solo reconoce el objeto `arguments`, no un arreglo.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID, { page_path: window.location.pathname });
+}
+
 export function trackGA(eventName: GAEventName, params?: Record<string, unknown>): void {
-  if (typeof window === 'undefined' || !window.gtag) return;
+  if (typeof window === 'undefined') return;
   try {
-    window.gtag('event', eventName, params);
+    ensureGtag();
+    window.gtag?.('event', eventName, params);
   } catch (err) {
     console.warn('[GA4_TRACK_ERROR]', err);
   }
+}
+
+/**
+ * Clic hacia WhatsApp: qué botón lo generó y en qué página.
+ * La fuente de tráfico (Google, Instagram, directo...) la añade GA4 desde la sesión.
+ */
+export function trackWhatsApp(boton: string, texto = ''): void {
+  if (typeof window === 'undefined') return;
+  trackGA('contact', {
+    method: 'whatsapp',
+    boton_origen: boton,
+    pagina_origen: window.location.pathname,
+    // GA4 corta los parámetros a 100 caracteres.
+    boton_texto: texto.replace(/\s+/g, ' ').trim().slice(0, 100),
+  });
+}
+
+/**
+ * Formatea los artículos al estándar oficial de GA4 para e-commerce.
+ * Nombre y categoría salen del catálogo, para que un mismo producto se agrupe igual
+ * venga de la tienda o de Master Control.
+ */
+export function itemsParaGA(
+  items: {
+    product_id: string;
+    sku?: string;
+    product_name?: string;
+    quantity: number;
+    price?: number;
+    selected_color?: string;
+  }[]
+) {
+  return items.map((item, index) => {
+    const producto = getProductById(item.product_id || '');
+    return {
+      item_id: item.sku || item.product_id,
+      item_name: producto?.name || item.product_name || item.product_id,
+      item_category: producto?.id || item.product_id,
+      currency: 'USD',
+      price: item.price || 0,
+      quantity: item.quantity,
+      item_variant: item.selected_color || item.sku || 'Standard',
+      index,
+    };
+  });
 }
 
 /**
@@ -38,7 +114,7 @@ export function trackPurchaseOnce(params: {
   payment_type?: string;
   shipping?: number;
   coupon?: string;
-  items?: ReturnType<typeof itemsParaGA>;
+  items: ReturnType<typeof itemsParaGA>;
 }): void {
   if (typeof window === 'undefined') return;
   const txId = String(params.transaction_id || '').trim();
@@ -49,7 +125,9 @@ export function trackPurchaseOnce(params: {
   try {
     if (window.sessionStorage.getItem(dedupeKey)) return;
     window.sessionStorage.setItem(dedupeKey, '1');
-  } catch {}
+  } catch {
+    // Sin sessionStorage (modo restringido) se envía igual: GA4 también deduplica por transaction_id.
+  }
 
   trackGA('purchase', {
     transaction_id: txId,
@@ -59,100 +137,54 @@ export function trackPurchaseOnce(params: {
     ...(params.payment_type ? { payment_type: params.payment_type } : {}),
     ...(typeof params.shipping === 'number' ? { shipping: params.shipping } : {}),
     ...(params.coupon ? { coupon: params.coupon } : {}),
-    ...(params.items && params.items.length > 0 ? { items: params.items } : {}),
+    items: params.items,
   });
 }
 
-/** Formatea los artículos al estándar oficial de GA4 para e-commerce */
-export function itemsParaGA(
-  items: {
-    product_id: string;
-    sku?: string;
-    product_name?: string;
-    item_category?: string;
-    quantity: number;
-    price?: number;
-    selected_color?: string;
-  }[]
-) {
-  return items.map((item, index) => ({
-    item_id: item.sku || item.product_id,
-    item_name: item.product_name || item.product_id,
-    item_category: item.item_category || item.product_id,
-    currency: 'USD',
-    price: item.price || 0,
-    quantity: item.quantity,
-    item_variant: item.selected_color || (item.sku ? item.sku : 'Standard'),
-    index,
-  }));
-}
-
 /**
- * Registra en GA4 una Venta Física Presencial (cuando total > 0)
- * o un evento separado 'regalia_demo' (cuando total === 0) para no distorsionar el ticket promedio.
+ * Informa a GA4 la activación de un TAG desde Master Control:
+ * 'purchase' si es una venta con monto, 'regalia_demo' en cualquier otro caso.
+ * Recibe el resultado del servidor (`sale`): volver a editar un TAG ya vendido, o uno que
+ * salió en un pedido web pagado, no genera un evento nuevo.
  */
 export function registrarEventoVentaFisicaGA(params: {
-  transactionId: string;
   cardId: string;
   total: number;
-  tipoActivacion: 'venta' | 'regalia' | 'prueba';
+  sale: ResultadoVentaTag;
   paymentType?: string;
-  items?: {
-    product_id: string;
-    product_name?: string;
-    quantity: number;
-    price?: number;
-  }[];
+  esCombo?: boolean;
 }): void {
-  const cleanCardId = (params.cardId || '').trim().toUpperCase();
-  const monto = Number(params.total || 0);
+  const { sale } = params;
+  const tag = normalizarTag(params.cardId);
+  if (!tag || (sale.tipo !== 'prueba' && !sale.isNew)) return;
 
-  // Filtro estricto de Regalías y Demos ($0): NO disparar 'purchase'
-  if (params.tipoActivacion !== 'venta' || monto <= 0) {
+  const monto = Number(params.total || 0);
+  const { productId, productName } = productoDeTag(tag, params.esCombo);
+
+  if (sale.tipo !== 'venta' || monto <= 0) {
     trackGA('regalia_demo', {
-      card_id: cleanCardId,
-      tipo_activacion: params.tipoActivacion || 'prueba',
+      item_id: tag,
+      card_id: tag,
+      item_category: productId,
+      tipo_activacion: sale.tipo,
     });
     return;
   }
 
-  // Venta Física Pagada (total > 0)
-  let defaultProductId = 'placa-nfc-mostrador';
-  let defaultProductName = 'Placa NFC para Reseñas de Google';
-  if (cleanCardId.startsWith('STTS-')) {
-    defaultProductId = 'stand-nfc-mesa';
-    defaultProductName = 'Stand NFC de Mesa';
-  } else if (cleanCardId.startsWith('STTT-')) {
-    defaultProductId = 'tarjeta-nfc-bolsillo';
-    defaultProductName = 'Tarjeta NFC de Bolsillo';
-  }
-
-  const gaItems =
-    params.items && params.items.length > 0
-      ? itemsParaGA(
-          params.items.map((it) => ({
-            ...it,
-            sku: cleanCardId || it.product_id,
-            item_category: it.product_id,
-          }))
-        )
-      : itemsParaGA([
-          {
-            product_id: defaultProductId,
-            sku: cleanCardId || defaultProductId,
-            item_category: defaultProductId,
-            product_name: defaultProductName,
-            quantity: 1,
-            price: monto,
-          },
-        ]);
-
   trackPurchaseOnce({
-    transaction_id: params.transactionId || `PED-VISITA-${cleanCardId.replace(/[^A-Za-z0-9]/g, '')}`,
+    transaction_id: idPedidoVisita(tag),
     value: monto,
     currency: 'USD',
     affiliation: 'Venta Física Presencial',
-    payment_type: params.paymentType || 'Efectivo / Yappy Presencial',
-    items: gaItems,
+    payment_type: params.paymentType || 'Master Control (Activación Manual)',
+    items: itemsParaGA([
+      {
+        product_id: productId,
+        sku: tag,
+        product_name: productName,
+        quantity: 1,
+        price: monto,
+      },
+    ]),
   });
 }

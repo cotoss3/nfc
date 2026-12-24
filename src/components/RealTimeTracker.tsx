@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
+import { trackGA } from '@/lib/googleanalytics';
 
 function getDeviceType(): string {
   if (typeof window === 'undefined') return 'Desconocido';
@@ -22,19 +23,81 @@ function isSearchBot(): boolean {
   return /Googlebot|Google-InspectionTool|Storebot-Google|AdsBot-Google|Mediapartners-Google|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|Exabot|facebot|ia_archiver|Lighthouse|HeadlessChrome/i.test(ua);
 }
 
-function getOrSetSessionId(): string {
-  if (typeof window === 'undefined') return '';
+/**
+ * Genera o recupera el ID de sesión y el código corto legible (ej. ST-8K4P).
+ * El session_id incluye el refCode al inicio para poder reconstruir todo el recorrido en Supabase.
+ */
+function getOrSetSessionInfo(): { sessionId: string; refCode: string } {
+  if (typeof window === 'undefined') return { sessionId: '', refCode: '' };
   try {
-    let id = sessionStorage.getItem('startap_session_id');
-    if (!id) {
-      const timestamp = Date.now().toString(36).toUpperCase();
-      const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
-      id = `VIS-${timestamp}-${randomPart}`;
-      sessionStorage.setItem('startap_session_id', id);
+    let refCode = sessionStorage.getItem('startap_ref_code');
+    let sessionId = sessionStorage.getItem('startap_session_id');
+
+    if (!refCode) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      refCode = `ST-${code}`;
+      sessionStorage.setItem('startap_ref_code', refCode);
     }
-    return id;
+
+    if (!sessionId || !sessionId.startsWith(refCode)) {
+      const timestamp = Date.now().toString(36).toUpperCase();
+      sessionId = `${refCode}-${timestamp}`;
+      sessionStorage.setItem('startap_session_id', sessionId);
+    }
+
+    return { sessionId, refCode };
   } catch {
-    return `VIS-${Date.now().toString(36).toUpperCase()}`;
+    const fallback = `ST-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+    return { sessionId: fallback, refCode: fallback };
+  }
+}
+
+/**
+ * Captura y persiste el origen real de la primera visita (UTMs o document.referrer)
+ * para no perder la atribución cuando el visitante navega por varias páginas.
+ */
+function getOrSetTrafficSource(): string {
+  if (typeof window === 'undefined') return 'Enlace Directo';
+  try {
+    const existing = sessionStorage.getItem('startap_traffic_source');
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get('utm_source');
+    const utmMedium = params.get('utm_medium');
+    const utmCampaign = params.get('utm_campaign');
+
+    if (utmSource) {
+      const label = [utmSource, utmMedium, utmCampaign].filter(Boolean).join(' / ');
+      sessionStorage.setItem('startap_traffic_source', `UTM: ${label}`);
+      return `UTM: ${label}`;
+    }
+
+    if (existing) return existing;
+
+    let referrer = 'Enlace Directo / Navegador';
+    if (document.referrer) {
+      try {
+        const host = new URL(document.referrer).hostname.toLowerCase();
+        if (!host.includes('startap.com.pa') && !host.includes('localhost')) {
+          if (host.includes('google')) referrer = 'Google Search (SEO Orgánico)';
+          else if (host.includes('instagram')) referrer = 'Instagram (@startap507)';
+          else if (host.includes('facebook') || host.includes('fb.')) referrer = 'Facebook';
+          else if (host.includes('tiktok')) referrer = 'TikTok';
+          else if (host.includes('bing')) referrer = 'Bing Search';
+          else referrer = host;
+        }
+      } catch {
+        referrer = 'Enlace Directo / Navegador';
+      }
+    }
+
+    sessionStorage.setItem('startap_traffic_source', referrer);
+    return referrer;
+  } catch {
+    return 'Enlace Directo / Navegador';
   }
 }
 
@@ -55,28 +118,17 @@ export default function RealTimeTracker() {
     }
   }, [pathname]);
 
+  // 1. Tracking continuo de visitas y páginas vistas
   useEffect(() => {
     if (typeof window === 'undefined' || isSearchBot()) return;
 
-    // Do not track admin or client dashboard panel pages as public store traffic
     if (pathname && (pathname.startsWith('/master-control') || pathname.startsWith('/dashboard'))) {
       return;
     }
 
-    const sessionId = getOrSetSessionId();
+    const { sessionId } = getOrSetSessionInfo();
     const device = getDeviceType();
-    let referrer = 'Enlace Directo / WhatsApp';
-    if (document.referrer) {
-      try {
-        const host = new URL(document.referrer).hostname;
-        if (host.includes('google')) referrer = 'Google Search (SEO Organico)';
-        else if (host.includes('instagram')) referrer = 'Instagram Ads (@startap507)';
-        else if (host.includes('facebook')) referrer = 'Facebook Ads';
-        else referrer = host;
-      } catch (e) {
-        referrer = 'Enlace Directo / Navegador';
-      }
-    }
+    const referrer = getOrSetTrafficSource();
 
     let cartSummary = 'Carrito vacío';
     if (cartCount > 0 && firstItemName) {
@@ -104,7 +156,6 @@ export default function RealTimeTracker() {
       }).catch((err) => console.debug('Tracking ping error:', err));
     };
 
-    // Defer initial ping slightly so it does not compete with LCP/INP during route transitions
     const initialTimer = setTimeout(sendPing, 800);
     const interval = setInterval(sendPing, 45000);
 
@@ -114,6 +165,76 @@ export default function RealTimeTracker() {
     };
   }, [pathname, cartCount, cartTotal, firstItemName]);
 
+  // 2. Interceptor global de clics en WhatsApp: inyecta [Ref: ST-XXXX], registra en Supabase y dispara GA4
+  useEffect(() => {
+    if (typeof window === 'undefined' || isSearchBot()) return;
+    if (pathname && (pathname.startsWith('/master-control') || pathname.startsWith('/dashboard'))) {
+      return;
+    }
+
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute('href') || '';
+      if (!rawHref.includes('wa.me/50764839004')) return;
+
+      const { sessionId, refCode } = getOrSetSessionInfo();
+      const referrer = getOrSetTrafficSource();
+      const device = getDeviceType();
+      const currentPath = pathname || '/';
+
+      // Inyectar [Ref: ST-XXXX] al mensaje de WhatsApp si aún no está presente
+      try {
+        const url = new URL(anchor.href);
+        const existingText = url.searchParams.get('text') || 'Hola starTAP Panamá, quiero información sobre sus productos.';
+        if (!existingText.includes('[Ref:')) {
+          url.searchParams.set('text', `${existingText}\n[Ref: ${refCode}]`);
+          anchor.href = url.toString();
+        }
+      } catch {
+        // Ignorar si la URL no es parseable
+      }
+
+      // Enviar eventos a Google Analytics 4 (GA4)
+      trackGA('whatsapp_click', {
+        ref_id: refCode,
+        page_path: currentPath,
+        traffic_source: referrer,
+      });
+      trackGA('generate_lead', {
+        currency: 'USD',
+        value: cartTotal > 0 ? Number(cartTotal.toFixed(2)) : 35,
+        method: 'whatsapp',
+        ref_id: refCode,
+        page_path: currentPath,
+        traffic_source: referrer,
+      });
+
+      // Guardar el evento de clic en WhatsApp en Supabase (site_visits)
+      fetch('/api/tracking/ping', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: sessionId,
+          current_page: `WHATSAPP_CLICK -> ${currentPath}`,
+          referrer,
+          device,
+          has_cart: cartCount > 0,
+          cart_count: cartCount,
+          cart_total: cartTotal,
+          cart_summary: cartCount > 0 && firstItemName ? `${cartCount}x ${firstItemName} ($${cartTotal.toFixed(2)})` : 'Sin carrito',
+          page_start_time: new Date().toISOString(),
+          force_record: true,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    document.addEventListener('click', handleGlobalClick, true);
+    return () => document.removeEventListener('click', handleGlobalClick, true);
+  }, [pathname, cartCount, cartTotal, firstItemName]);
+
   return null;
 }
-

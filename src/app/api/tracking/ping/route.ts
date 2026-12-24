@@ -281,7 +281,57 @@ async function resolveLocation(ip: string, userProvince?: string, userDistrict?:
   return resolved;
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const refQuery = searchParams.get('ref')?.trim().toUpperCase();
+  const recentWhatsapp = searchParams.get('recent_whatsapp');
+
+  // 1. Búsqueda de recorrido completo por código Ref (ej. ST-8K4P) o session_id
+  if (refQuery) {
+    if (!supabase) {
+      return NextResponse.json({ success: false, error: 'Supabase no configurado' }, { status: 500 });
+    }
+    const normalized = refQuery.replace(/^\[?REF:\s*/i, '').replace(/\]$/, '').trim();
+    const { data, error } = await supabase
+      .from('site_visits')
+      .select('id, session_id, page, referrer, device, country, province, district, created_at')
+      .ilike('session_id', `%${normalized}%`)
+      .order('created_at', { ascending: true })
+      .limit(100);
+
+    if (error) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      ref: normalized,
+      steps: data || [],
+    });
+  }
+
+  // 2. Listado de los últimos clics en WhatsApp registrados
+  if (recentWhatsapp === '1') {
+    if (!supabase) {
+      return NextResponse.json({ success: false, error: 'Supabase no configurado' }, { status: 500 });
+    }
+    const { data, error } = await supabase
+      .from('site_visits')
+      .select('id, session_id, page, referrer, device, country, province, district, created_at')
+      .ilike('page', 'WHATSAPP_CLICK%')
+      .order('created_at', { ascending: false })
+      .limit(40);
+
+    if (error) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      leads: data || [],
+    });
+  }
+
   const sessions = getCleanActiveSessions();
   const stats = await getVisitorStats();
 
@@ -308,7 +358,8 @@ export async function POST(req: Request) {
       cart_summary,
       page_start_time,
       user_province,
-      user_district
+      user_district,
+      force_record
     } = body;
 
     if (!session_id) {
@@ -348,7 +399,7 @@ export async function POST(req: Request) {
     const isNewPage = !lastRecorded || lastRecorded.page !== (current_page || '/');
     const isStale = lastRecorded ? (Date.now() - lastRecorded.time > 30 * 60 * 1000) : false;
 
-    if (isNewPage || isStale) {
+    if (force_record || isNewPage || isStale) {
       sessionLastPage.set(session_id, { page: current_page || '/', time: Date.now() });
 
       if (supabase) {
