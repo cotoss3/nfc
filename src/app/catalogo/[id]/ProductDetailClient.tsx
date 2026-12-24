@@ -12,7 +12,7 @@ import { trackTikTok } from '@/lib/tiktokpixel';
 import ProductLanding from '@/components/landings/ProductLanding';
 import { getLandingCopy } from '@/lib/landings';
 import AutoConfigGuide from '@/components/AutoConfigGuide';
-import { trackGA } from '@/lib/googleanalytics';
+import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
 
 function isColorDisabled(productId: string, colorName: string): boolean {
   const normColor = (colorName || '').toLowerCase();
@@ -52,6 +52,7 @@ export default function ProductDetailClient({
   });
   const [businessName, setBusinessName] = useState('');
   const [hasCustomLogo, setHasCustomLogo] = useState(false);
+  const [hasCustomDesign, setHasCustomDesign] = useState(false);
   const [hasQrCode, setHasQrCode] = useState(false);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [logoFile, setLogoFile] = useState<string>('');
@@ -83,15 +84,15 @@ export default function ProductDetailClient({
       trackGA('view_item', {
         currency: 'USD',
         value: found.price,
-        items: [
+        items: itemsParaGA([
           {
-            item_id: found.id,
-            item_name: found.name,
+            product_id: found.id,
+            product_name: found.name,
             price: found.price,
             quantity: 1,
-            item_variant: validColor,
+            selected_color: validColor,
           },
-        ],
+        ]),
       });
     }
   }, [params.id]);
@@ -111,7 +112,7 @@ export default function ProductDetailClient({
     ? ['Acrílico Transparente', 'Acrílico Blanco', 'Acrílico Negro']
     : ['Blanco Brillante', 'Negro Mate']);
 
-  const logoPrice = hasCustomLogo ? 5 : 0;
+  const logoPrice = hasCustomDesign ? 15 : hasCustomLogo ? 5 : 0;
   const qrPrice = hasQrCode ? 3 : 0;
   const unitPrice = product.price + logoPrice + qrPrice;
   const totalPrice = unitPrice * quantity;
@@ -161,6 +162,7 @@ export default function ProductDetailClient({
       price: unitPrice,
       unit_price_base: product.price,
       has_custom_logo: hasCustomLogo,
+      has_custom_design: hasCustomDesign,
       has_qr_code: hasQrCode,
       logo_price: logoPrice,
       qr_price: qrPrice,
@@ -380,24 +382,27 @@ export default function ProductDetailClient({
               <div className="space-y-3 pt-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-brand-950">Personalización y Opciones (Opcionales)</p>
                 
-                {/* Logo Checkbox */}
+                {/* Logo Checkbox (+$5) */}
                 <div className={`border rounded-2xl p-4 sm:p-5 transition-all ${hasCustomLogo ? 'border-brand-950 bg-brand-50/60 shadow-sm' : 'border-brand-200 bg-white'}`}>
                   <label className="flex items-start space-x-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={hasCustomLogo}
-                      onChange={(e) => setHasCustomLogo(e.target.checked)}
+                      onChange={(e) => {
+                        setHasCustomLogo(e.target.checked);
+                        if (e.target.checked) setHasCustomDesign(false);
+                      }}
                       className="mt-0.5 h-4 w-4 accent-brand-950 rounded cursor-pointer"
                     />
                     <div className="flex-1">
                       <div className="flex justify-between items-center flex-wrap gap-1">
                         <span className="text-xs sm:text-sm font-bold text-brand-950 uppercase flex items-center gap-1.5">
                           <ImageIcon className="h-4 w-4 text-brand-600" />
-                          Agregar logo personalizado
+                          Solo tu logo (sobre plantilla base)
                         </span>
                         <span className="text-xs font-black text-brand-950 bg-white px-2 py-0.5 rounded-md border border-brand-200">+ $5.00 USD</span>
                       </div>
-                      <p className="text-xs text-brand-500 mt-1">Impresión de tu logo oficial en el frontal (Opcional si el cliente lo solicita).</p>
+                      <p className="text-xs text-brand-500 mt-1">Colocamos el logo oficial de tu negocio sobre nuestro diseño estándar.</p>
                     </div>
                   </label>
 
@@ -424,6 +429,31 @@ export default function ProductDetailClient({
                       )}
                     </div>
                   )}
+                </div>
+
+                {/* Full Custom Brand Design Checkbox (+$15) */}
+                <div className={`border rounded-2xl p-4 sm:p-5 transition-all ${hasCustomDesign ? 'border-amber-500 bg-amber-50/50 shadow-sm' : 'border-brand-200 bg-white'}`}>
+                  <label className="flex items-start space-x-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={hasCustomDesign}
+                      onChange={(e) => {
+                        setHasCustomDesign(e.target.checked);
+                        if (e.target.checked) setHasCustomLogo(false);
+                      }}
+                      className="mt-0.5 h-4 w-4 accent-brand-950 rounded cursor-pointer"
+                    />
+                    <div className="flex-1">
+                      <div className="flex justify-between items-center flex-wrap gap-1">
+                        <span className="text-xs sm:text-sm font-bold text-brand-950 uppercase flex items-center gap-1.5">
+                          <Zap className="h-4 w-4 text-amber-600" />
+                          Personalización de colores y diseño
+                        </span>
+                        <span className="text-xs font-black text-amber-950 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">+ $15.00 USD</span>
+                      </div>
+                      <p className="text-xs text-brand-600 mt-1">Rediseño completo con los colores de tu marca, tu logo y muestra digital previa por WhatsApp antes de imprimir.</p>
+                    </div>
+                  </label>
                 </div>
 
                 {/* QR Checkbox */}
@@ -496,8 +526,9 @@ export default function ProductDetailClient({
             {/* Direct WhatsApp Order / Inquiry CTA (Primary closing channel in Panama) */}
             <div className="space-y-1.5">
               <a
+                data-wa-origen="producto_pedir"
                 href={`https://wa.me/50764839004?text=${encodeURIComponent(
-                  `Hola starTAP Panamá, quiero pedir o consultar por:\n- Producto: ${product.name}\n- Cantidad: ${quantity}\n- Acabado: ${color}${businessName ? `\n- Negocio: ${businessName}` : ''}${hasCustomLogo ? '\n- Con logo personalizado' : ''}${hasQrCode ? '\n- Con código QR impreso' : ''}\n- Total estimado: $${totalPrice.toFixed(2)} USD`
+                  `Hola starTAP Panamá, quiero pedir o consultar por:\n- Producto: ${product.name}\n- Cantidad: ${quantity}\n- Acabado: ${color}${businessName ? `\n- Negocio: ${businessName}` : ''}${hasCustomDesign ? '\n- Con personalización de colores y diseño (+$15)' : hasCustomLogo ? '\n- Solo logo sobre plantilla base (+$5)' : ''}${hasQrCode ? '\n- Con código QR impreso' : ''}\n- Total estimado: $${totalPrice.toFixed(2)} USD`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -568,6 +599,7 @@ export default function ProductDetailClient({
               </p>
             </div>
             <a
+              data-wa-origen="producto_dudas"
               href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, tengo una consulta sobre ${product.name} ($${product.price.toFixed(2)} USD).`)}`}
               target="_blank"
               rel="noopener noreferrer"

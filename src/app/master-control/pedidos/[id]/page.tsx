@@ -195,7 +195,8 @@ export default function OrderDetailPage() {
                     <div className="text-xs text-slate-500 mt-1 space-y-0.5">
                       {item.selected_color && <div><span className="font-semibold text-slate-700">Variante:</span> {item.selected_color}</div>}
                       {item.business_name && <div><span className="font-semibold text-slate-700">Ficha:</span> {item.business_name}</div>}
-                      {item.has_custom_logo && <div><span className="font-semibold text-slate-700">Extra:</span> Logo Personalizado</div>}
+                      {item.has_custom_design && <div><span className="font-semibold text-amber-700">Extra:</span> Personalización de Colores y Diseño (+$15.00)</div>}
+                      {item.has_custom_logo && !item.has_custom_design && <div><span className="font-semibold text-slate-700">Extra:</span> Solo Logo (+$5.00)</div>}
                     </div>
                   </div>
                   <div className="text-right">

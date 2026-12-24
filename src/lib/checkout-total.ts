@@ -5,12 +5,14 @@ import { getPrecio } from '@/lib/precios';
 
 /** Extras que el cliente puede anadir en la landing de producto */
 export const PRECIO_LOGO = 5;
+export const PRECIO_DISENO_COMPLETO = 15;
 export const PRECIO_QR = 3;
 
 export interface ItemEntrada {
   product_id?: string;
   quantity?: number;
   has_custom_logo?: boolean;
+  has_custom_design?: boolean;
   has_qr_code?: boolean;
 }
 
@@ -56,7 +58,8 @@ export async function calcularTotal(
     if (product?.isPack) hasPack = true;
 
     const extras =
-      (item.has_custom_logo ? PRECIO_LOGO : 0) + (item.has_qr_code ? PRECIO_QR : 0);
+      (item.has_custom_design ? PRECIO_DISENO_COMPLETO : item.has_custom_logo ? PRECIO_LOGO : 0) +
+      (item.has_qr_code ? PRECIO_QR : 0);
 
     // Descuentos escalonados por volumen (3 uds: 10% | 5 uds: 15% | 10 uds: 20%)
     // Aplica a unidades regulares (no al pack comercial ni a ofertas fijas)

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { PRODUCTS, getProductById as getCentralProductById } from '@/config/products';
 import { Coupon, DEFAULT_COUPONS_LIST } from '@/config/shipping';
+import { clasificarActivacion, idPedidoVisita, productoDeTag } from '@/lib/tag-ventas';
 
 
 // Tipos del sistema
@@ -26,6 +27,7 @@ export interface OrderItem {
   price: number;
   unit_price_base?: number;
   has_custom_logo?: boolean;
+  has_custom_design?: boolean;
   has_qr_code?: boolean;
   logo_url?: string;
   logo_price?: number;
@@ -2123,6 +2125,11 @@ class LocalDbService {
     };
   }
 
+  /**
+   * Asienta la venta presencial en el almacenamiento local y descuenta el inventario.
+   * NO escribe en `orders` de Supabase: eso lo hace el servidor, con Service Role y
+   * `await`, en `lib/admin-sales-sync.ts`.
+   */
   registrarVentaVisita(params: {
     cardId: string;
     precioVenta: number;
@@ -2137,17 +2144,8 @@ class LocalDbService {
     const tipo = params.tipoActivacion || (params.precioVenta > 0 ? 'venta' : 'prueba');
     const precio = tipo === 'venta' ? Number(params.precioVenta || 0) : 0;
 
-    let productId = 'placa-nfc-mostrador';
-    let productName = 'Placa NFC para Reseñas de Google';
-    if (cleanId.startsWith('STTS-')) {
-      productId = 'stand-nfc-mesa';
-      productName = 'Stand NFC de Mesa';
-    } else if (cleanId.startsWith('STTT-')) {
-      productId = 'tarjeta-nfc-bolsillo';
-      productName = 'Tarjeta NFC de Bolsillo';
-    }
-
-    const orderId = `PED-VISITA-${cleanId.replace(/[^A-Za-z0-9]/g, '')}`;
+    const { productId, productName } = productoDeTag(cleanId);
+    const orderId = idPedidoVisita(cleanId);
     const orders = this.getOrders();
     const existingIdx = orders.findIndex(o => o.id === orderId);
 
@@ -2299,27 +2297,6 @@ class LocalDbService {
     }
 
     this.setStorageItem('nfc_orders', orders);
-
-    // Sincronizar Orden en Supabase
-    if (supabase) {
-      supabase.from('orders').upsert([{
-        id: orderObj.id,
-        customer_name: orderObj.customer_name,
-        customer_email: orderObj.customer_email,
-        customer_phone: orderObj.customer_phone,
-        shipping_province: orderObj.shipping_province,
-        shipping_district: orderObj.shipping_district,
-        shipping_address: orderObj.shipping_address,
-        payment_method: orderObj.payment_method,
-        payment_status: orderObj.payment_status,
-        status: orderObj.status,
-        total: orderObj.total,
-        items: orderObj.items,
-        created_at: orderObj.created_at
-      }]).then(({ error }) => {
-        if (error) console.error('Error sincronizando orden de visita en Supabase:', error);
-      });
-    }
 
     // Actualizar el Tag en nfc_cards: claimed=true, estado='configurado', order_id=orderId
     const cards = this.getCards();
@@ -2492,18 +2469,17 @@ class LocalDbService {
     const existingOrderIds = new Set(this.getOrders().map(o => o.id));
 
     for (const card of cards) {
-      const isVenta = (card.tipo_activacion === 'venta' && typeof card.precio_venta === 'number' && card.precio_venta > 0) || (typeof card.precio_venta === 'number' && card.precio_venta > 0);
-      const isRegalia = card.tipo_activacion === 'regalia';
+      const { tipo, precio } = clasificarActivacion(card.tipo_activacion, card.precio_venta);
 
-      if (isVenta || isRegalia) {
-        const orderId = `PED-VISITA-${card.card_id.replace(/[^A-Za-z0-9]/g, '')}`;
+      if (tipo !== 'prueba') {
+        const orderId = idPedidoVisita(card.card_id);
         if (!existingOrderIds.has(orderId)) {
           this.registrarVentaVisita({
             cardId: card.card_id,
-            precioVenta: isVenta ? Number(card.precio_venta || 0) : 0,
+            precioVenta: precio,
             label: card.label,
             targetUrl: card.target_url,
-            tipoActivacion: isVenta ? 'venta' : 'regalia'
+            tipoActivacion: tipo
           });
           existingOrderIds.add(orderId);
           count++;

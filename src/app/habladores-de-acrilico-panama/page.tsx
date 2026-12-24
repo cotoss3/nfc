@@ -100,8 +100,8 @@ const FAQS = [
     a: 'Un hablador tradicional de imprenta solo muestra un papel impreso estático. Un hablador inteligente starTAP incluye chip NFC 13.56 MHz y código QR HD que abren al instante tu ficha de reseñas en Google Maps, tu perfil de Instagram, tu WhatsApp o tu menú digital con solo acercar el celular.',
   },
   {
-    q: '¿Puedo personalizar los habladores publicitarios con el logo de mi negocio?',
-    a: 'Sí. Puedes pedir tus habladores con diseño base listos para usar o personalizarlos con el logo de tu empresa (+ $5.00 por unidad). Para pedidos corporativos desde 5, 15, 50 o 100 unidades aplicamos descuentos por volumen de hasta 40% OFF.',
+    q: '¿Puedo personalizar los habladores publicitarios con el logo y colores de mi negocio?',
+    a: 'Sí. Tienes dos opciones de personalización: solo tu logo sobre nuestra plantilla base (+ $5.00) o personalización completa de colores y diseño a medida de tu marca (+ $15.00, incluye vista previa digital). Para pedidos corporativos desde 5, 15, 50 o 100 unidades aplicamos descuentos por volumen de hasta 40% OFF.',
   },
   {
     q: '¿Puedo cambiar el enlace del hablador QR y NFC si cambio mi menú o promoción?',
@@ -308,6 +308,7 @@ export default function HabladoresAcrilicoPanamaPage() {
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2 justify-center lg:justify-start">
                 <a
+                  data-wa-origen="habladores_hero"
                   href={WA_HABLADOR_GENERAL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -358,7 +359,7 @@ export default function HabladoresAcrilicoPanamaPage() {
                 Elige tu Formato de Hablador
               </h2>
               <p className="text-sm text-slate-600">
-                Todos incluyen chip NFC + código QR impreso, sin mensualidades y con opción de logo personalizado (+ $5.00).
+                Todos incluyen chip NFC + código QR impreso, sin mensualidades. Personalización opcional: solo tu logo (+ $5.00) o diseño y colores completos de tu marca (+ $15.00).
               </p>
             </div>
 
@@ -392,6 +393,7 @@ export default function HabladoresAcrilicoPanamaPage() {
                   </div>
                   <div className="space-y-2">
                     <a
+                      data-wa-origen="habladores_mesa"
                       href={WA_HABLADOR_MESA}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -442,6 +444,7 @@ export default function HabladoresAcrilicoPanamaPage() {
                   </div>
                   <div className="space-y-2">
                     <a
+                      data-wa-origen="habladores_placa"
                       href={WA_PLACA_ACRILICO}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -485,6 +488,7 @@ export default function HabladoresAcrilicoPanamaPage() {
                 <div className="space-y-3 pt-3 border-t border-slate-800">
                   <div className="space-y-2">
                     <a
+                      data-wa-origen="habladores_empresas"
                       href={WA_HABLADOR_B2B}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -607,6 +611,7 @@ export default function HabladoresAcrilicoPanamaPage() {
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
               <a
+                data-wa-origen="habladores_cierre"
                 href={WA_HABLADOR_GENERAL}
                 target="_blank"
                 rel="noopener noreferrer"

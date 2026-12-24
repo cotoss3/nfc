@@ -417,6 +417,7 @@ export default function ProductLanding({ product }: { product: Product }) {
   });
 
   const [hasCustomLogo, setHasCustomLogo] = useState(false);
+  const [hasCustomDesign, setHasCustomDesign] = useState(false);
   const [isMobileCheckoutOpen, setIsMobileCheckoutOpen] = useState(false);
   const [addUpsellCard, setAddUpsellCard] = useState(false);
   const [hasQrCode, setHasQrCode] = useState(false);
@@ -443,7 +444,7 @@ export default function ProductLanding({ product }: { product: Product }) {
 
 
 
-  const logoPrice = hasCustomLogo ? 5 : 0;
+  const logoPrice = hasCustomDesign ? 15 : hasCustomLogo ? 5 : 0;
 
   const qrPrice = hasQrCode ? 3 : 0;
 
@@ -517,6 +518,8 @@ export default function ProductLanding({ product }: { product: Product }) {
       unit_price_base: product.price,
 
       has_custom_logo: hasCustomLogo,
+
+      has_custom_design: hasCustomDesign,
 
       has_qr_code: hasQrCode,
 
@@ -752,7 +755,10 @@ export default function ProductLanding({ product }: { product: Product }) {
 
                         checked={hasCustomLogo}
 
-                        onChange={(e) => setHasCustomLogo(e.target.checked)}
+                        onChange={(e) => {
+                          setHasCustomLogo(e.target.checked);
+                          if (e.target.checked) setHasCustomDesign(false);
+                        }}
 
                         className="mt-0.5 h-4 w-4 accent-brand-950 rounded cursor-pointer"
 
@@ -766,7 +772,7 @@ export default function ProductLanding({ product }: { product: Product }) {
 
                             <ImageIcon className="h-4 w-4 text-brand-600" aria-hidden="true" />
 
-                            Agregar logo personalizado
+                            Solo tu logo (sobre plantilla base)
 
                           </span>
 
@@ -776,7 +782,7 @@ export default function ProductLanding({ product }: { product: Product }) {
 
                         <span className="block text-xs text-brand-500 mt-1">
 
-                          Impresión de tu logo oficial en el frontal (Opcional si lo requieres).
+                          Colocamos el logo oficial de tu negocio sobre nuestro diseño estándar.
 
                         </span>
 
@@ -852,6 +858,37 @@ export default function ProductLanding({ product }: { product: Product }) {
 
                     )}
 
+                  </div>
+
+                  {/* Personalización completa de colores y diseño (+$15) */}
+                  <div
+                    className={`border rounded-2xl p-4 sm:p-5 transition-all ${
+                      hasCustomDesign ? 'border-amber-500 bg-amber-50/50 shadow-sm' : 'border-brand-200 bg-white'
+                    }`}
+                  >
+                    <label className="flex items-start space-x-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={hasCustomDesign}
+                        onChange={(e) => {
+                          setHasCustomDesign(e.target.checked);
+                          if (e.target.checked) setHasCustomLogo(false);
+                        }}
+                        className="mt-0.5 h-4 w-4 accent-brand-950 rounded cursor-pointer"
+                      />
+                      <span className="flex-1">
+                        <span className="flex justify-between items-center flex-wrap gap-1">
+                          <span className="text-xs sm:text-sm font-bold text-brand-950 uppercase flex items-center gap-1.5">
+                            <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                            Personalización de colores y diseño
+                          </span>
+                          <span className="text-xs font-black text-amber-950 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">+ $15.00 USD</span>
+                        </span>
+                        <span className="block text-xs text-brand-600 mt-1">
+                          Rediseño completo con los colores de tu marca, tu logo y muestra digital previa por WhatsApp antes de imprimir.
+                        </span>
+                      </span>
+                    </label>
                   </div>
 
 
@@ -1036,7 +1073,7 @@ export default function ProductLanding({ product }: { product: Product }) {
 
                     <a
 
-                      href={whatsappProducto}
+                      data-wa-origen="producto_dudas" href={whatsappProducto}
 
                       target="_blank"
 
@@ -1112,7 +1149,7 @@ export default function ProductLanding({ product }: { product: Product }) {
 
               <a
 
-                href={whatsappProducto}
+                data-wa-origen="producto_cierre" href={whatsappProducto}
 
                 target="_blank"
 
@@ -1656,7 +1693,7 @@ export default function ProductLanding({ product }: { product: Product }) {
         </div>
         <div className="flex gap-2 flex-1 justify-end">
           <a
-            href={whatsappProducto}
+            data-wa-origen="producto_barra_movil" href={whatsappProducto}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Consultar por WhatsApp"

@@ -109,7 +109,9 @@ export default function CheckoutPage() {
         const orderId = params.get('order');
         // El carrito todavia no esta hidratado aqui, asi que los datos del
         // evento salen del pedido guardado, no del estado de React.
-        const pedido = orderId ? dbLocal.getOrderById(orderId) : undefined;
+        const pedido = orderId
+          ? dbLocal.getOrderById(orderId) || dbLocal.getOrderById(`STP-${orderId}`)
+          : undefined;
         if (pedido) {
           track('Purchase', {
             ...itemsParaMeta(pedido.items),
@@ -127,7 +129,7 @@ export default function CheckoutPage() {
             value: Number(pedido.total || 0),
             currency: 'USD',
             affiliation: 'Tienda Online starTAP',
-            payment_type: pedido.payment_method || 'Tarjeta',
+            payment_type: 'Tarjeta (Tilopay)',
             items: itemsParaGA(pedido.items || []),
           });
           setCompletedOrder(pedido);
@@ -242,7 +244,7 @@ export default function CheckoutPage() {
     const itemsList = cart
       .map((item) => {
         const extras = [
-          item.has_custom_logo ? 'Logo personalizado' : '',
+          item.has_custom_design ? 'Personalización de colores y diseño (+$15)' : item.has_custom_logo ? 'Solo logo (+$5)' : '',
           item.has_qr_code ? 'Código QR' : '',
           item.selected_color ? `Acabado: ${item.selected_color}` : '',
           item.business_name ? `Negocio: ${item.business_name}` : '',
@@ -323,6 +325,7 @@ export default function CheckoutPage() {
       product_id: i.product_id,
       quantity: i.quantity,
       has_custom_logo: i.has_custom_logo,
+      has_custom_design: i.has_custom_design,
       has_qr_code: i.has_qr_code,
       price: i.price,
       is_upsell:
@@ -600,6 +603,7 @@ export default function CheckoutPage() {
               </div>
 
               <a
+                data-wa-origen="checkout_confirmacion"
                 href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola, acabo de realizar el pedido ${displayOrderId} a nombre de ${completedOrder?.name || name || 'Comercio'}. Tengo una consulta.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1280,6 +1284,7 @@ export default function CheckoutPage() {
                   {/* Mobile / Direct WhatsApp Fallback inside Checkout Form */}
                   <div className="lg:hidden pt-3 border-t border-slate-100">
                     <a
+                      data-wa-origen="checkout_movil"
                       href={generateCheckoutWhatsAppMessage()}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -1319,7 +1324,7 @@ export default function CheckoutPage() {
                             <span className="font-semibold text-slate-900 text-xs block truncate">{item.product_name}</span>
                             <span className="text-[11px] text-slate-500 block truncate mt-0.5">
                               {item.selected_color || ''}{item.business_name ? ` • ${item.business_name}` : ''}
-                              {item.has_custom_logo ? ' • Con Logo' : ''}
+                              {item.has_custom_design ? ' • Colores y Diseño (+$15)' : item.has_custom_logo ? ' • Solo Logo (+$5)' : ''}
                               {item.has_qr_code ? ' • Con QR' : ''}
                             </span>
                           </div>
@@ -1439,6 +1444,7 @@ export default function CheckoutPage() {
 
                   {/* Direct WhatsApp Checkout Assistance */}
                   <a
+                    data-wa-origen="checkout_resumen"
                     href={generateCheckoutWhatsAppMessage()}
                     target="_blank"
                     rel="noopener noreferrer"

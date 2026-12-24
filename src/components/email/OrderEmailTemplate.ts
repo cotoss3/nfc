@@ -5,6 +5,7 @@ export interface OrderItemPayload {
   selected_color?: string;
   business_name?: string;
   has_custom_logo?: boolean;
+  has_custom_design?: boolean;
   has_qr_code?: boolean;
 }
 
@@ -45,7 +46,7 @@ export function buildCustomerOrderEmailHtml(data: OrderEmailParams): string {
           }
           <div style="font-size: 11px; color: #64748b; line-height: 1.4;">
             ${item.selected_color ? `<strong>Acabado:</strong> ${item.selected_color}` : ''}
-            ${item.has_custom_logo ? ` • <span style="color:#0284c7; font-weight:bold;">Logo Personalizado (+ $5.00)</span>` : ''}
+            ${item.has_custom_design ? ` • <span style="color:#b45309; font-weight:bold;">Personalización de Colores y Diseño (+ $15.00)</span>` : item.has_custom_logo ? ` • <span style="color:#0284c7; font-weight:bold;">Solo Logo (+ $5.00)</span>` : ''}
             ${item.has_qr_code ? ` • <span style="color:#059669; font-weight:bold;">Código QR (+ $3.00)</span>` : ''}
           </div>
         </td>

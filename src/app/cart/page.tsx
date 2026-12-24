@@ -57,7 +57,7 @@ export default function CartPage() {
   const generateWhatsAppMessage = () => {
     const itemsList = cart.map(item => {
       const extras = [
-        item.has_custom_logo ? 'Logo personalizado' : '',
+        item.has_custom_design ? 'Personalización de colores y diseño (+$15)' : item.has_custom_logo ? 'Solo logo (+$5)' : '',
         item.has_qr_code ? 'Código QR' : '',
         item.selected_color ? `Acabado: ${item.selected_color}` : ''
       ].filter(Boolean).join(', ');
@@ -127,6 +127,7 @@ export default function CartPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
+              data-wa-origen="carrito_vacio"
               href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola starTAP Panamá, necesito ayuda para elegir un dispositivo NFC para mi negocio.')}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -163,6 +164,7 @@ export default function CartPage() {
           </div>
 
           <a
+            data-wa-origen="carrito_ayuda"
             href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola starTAP, tengo una consulta sobre los productos en mi carrito.')}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -272,9 +274,14 @@ export default function CartPage() {
                                 Negocio: {item.business_name}
                               </span>
                             )}
-                            {item.has_custom_logo && (
+                            {item.has_custom_design && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300/80">
+                                ✓ Colores y Diseño (+ $15.00)
+                              </span>
+                            )}
+                            {item.has_custom_logo && !item.has_custom_design && (
                               <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                                ✓ Logo (+ $5.00)
+                                ✓ Solo Logo (+ $5.00)
                               </span>
                             )}
                             {item.has_qr_code && (
