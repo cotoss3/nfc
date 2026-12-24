@@ -48,9 +48,19 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
     router.push('/checkout');
   };
 
-  const getWhatsAppLink = (productName: string) => {
-    const text = encodeURIComponent(`Hola, me interesa pedir el producto: ${productName} de StarTAP.`);
-    return `https://wa.me/50764839004?text=${text}`;
+  const getWhatsAppLink = (product: ProductConfig) => {
+    const price = `$${product.price.toFixed(2)} USD`;
+    let msg = `Hola starTAP Panamá, me interesa pedir ${product.name} (${price}).`;
+    if (product.isPack) {
+      msg = `Hola starTAP Panamá, quiero pedir el ${product.name} (${price} con envío gratis a todo Panamá).`;
+    } else if (product.category === 'plates') {
+      msg = `Hola starTAP Panamá, quiero pedir o consultar por la ${product.name} (${price}) para mi mostrador.`;
+    } else if (product.category === 'stands') {
+      msg = `Hola starTAP Panamá, quiero pedir o consultar por el ${product.name} (${price}) para mis mesas/mostrador.`;
+    } else if (product.category === 'cards') {
+      msg = `Hola starTAP Panamá, quiero pedir o consultar por la ${product.name} (${price}) para mi negocio/equipo.`;
+    }
+    return `https://wa.me/50764839004?text=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -163,7 +173,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       <span>Comprar Pack Ahora (Envío Gratis)</span>
                     </button>
                     <a
-                      href={getWhatsAppLink(specialPacks[0].name)}
+                      href={getWhatsAppLink(specialPacks[0])}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow"
@@ -321,7 +331,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <a
-                      href={getWhatsAppLink(product.name)}
+                      href={getWhatsAppLink(product)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase px-3.5 py-3 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-xs shrink-0"

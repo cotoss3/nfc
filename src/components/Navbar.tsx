@@ -7,10 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { ShoppingBag, Menu, X, Shield, LayoutDashboard, MessageCircle } from 'lucide-react';
 import { track } from '@/lib/fbpixel';
 import { trackTikTok } from '@/lib/tiktokpixel';
-
-const NAVBAR_WHATSAPP_URL =
-  'https://wa.me/50764839004?text=' +
-  encodeURIComponent('Hola starTAP Panamá, estoy en la web y me gustaría información sobre las placas y tarjetas NFC.');
+import { getContextualWhatsApp } from '@/components/WhatsAppButton';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,6 +24,9 @@ export default function Navbar() {
   }, []);
 
   const isActive = (path: string) => pathname === path;
+  const navbarWhatsappUrl = `https://wa.me/50764839004?text=${encodeURIComponent(
+    getContextualWhatsApp(pathname || '/').message
+  )}`;
 
   const navLinks = [
     { name: 'Inicio', href: '/' },
@@ -70,7 +70,7 @@ export default function Navbar() {
           <div className="flex items-center space-x-2 sm:space-x-3">
             {/* WhatsApp Direct CTA */}
             <a
-              href={NAVBAR_WHATSAPP_URL}
+              href={navbarWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
@@ -163,7 +163,7 @@ export default function Navbar() {
           ))}
           <div className="pt-2 border-t border-brand-100 mt-2 space-y-2">
             <a
-              href={NAVBAR_WHATSAPP_URL}
+              href={navbarWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {

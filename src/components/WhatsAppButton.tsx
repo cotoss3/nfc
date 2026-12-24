@@ -1,12 +1,56 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { getProductById } from '@/config/products';
 import { track } from '@/lib/fbpixel';
 import { trackTikTok } from '@/lib/tiktokpixel';
 
 const WHATSAPP_NUMBER = '50764839004';
 
-function getContextualMessage(pathname: string): { message: string; label: string } {
+function getProductCopy(slug: string): { message: string; label: string } {
+  const product = getProductById(slug);
+  if (product) {
+    const price = `$${product.price.toFixed(2)} USD`;
+    if (product.isPack) {
+      return {
+        message: `Hola starTAP Panamá, estoy viendo el ${product.name} (${price}, envío gratis) y quiero pedirlo o consultar por WhatsApp.`,
+        label: '¿Pedir este Pack por WhatsApp?',
+      };
+    }
+    if (product.category === 'plates') {
+      return {
+        message: `Hola starTAP Panamá, estoy viendo la ${product.name} (${price}) y quiero pedirla o consultar sobre envío y logo personalizado.`,
+        label: '¿Pedir esta Placa por WhatsApp?',
+      };
+    }
+    if (product.category === 'stands') {
+      return {
+        message: `Hola starTAP Panamá, estoy viendo el ${product.name} (${price}) y quiero pedirlo o consultar sobre envío y logo personalizado.`,
+        label: '¿Pedir este Stand por WhatsApp?',
+      };
+    }
+    if (product.category === 'cards') {
+      return {
+        message: `Hola starTAP Panamá, estoy viendo la ${product.name} (${price}) y quiero pedirla o consultar sobre envío y personalización.`,
+        label: '¿Pedir esta Tarjeta por WhatsApp?',
+      };
+    }
+    return {
+      message: `Hola starTAP Panamá, estoy viendo ${product.name} (${price}) y quiero pedirlo o consultar por WhatsApp.`,
+      label: '¿Pedir este producto por WhatsApp?',
+    };
+  }
+  return {
+    message: 'Hola starTAP Panamá, estoy viendo un producto en el catálogo y quiero cotizarlo o pedirlo por WhatsApp.',
+    label: '¿Quieres pedirlo por WhatsApp?',
+  };
+}
+
+export function getContextualWhatsApp(pathname: string): { message: string; label: string } {
+  if (pathname.startsWith('/catalogo/')) {
+    const slug = pathname.replace('/catalogo/', '').split('/')[0];
+    return getProductCopy(slug);
+  }
   if (pathname.startsWith('/checkout')) {
     return {
       message: 'Hola starTAP Panamá, estoy en el checkout y necesito ayuda para completar mi pedido.',
@@ -19,21 +63,27 @@ function getContextualMessage(pathname: string): { message: string; label: strin
       label: '¿Dudas con tu carrito?',
     };
   }
-  if (pathname.startsWith('/catalogo/')) {
-    return {
-      message: 'Hola starTAP Panamá, estoy viendo un dispositivo en el catálogo y quiero cotizarlo o pedirlo por WhatsApp.',
-      label: '¿Quieres pedirlo por WhatsApp?',
-    };
-  }
   if (pathname.startsWith('/catalogo')) {
     return {
-      message: 'Hola starTAP Panamá, estoy viendo el catálogo y me gustaría asesoría para elegir el mejor dispositivo NFC.',
+      message: 'Hola starTAP Panamá, estoy viendo el catálogo y me gustaría asesoría para elegir entre placa, stand o tarjeta NFC.',
       label: '¿Te ayudo a elegir?',
+    };
+  }
+  if (pathname.startsWith('/calculadora-resenas-google')) {
+    return {
+      message: 'Hola starTAP Panamá, estoy usando la Calculadora de Reseñas de Google y quiero asesoría para subir mi puntuación.',
+      label: 'Enviar mi meta por WhatsApp',
+    };
+  }
+  if (pathname.startsWith('/tarjetas-de-presentacion-digitales-panama')) {
+    return {
+      message: 'Hola starTAP Panamá, me interesan las tarjetas de presentación digitales NFC para mi negocio o equipo.',
+      label: 'Cotizar Tarjeta Digital NFC',
     };
   }
   if (pathname.startsWith('/corporativo')) {
     return {
-      message: 'Hola starTAP Panamá, quiero cotizar dispositivos NFC corporativos con logo para mi empresa.',
+      message: 'Hola starTAP Panamá, quiero cotizar placas, stands o tarjetas NFC corporativas con logo para mi empresa.',
       label: 'Cotizar para empresas',
     };
   }
@@ -45,18 +95,18 @@ function getContextualMessage(pathname: string): { message: string; label: strin
   }
   if (pathname.startsWith('/blog')) {
     return {
-      message: 'Hola starTAP Panamá, leí un artículo en su blog y quiero información sobre placas y tarjetas NFC para mi negocio.',
+      message: 'Hola starTAP Panamá, leí un artículo en su blog y quiero información sobre placas, stands y tarjetas NFC para mi negocio.',
       label: '¿Te asesoramos por WhatsApp?',
     };
   }
   if (pathname.startsWith('/resenas-google')) {
     return {
-      message: 'Hola starTAP Panamá, quiero aumentar las reseñas en Google Maps de mi negocio con sus dispositivos NFC.',
+      message: 'Hola starTAP Panamá, quiero aumentar las reseñas en Google Maps de mi negocio con placas o stands NFC.',
       label: 'Cotizar para mi negocio',
     };
   }
   return {
-    message: 'Hola starTAP Panamá, estoy en la web y quiero información para pedir dispositivos NFC para mi negocio.',
+    message: 'Hola starTAP Panamá, estoy en la web y quiero información para pedir placas, stands o tarjetas NFC para mi negocio.',
     label: '¿Necesitas ayuda? Escríbenos',
   };
 }
@@ -74,7 +124,7 @@ export default function WhatsAppButton() {
     return null;
   }
 
-  const { message, label } = getContextualMessage(pathname);
+  const { message, label } = getContextualWhatsApp(pathname);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   const handleClick = () => {

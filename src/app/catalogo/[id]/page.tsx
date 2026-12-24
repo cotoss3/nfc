@@ -29,15 +29,15 @@ export async function generateMetadata({
   const PRODUCT_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
     'placa-nfc-mostrador': {
       title: 'Placa NFC Reseñas Google Panamá ($35 Pago Único)',
-      description: 'Placa acrílica NFC + QR para mostrador en Panamá. Consigue reseñas en Google Maps con 1 toque. Pago único $35 sin mensualidades. Envío 24-48h.',
+      description: 'Placa NFC personalizada en acrílico 3mm con adhesivo 3M ($35 pago único). Letrero NFC + QR para conseguir reseñas en Google Maps en Panamá. Envío 24-48h.',
     },
     'tarjeta-nfc-bolsillo': {
       title: 'Tarjeta NFC en Panamá ($20) — Reseñas y Contacto',
       description: 'Tarjeta inteligente NFC + QR en Panamá para reseñas de Google o contacto digital. Pago único de $20 sin mensualidad. Envío 24-48h a todo Panamá.',
     },
     'stand-nfc-mesa': {
-      title: 'Stand NFC de Mesa para Reseñas Google ($30)',
-      description: 'Stand autoportante NFC + QR para mesas y mostradores en Panamá. Tus clientes califican en Google con 1 toque. $30 pago único sin mensualidades.',
+      title: 'Stand NFC Panamá | Soporte Reseñas Google ($30)',
+      description: 'Compra tu stand NFC en Panamá ($30 pago único). Soporte y display de mesa con chip NFC + QR para multiplicar tus reseñas en Google Maps. Envío 24-48h.',
     },
     'pack-trio-comercial': {
       title: 'Pack Trío NFC Panamá ($50 Envío Gratis)',
