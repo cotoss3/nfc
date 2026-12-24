@@ -1,5 +1,14 @@
 'use client';
 
+/**
+ * Seguimiento de visitas y de leads de WhatsApp en la web pública.
+ *
+ * 1. Envía a `/api/tracking/ping` la página, el origen y el carrito de cada visita.
+ * 2. Único rastreador de clics a WhatsApp: añade [Ref: ST-XXXX] al mensaje, guarda el lead
+ *    en Supabase y envía a GA4 `whatsapp_click` y `generate_lead`. No crear otro.
+ *    Cada enlace a wa.me lleva `data-wa-origen` para saber qué botón se usó (`boton_origen`).
+ */
+
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
@@ -101,6 +110,14 @@ function getOrSetTrafficSource(): string {
   }
 }
 
+/** Botón del que viene el clic; si el enlace no está marcado, la zona de la página. */
+function getBotonOrigen(enlace: Element): string {
+  const marcado = enlace.getAttribute('data-wa-origen');
+  if (marcado) return marcado;
+  const zona = enlace.closest('header, nav, footer, aside, article, main');
+  return zona ? `sin_marcar_${zona.tagName.toLowerCase()}` : 'sin_marcar';
+}
+
 export default function RealTimeTracker() {
   const pathname = usePathname();
   const { cart } = useCart();
@@ -173,6 +190,8 @@ export default function RealTimeTracker() {
     }
 
     const handleGlobalClick = (e: MouseEvent) => {
+      // `auxclick` cubre el botón central; el derecho no abre el enlace.
+      if (e.button > 1) return;
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
       if (!anchor) return;
@@ -184,6 +203,7 @@ export default function RealTimeTracker() {
       const referrer = getOrSetTrafficSource();
       const device = getDeviceType();
       const currentPath = pathname || '/';
+      const botonOrigen = getBotonOrigen(anchor);
 
       // Inyectar [Ref: ST-XXXX] al mensaje de WhatsApp si aún no está presente
       try {
@@ -191,6 +211,9 @@ export default function RealTimeTracker() {
         const existingText = url.searchParams.get('text') || 'Hola starTAP Panamá, quiero información sobre sus productos.';
         if (!existingText.includes('[Ref:')) {
           url.searchParams.set('text', `${existingText}\n[Ref: ${refCode}]`);
+          // searchParams codifica los espacios como "+" y WhatsApp podría mostrarlos tal cual.
+          // Un "+" real del mensaje ya va como %2B, así que el reemplazo es seguro.
+          url.search = url.search.replace(/\+/g, '%20');
           anchor.href = url.toString();
         }
       } catch {
@@ -202,14 +225,14 @@ export default function RealTimeTracker() {
         ref_id: refCode,
         page_path: currentPath,
         traffic_source: referrer,
+        boton_origen: botonOrigen,
       });
       trackGA('generate_lead', {
-        currency: 'USD',
-        value: cartTotal > 0 ? Number(cartTotal.toFixed(2)) : 35,
         method: 'whatsapp',
         ref_id: refCode,
         page_path: currentPath,
         traffic_source: referrer,
+        boton_origen: botonOrigen,
       });
 
       // Guardar el evento de clic en WhatsApp en Supabase (site_visits)
@@ -233,7 +256,11 @@ export default function RealTimeTracker() {
     };
 
     document.addEventListener('click', handleGlobalClick, true);
-    return () => document.removeEventListener('click', handleGlobalClick, true);
+    document.addEventListener('auxclick', handleGlobalClick, true);
+    return () => {
+      document.removeEventListener('click', handleGlobalClick, true);
+      document.removeEventListener('auxclick', handleGlobalClick, true);
+    };
   }, [pathname, cartCount, cartTotal, firstItemName]);
 
   return null;

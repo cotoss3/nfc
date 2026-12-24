@@ -270,6 +270,7 @@ export default function CorporativoCalculator() {
 
           {/* Direct WhatsApp CTA Button */}
           <a
+            data-wa-origen="corporativo_calculadora"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"

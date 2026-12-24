@@ -83,7 +83,15 @@ export default function CorporativoClient() {
     
     setIsSubmitted(true);
     setTimeout(() => {
-      window.open(whatsappUrl, '_blank');
+      // Se abre con un enlace real para que RealTimeTracker añada la referencia y mida el lead.
+      const enlace = document.createElement('a');
+      enlace.href = whatsappUrl;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      enlace.dataset.waOrigen = 'corporativo_formulario';
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
     }, 800);
   };
 
@@ -114,6 +122,7 @@ export default function CorporativoClient() {
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <a
+                data-wa-origen="corporativo_hero"
                 href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent('Hola starTAP, quisiera cotizar tecnología NFC corporativa para mi empresa')}`}
                 target="_blank"
                 rel="noopener noreferrer"

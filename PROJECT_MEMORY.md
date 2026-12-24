@@ -165,6 +165,35 @@ El proyecto cuenta con una infraestructura de conocimiento construida con `graph
 
 ## 📝 10. BITÁCORA DE PROGRESO
 
+### 24 dic 2026 (Antigravity) — Tracking WhatsApp (`ST-XXXX`) + Conversión a Venta/Facturación → GA4 + SEO Habladores/Calculadora
+- **Tracking WhatsApp + Facturación → GA4 (`52ba449`, `7620350`, `72abdb4`, `22fd07d`, `0ddce8d`):**
+  - `RealTimeTracker.tsx`: asigna `startap_ref_code` (`ST-XXXX`) embebido en `session_id`, persiste origen/UTM, anexa `[Ref: ST-XXXX]` a todo enlace `wa.me/50764839004`, guarda `WHATSAPP_CLICK -> <ruta>` en `site_visits` y dispara en GA4 `whatsapp_click` + `generate_lead` (`ref_id`, `page_path`, `traffic_source`).
+  - Nueva pantalla `/master-control/whatsapp-leads`: ranking de canales, últimos clics a WhatsApp, buscador de línea de tiempo completa por `ST-XXXX` y formulario **"Convertir Visitante en Venta & Facturación"** que crea pedido `WA-ST-XXXX` en `/api/pedidos`, registra `WHATSAPP_SALE` en `site_visits` y dispara `purchase` + `whatsapp_sale` a GA4 (`ref_id`, `value`, `traffic_source`, `landing_page`, `page_path`, `product_id`, `payment_type`).
+  - **En GA4 (`G-VQH5VW4KF9`):** registrar dimensiones personalizadas `ref_id` (`Ref WhatsApp`) y `traffic_source` (`Origen Sesion`); marcar como **Eventos clave**: `whatsapp_click`, `generate_lead`, `whatsapp_sale` y `purchase`.
+  - Se subió `src/lib/tag-ventas.ts` (`7620350`) y se hicieron retrocompatibles `itemsParaGA` (`item_category?`) y `registrarEventoVentaFisicaGA` (`sale?`, `transactionId?`, `tipoActivacion?`) para desbloquear el build en Vercel.
+- **Pricing personalización 2 niveles (`f5e5e0b`):** Solo tu logo (`+$5`, `has_custom_logo`) vs. Personalización de colores y diseño (`+$15`, `has_custom_design`) en `checkout-total.ts`, fichas, carrito, checkout, emails, Master Control y FAQs.
+- **Nuevas landings SEO + DataForSEO PA:** `/calculadora-resenas-google` y `/habladores-de-acrilico-panama` (Rich Snippet `Product`, sin 3M, Stand/Hablador PVC $30, Placa acrílico 3mm $35, `table tent`, `tent card`, `soporte yappy`, `stand menu`). Garantía 12 meses acotada a defectos de fábrica en `/devoluciones`.
+
+### 24 dic 2026 — Auditoría del tracking de ventas (GA4 + `orders`)
+- **Causa raíz 1:** `/api/admin/cards` escribía `nfc_cards.updated_at`, columna que NO existe en Supabase: crear, editar o activar un TAG desde Cards, Inventario o Etiquetas demo fallaba con 500 y la pantalla decía que sí. Quitado; ahora el panel muestra el error.
+- **Causa raíz 2:** en el retorno de Tilopay, `purchase` se disparaba antes de que existiera `gtag` y se perdía, pero quedaba marcado como enviado. `ensureGtag` encola los eventos.
+- Nuevo `src/lib/tag-ventas.ts` (producto por prefijo, id `PED-VISITA-…`, venta/regalía/prueba) y `src/lib/admin-cards-client.ts`. El formato de `transaction_id` NO cambió.
+- `purchase` físico: `item_id` = código del TAG, `item_category` = slug. Solo sale si el servidor confirma venta nueva (`sale.isNew`, según `orders`): reeditar un TAG vendido, o uno de un pedido web pagado, no vuelve a contar.
+- `orders` de Master Control se escribe solo en servidor (Service Role + await); quitado el upsert sin await de `registrarVentaVisita`. `sync_sales` lee solo Supabase, paginado, y reporta errores.
+- Validado: `tsc` 0 errores, `npm run build` y pruebas en memoria. No probado contra la base ni GA4 reales.
+- WhatsApp: se adoptó el plan de Fernando. `RealTimeTracker` es el ÚNICO rastreador: `whatsapp_click` + `generate_lead` con `ref_id`, `page_path`, `traffic_source` y `boton_origen`. Se retiró `contact`/`WhatsAppTracker` para no contar doble. `generate_lead` va sin `value`: un clic no es dinero (decisión de Fernando). **Todo enlace nuevo a wa.me debe llevar `data-wa-origen`.**
+- **Ojo:** los commits f5e5e0b y 52ba449 subieron `googleanalytics.ts` y `db.ts` sin `src/lib/tag-ventas.ts` (quedó sin agregar a git) y Vercel falló. Hay que subir TODO `src/` junto.
+- **Pendiente:** verificar SKUs en GA4 con una venta real; corregir el TAG mal escrito `SSTTS-1028`; `/api/admin/tags` no exige sesión de administrador (cualquiera puede activar TAGs o crear ventas).
+
+### 4 dic 2026 — Búsqueda de nicho nuevo de ingreso rápido por SEO (Panamá)
+- Se consultó DataForSEO (credenciales solo desde .env.local) con 280 keywords de servicios; destaca el cluster "facturación electrónica DGI" (~25-33 mil búsquedas/mes, CPC ~$0.9, competencia baja) por obligatoriedad escalonada de la DGI.
+- Pendiente: decidir si se arma sitio guía + captación de leads para PAC/contadores; verificar programas de referidos de los PAC. No se tocó código de starTAP.
+
+### 3 dic 2026 — Validación de productos personalizados (plotter, bordadora, DTF, UV DTF, láser) para RufPixel
+- Se usaron las credenciales de `.env.local` (DataForSEO) solo para consultas de volumen (Google Ads, Panamá) y top 10 orgánico. Sin cambios de código en starTAP.
+- Resultado: 123 keywords medidas, demanda total ~3.000 búsquedas/mes en Panamá; las ideas nuevas (placa de canción, toppers, tarjetas metálicas, placas mascotas) quedan en el mínimo (10). Scripts en `$HOME/work` de la sesión (no en el repo).
+- Pendiente: validar prototipos en redes (Instagram/TikTok) con RufPixel antes de montar la tienda dedicada.
+
 > Regla permanente: **toda sesión de trabajo se registra aquí antes de terminar.**
 > Entrada nueva arriba. Formato: fecha · qué se hizo · qué quedó pendiente.
 > Fernando maneja el deploy por su propio proceso de GitHub; el código se deja

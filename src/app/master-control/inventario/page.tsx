@@ -42,7 +42,8 @@ import {
   ShieldCheck,
   Warehouse
 } from 'lucide-react';
-import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
+import { registrarEventoVentaFisicaGA } from '@/lib/googleanalytics';
+import { llamarApiTarjetas } from '@/lib/admin-cards-client';
 
 export interface InventoryBatch {
   id: string; // e.g. LOTE-2026-09A
@@ -742,7 +743,7 @@ export default function InventarioPage() {
   const avgOrderTicket = totalOrdersCount > 0 ? totalRevenue / totalOrdersCount : 0;
 
   // TAG creation handler
-  const handleCreateTag = (e: React.FormEvent) => {
+  const handleCreateTag = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!tagCode.trim()) return alert('Ingresa el código serial (ej. STT-1050)');
 
@@ -770,6 +771,9 @@ export default function InventarioPage() {
       created_at: new Date().toISOString(),
     };
 
+    const res = await llamarApiTarjetas({ action: 'upsert', card: newCardObj });
+    if (!res.success) return alert(`No se pudo guardar el TAG ${cleanCode}: ${res.error}`);
+
     const existingIdx = cards.findIndex(c => c.card_id === cleanCode);
     const updated = existingIdx !== -1
       ? cards.map((c, idx) => (idx === existingIdx ? newCardObj : c))
@@ -777,77 +781,28 @@ export default function InventarioPage() {
     setCards(updated);
     dbLocal.setStorageItem('nfc_cards', updated);
 
-    authService.getSession().then(session => {
-      const token = session?.access_token;
-      fetch('/api/admin/cards', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify({ action: 'upsert', card: newCardObj })
-      }).catch(err => console.error('Error insertando tarjeta en API admin:', err));
-    });
-
-    // Registrar orden presencial en OMS / Inventario y disparar Analítica GA4
-    if (tagTipoActivacion === 'venta' && numericPrice > 0) {
-      const resVenta = dbLocal.registrarVentaVisita({
+    // Inventario local y GA4, solo con la venta ya asentada por el servidor
+    if (res.sale?.synced) {
+      dbLocal.registrarVentaVisita({
         cardId: cleanCode,
         precioVenta: numericPrice,
         customerName: cleanName,
         customerEmail: cleanEmail !== 'admin@startap.com.pa' ? cleanEmail : undefined,
         label: newCardObj.label,
         targetUrl: newCardObj.target_url,
-        tipoActivacion: 'venta',
+        tipoActivacion: res.sale.tipo,
       });
-
-      const txId = resVenta.order?.id || `PED-VISITA-${cleanCode.replace(/[^A-Za-z0-9]/g, '')}`;
-      const prodId = cleanCode.startsWith('STTS-')
-        ? 'stand-nfc-mesa'
-        : cleanCode.startsWith('STTT-')
-        ? 'tarjeta-nfc-bolsillo'
-        : 'placa-nfc-mostrador';
-      const prodName = cleanCode.startsWith('STTS-')
-        ? 'Stand NFC de Mesa'
-        : cleanCode.startsWith('STTT-')
-        ? 'Tarjeta NFC de Bolsillo'
-        : 'Placa NFC para Reseñas de Google';
-
-      trackGA('purchase', {
-        transaction_id: txId,
-        value: numericPrice,
-        currency: 'USD',
-        affiliation: 'Venta Física Presencial',
-        payment_type: tagMetodoPago,
-        items: itemsParaGA([
-          {
-            product_id: prodId,
-            sku: cleanCode,
-            item_category: prodId,
-            product_name: prodName,
-            quantity: 1,
-            price: numericPrice,
-          },
-        ]),
+    }
+    if (res.sale) {
+      registrarEventoVentaFisicaGA({
+        cardId: cleanCode,
+        total: numericPrice,
+        sale: res.sale,
+        paymentType: tagMetodoPago,
       });
-    } else {
-      if (tagTipoActivacion === 'regalia') {
-        dbLocal.registrarVentaVisita({
-          cardId: cleanCode,
-          precioVenta: 0,
-          customerName: cleanName,
-          customerEmail: cleanEmail !== 'admin@startap.com.pa' ? cleanEmail : undefined,
-          label: newCardObj.label,
-          targetUrl: newCardObj.target_url,
-          tipoActivacion: 'regalia',
-        });
+      if (res.sale.error) {
+        alert(`El TAG se guardó, pero su venta no se asentó en pedidos: ${res.sale.error}`);
       }
-
-      // Filtro de Regalías y Demos (total === 0): NO disparar 'purchase'
-      trackGA('regalia_demo', {
-        card_id: cleanCode,
-        tipo_activacion: tagTipoActivacion,
-      });
     }
 
     setTagSuccessMsg(`¡TAG "${newCardObj.card_id}" creado y registrado exitosamente!`);

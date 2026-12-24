@@ -1,3 +1,9 @@
+/**
+ * API de administración de TAGs (`nfc_cards`) para Master Control.
+ * Exige sesión de un correo administrador y escribe con Service Role. Al crear, editar o
+ * activar un TAG asienta su venta en `orders` y devuelve el resultado en `sale`, que el
+ * panel usa para decidir qué evento enviar a GA4.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { syncCardSaleToSupabase } from '@/lib/admin-sales-sync';
@@ -124,17 +130,18 @@ export async function POST(request: NextRequest) {
       const cleanId = String(card_id).trim().toUpperCase();
       const { data: updatedRows, error } = await supabaseAdmin
         .from('nfc_cards')
-        .update({ is_active, updated_at: new Date().toISOString() })
+        .update({ is_active })
         .eq('card_id', cleanId)
         .select('*');
 
       if (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
       }
-      if (is_active && updatedRows && updatedRows[0]) {
-        await syncCardSaleToSupabase(supabaseAdmin, updatedRows[0]);
+      if (!updatedRows || updatedRows.length === 0) {
+        return NextResponse.json({ success: false, error: `El TAG ${cleanId} no existe en la base` }, { status: 404 });
       }
-      return NextResponse.json({ success: true, message: `Estado actualizado a ${is_active}` });
+      const sale = is_active ? await syncCardSaleToSupabase(supabaseAdmin, updatedRows[0]) : null;
+      return NextResponse.json({ success: true, sale, message: `Estado actualizado a ${is_active}` });
     }
 
     if (action === 'upsert') {
@@ -144,8 +151,7 @@ export async function POST(request: NextRequest) {
 
       const cardPayload = {
         ...card,
-        card_id: String(card.card_id).trim().toUpperCase(),
-        updated_at: new Date().toISOString()
+        card_id: String(card.card_id).trim().toUpperCase()
       };
 
       const { error } = await supabaseAdmin
@@ -156,13 +162,12 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
       }
 
-      const saleSync = await syncCardSaleToSupabase(supabaseAdmin, cardPayload);
+      const sale = await syncCardSaleToSupabase(supabaseAdmin, cardPayload);
       return NextResponse.json({
         success: true,
-        order_id: saleSync.orderId || null,
-        sale_synced: saleSync.synced,
-        message: saleSync.synced
-          ? `Tarjeta guardada y venta registrada en Master Control (${saleSync.orderId})`
+        sale,
+        message: sale.synced
+          ? `Tarjeta guardada y venta registrada en Master Control (${sale.orderId})`
           : 'Tarjeta guardada exitosamente'
       });
     }
@@ -172,11 +177,9 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, error: 'cards array es obligatorio' }, { status: 400 });
       }
 
-      const now = new Date().toISOString();
       const payload = cards.map(c => ({
         ...c,
-        card_id: String(c.card_id).trim().toUpperCase(),
-        updated_at: now
+        card_id: String(c.card_id).trim().toUpperCase()
       }));
 
       const { error } = await supabaseAdmin
@@ -185,6 +188,9 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      }
+      for (const c of payload) {
+        await syncCardSaleToSupabase(supabaseAdmin, c);
       }
       return NextResponse.json({ success: true, message: `${cards.length} tarjetas guardadas exitosamente` });
     }

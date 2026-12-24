@@ -304,6 +304,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                   </p>
                 </div>
                 <a
+                  data-wa-origen="blog_articulo_banner"
                   href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, leí el artículo "${post.titulo}" y quiero cotizar dispositivos NFC para mi negocio.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -353,6 +354,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                     </p>
                     <div className="mt-6 flex flex-col sm:flex-row gap-3">
                       <a
+                        data-wa-origen="blog_articulo_cierre"
                         href="https://wa.me/50764839004?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20tarjetas%20NFC%20en%20el%20blog%20de%20starTAP%20y%20quiero%20cotizar%20dispositivos%20para%20mi%20negocio."
                         target="_blank"
                         rel="noopener noreferrer"
@@ -378,6 +380,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                     </p>
                     <div className="mt-6 flex flex-col sm:flex-row gap-3">
                       <a
+                        data-wa-origen="blog_articulo_cierre"
                         href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -498,6 +501,7 @@ export default function ArticuloPage({ params }: { params: { slug: string } }) {
                 </p>
                 <div className="space-y-2">
                   <a
+                    data-wa-origen="blog_articulo_lateral"
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"

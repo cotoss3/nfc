@@ -71,6 +71,7 @@ export default function CtaAuditoria() {
 
       <div className="mt-6 flex flex-col sm:flex-row gap-3">
         <a
+          data-wa-origen="blog_auditoria"
           href={WHATSAPP_REVISION}
           target="_blank"
           rel="noopener noreferrer"

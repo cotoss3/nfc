@@ -159,6 +159,7 @@ export default function BlogHub() {
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a
+              data-wa-origen="blog_listado"
               href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, estuve viendo el blog y quiero asesoría sobre placas NFC y reseñas en Google Maps para mi negocio.')}`}
               target="_blank"
               rel="noopener noreferrer"

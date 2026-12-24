@@ -1,7 +1,15 @@
+/**
+ * API del Tag Scanner: consulta, configura y activa TAGs, y sincroniza ventas.
+ * - GET: buscar un TAG, listar todos, siguiente libre y `action=sync_sales`
+ *   (lee `nfc_cards` de Supabase y asienta en `orders` las ventas que falten).
+ * - POST: guarda un TAG o un Combo Pack Trío. La venta se asienta en `orders` con
+ *   Service Role y su resultado vuelve en `sale` / `extra_sales` para GA4.
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { dbLocal } from '@/lib/db';
 import { syncAllSalesFromSupabase, syncCardSaleToSupabase } from '@/lib/admin-sales-sync';
+import type { ResultadoVentaTag } from '@/lib/tag-ventas';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -80,19 +88,15 @@ export async function GET(request: NextRequest) {
 
   // ACCIÓN: Sincronizar ventas y pruebas retroactivas en el reporte de órdenes (OMS)
   if (action === 'sync_sales') {
-    const [sbRes, localRes] = await Promise.all([
-      syncAllSalesFromSupabase(supabase),
-      dbLocal.sincronizarVentasRetroactivas(),
-    ]);
-    const totalSync = (sbRes.sincronizadas || 0) + (localRes.sincronizadas || 0);
-    return NextResponse.json({
-      success: true,
-      message: `Sincronizadas ${totalSync} ventas/activaciones en el reporte de órdenes`,
-      sincronizadas: totalSync,
-      supabase_sincronizadas: sbRes.sincronizadas,
-      evaluadas: sbRes.evaluadas,
-      error_supabase: sbRes.error || null,
-    });
+    const res = await syncAllSalesFromSupabase(supabase);
+    return NextResponse.json(
+      {
+        success: !res.error,
+        message: `Sincronizadas ${res.sincronizadas} ventas/activaciones en el reporte de órdenes`,
+        ...res,
+      },
+      { status: res.error ? 500 : 200 }
+    );
   }
 
   // ACCIÓN: Listar todos los TAGs, métricas de stock libre y conteos de escaneo
@@ -380,98 +384,93 @@ async function configureSingleTag(params: {
     }
   }
 
-  // 2. Persistir en Supabase
+  // 2. Persistir en Supabase. Si falla se lanza el error: no se puede asentar la venta
+  // (ni informarla a GA4) de un TAG que no quedó guardado.
   if (supabase) {
-    try {
-      const payload: any = {
-        target_url: finalUrl,
-        nfc_target_url: finalUrl,
-        qr_target_url: finalUrl,
-        channels,
-        type,
-      };
-      if (cleanProvidedLabel !== undefined) payload.label = cleanProvidedLabel;
-      if (group_name) payload.group_name = group_name;
-      if (typeof is_active === 'boolean') payload.is_active = is_active;
-      if (tipo_activacion) payload.tipo_activacion = tipo_activacion;
-      if (typeof precio_venta === 'number') payload.precio_venta = precio_venta;
-      if (cleanOwnerEmail) {
-        payload.owner_email = cleanOwnerEmail;
-        if (isClientEmail) {
-          payload.claimed = true;
-          payload.estado = finalUrl ? 'configurado' : 'asignado';
-        }
+    const payload: any = {
+      target_url: finalUrl,
+      nfc_target_url: finalUrl,
+      qr_target_url: finalUrl,
+      channels,
+      type,
+    };
+    if (cleanProvidedLabel !== undefined) payload.label = cleanProvidedLabel;
+    if (group_name) payload.group_name = group_name;
+    if (typeof is_active === 'boolean') payload.is_active = is_active;
+    if (tipo_activacion) payload.tipo_activacion = tipo_activacion;
+    if (typeof precio_venta === 'number') payload.precio_venta = precio_venta;
+    if (cleanOwnerEmail) {
+      payload.owner_email = cleanOwnerEmail;
+      if (isClientEmail) {
+        payload.claimed = true;
+        payload.estado = finalUrl ? 'configurado' : 'asignado';
       }
-      if (cleanOwnerName) payload.owner_name = cleanOwnerName;
+    }
+    if (cleanOwnerName) payload.owner_name = cleanOwnerName;
 
-      const { data, error } = await supabase
-        .from('nfc_cards')
-        .update(payload)
-        .eq('card_id', cleanId)
-        .select();
+    const { data, error } = await supabase
+      .from('nfc_cards')
+      .update(payload)
+      .eq('card_id', cleanId)
+      .select();
 
-      if (error || !data || data.length === 0) {
-        if (auto_create) {
-          await supabase.from('nfc_cards').insert([{
-            card_id: cleanId,
-            activation_code: cleanId,
-            owner_id: isClientEmail ? 'user-assigned' : 'admin',
-            owner_name: cleanOwnerName || (cleanOwnerEmail ? cleanOwnerEmail.split('@')[0] : 'Administrador starTAP'),
-            owner_email: cleanOwnerEmail || 'info@startap.com.pa',
-            label: finalLabel,
-            target_url: finalUrl,
-            nfc_target_url: finalUrl,
-            qr_target_url: finalUrl,
-            group_name: group_name || 'General',
-            is_active: is_active ?? true,
-            tipo_activacion: tipo_activacion || 'prueba',
-            precio_venta: typeof precio_venta === 'number' ? precio_venta : 0,
-            channels,
-            type,
-            claimed: isClientEmail ? true : false,
-            estado: isClientEmail ? (finalUrl ? 'configurado' : 'asignado') : 'en_stock',
-          }]);
-        }
+    if (error || !data || data.length === 0) {
+      if (auto_create) {
+        const { error: insertError } = await supabase.from('nfc_cards').insert([{
+          card_id: cleanId,
+          activation_code: cleanId,
+          owner_id: isClientEmail ? 'user-assigned' : 'admin',
+          owner_name: cleanOwnerName || (cleanOwnerEmail ? cleanOwnerEmail.split('@')[0] : 'Administrador starTAP'),
+          owner_email: cleanOwnerEmail || 'info@startap.com.pa',
+          label: finalLabel,
+          target_url: finalUrl,
+          nfc_target_url: finalUrl,
+          qr_target_url: finalUrl,
+          group_name: group_name || 'General',
+          is_active: is_active ?? true,
+          tipo_activacion: tipo_activacion || 'prueba',
+          precio_venta: typeof precio_venta === 'number' ? precio_venta : 0,
+          channels,
+          type,
+          claimed: isClientEmail ? true : false,
+          estado: isClientEmail ? (finalUrl ? 'configurado' : 'asignado') : 'en_stock',
+        }]);
+        if (insertError) throw new Error(`No se pudo guardar el TAG ${cleanId}: ${(error || insertError).message}`);
+      } else if (error) {
+        throw new Error(`No se pudo guardar el TAG ${cleanId}: ${error.message}`);
       }
-    } catch (err) {
-      console.error('Error al guardar en Supabase:', err);
     }
   }
 
-  // 3. Sincronización con Inventario y Pedidos (OMS) — local + Supabase Admin (await garantizado)
-  let orderInfo: any = null;
-  const isExplicitVenta = is_active && ((tipo_activacion === 'venta' && typeof precio_venta === 'number' && precio_venta > 0) || (typeof precio_venta === 'number' && precio_venta > 0));
-  const isExplicitRegalia = is_active && !isExplicitVenta && tipo_activacion === 'regalia';
+  // 3. Asentar la venta en `orders` y, si procede, descontar el inventario
+  const sale = await syncCardSaleToSupabase(supabase, {
+    card_id: cleanId,
+    label: finalLabel,
+    target_url: finalUrl,
+    owner_name: cleanOwnerName,
+    owner_email: cleanOwnerEmail,
+    customer_phone: customerPhone,
+    is_active,
+    tipo_activacion,
+    precio_venta,
+  });
 
-  if (isExplicitVenta || isExplicitRegalia) {
-    const resolvedTipo = isExplicitVenta ? 'venta' : 'regalia';
-    const resolvedPrice = isExplicitVenta ? Number(precio_venta || 0) : 0;
-
+  let orderInfo: ReturnType<typeof dbLocal.registrarVentaVisita> | null = null;
+  // Sin Supabase (desarrollo local) la venta vive solo en el almacenamiento local.
+  if (sale.synced || (!supabase && is_active && sale.tipo !== 'prueba')) {
     orderInfo = dbLocal.registrarVentaVisita({
       cardId: cleanId,
-      precioVenta: resolvedPrice,
+      precioVenta: sale.tipo === 'venta' ? Number(precio_venta) : 0,
       customerName: cleanOwnerName,
       customerEmail: cleanOwnerEmail,
       customerPhone,
       label: finalLabel,
       targetUrl: finalUrl,
-      tipoActivacion: resolvedTipo
-    });
-
-    await syncCardSaleToSupabase(supabase, {
-      card_id: cleanId,
-      label: finalLabel,
-      target_url: finalUrl,
-      owner_name: cleanOwnerName,
-      owner_email: cleanOwnerEmail,
-      customer_phone: customerPhone,
-      is_active,
-      tipo_activacion: resolvedTipo,
-      precio_venta: resolvedPrice,
+      tipoActivacion: sale.tipo,
     });
   }
 
-  return { cleanId, orderInfo };
+  return { cleanId, orderInfo, sale };
 }
 
 /**
@@ -531,6 +530,7 @@ export async function POST(request: NextRequest) {
 
     // 2. Si es un Combo Pack (ej. 1 Placa $50 + 2 Tarjetas de Regalía $0), configurar las tarjetas adicionales automáticamente
     const configuredExtras: string[] = [];
+    const extraSales: ({ card_id: string } & ResultadoVentaTag)[] = [];
     if (Array.isArray(combo_extra_cards) && combo_extra_cards.length > 0) {
       for (const extraCode of combo_extra_cards) {
         if (!extraCode || !String(extraCode).trim()) continue;
@@ -550,6 +550,7 @@ export async function POST(request: NextRequest) {
           type,
         });
         configuredExtras.push(extraRes.cleanId);
+        extraSales.push({ card_id: extraRes.cleanId, ...extraRes.sale });
       }
     }
 
@@ -564,7 +565,9 @@ export async function POST(request: NextRequest) {
       target_url: finalUrl,
       tipo_activacion,
       precio_venta,
-      order_id: mainRes.orderInfo?.order?.id,
+      order_id: mainRes.sale.orderId,
+      sale: mainRes.sale,
+      extra_sales: extraSales,
       order: mainRes.orderInfo?.order || null,
       nfc_link: `https://startap.com.pa/r/${mainRes.cleanId}?m=nfc`,
       qr_link: `https://startap.com.pa/r/${mainRes.cleanId}?m=qr`,
@@ -572,6 +575,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (err: any) {
     console.error('Error en POST /api/admin/tags:', err);
-    return NextResponse.json({ error: 'Error procesando la solicitud', details: err.message }, { status: 500 });
+    return NextResponse.json({ error: err?.message || 'Error procesando la solicitud' }, { status: 500 });
   }
 }

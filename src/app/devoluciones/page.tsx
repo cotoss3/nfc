@@ -162,6 +162,7 @@ export default function DevolucionesPage() {
               <p className="text-xs text-slate-500">Escríbenos directamente con tu número de pedido o comprobante de pago.</p>
             </div>
             <a
+              data-wa-origen="devoluciones"
               href="https://wa.me/50764839004?text=Hola%2C%20necesito%20coordinar%20una%20devoluci%C3%B3n%20o%20garant%C3%ADa%20de%20mi%20pedido%20starTAP."
               target="_blank"
               rel="noopener noreferrer"

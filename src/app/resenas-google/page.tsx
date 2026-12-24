@@ -199,6 +199,7 @@ export default function ResenasGoogleHub() {
 
             <div className="pt-3 flex flex-col sm:flex-row justify-center gap-3">
               <a
+                data-wa-origen="resenas_hero"
                 href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, quiero asesoría para aumentar las reseñas en Google Maps de mi negocio.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -594,6 +595,7 @@ export default function ResenasGoogleHub() {
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
               <a
+                data-wa-origen="resenas_cierre"
                 href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, quiero equipar mi negocio con placas o stands NFC para reseñas de Google Maps.')}`}
                 target="_blank"
                 rel="noopener noreferrer"

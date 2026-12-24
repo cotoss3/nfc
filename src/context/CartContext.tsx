@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { dbLocal, OrderItem } from '@/lib/db';
 import { track } from '@/lib/fbpixel';
 import { trackTikTok } from '@/lib/tiktokpixel';
-import { trackGA } from '@/lib/googleanalytics';
+import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
 
 interface CartContextType {
   cart: OrderItem[];
@@ -77,15 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     trackGA('add_to_cart', {
       currency: 'USD',
       value: newItem.price * newItem.quantity,
-      items: [
-        {
-          item_id: newItem.product_id,
-          item_name: newItem.product_name,
-          price: newItem.price,
-          quantity: newItem.quantity,
-          item_variant: newItem.selected_color || 'Standard',
-        },
-      ],
+      items: itemsParaGA([newItem]),
     });
 
     setCart((prevCart) => {

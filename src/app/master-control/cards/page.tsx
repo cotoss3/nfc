@@ -32,7 +32,9 @@ import {
   Boxes,
   X
 } from 'lucide-react';
-import { trackGA, itemsParaGA, registrarEventoVentaFisicaGA } from '@/lib/googleanalytics';
+import { registrarEventoVentaFisicaGA } from '@/lib/googleanalytics';
+import { llamarApiTarjetas } from '@/lib/admin-cards-client';
+import type { ResultadoVentaTag } from '@/lib/tag-ventas';
 
 export default function CardsManagementPage() {
   const [cards, setCards] = useState<NfcCard[]>([]);
@@ -87,27 +89,6 @@ export default function CardsManagementPage() {
   // Pagination State
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(15);
-
-  const callAdminCardsApi = async (body: any) => {
-    try {
-      const session = await authService.getSession();
-      const token = session?.access_token;
-      const res = await fetch('/api/admin/cards', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        console.error('Error en API admin cards:', err);
-      }
-    } catch (e) {
-      console.error('Error de red al llamar API admin cards:', e);
-    }
-  };
 
   const loadData = async () => {
     setLoading(true);
@@ -218,18 +199,50 @@ export default function CardsManagementPage() {
     return { total, claimed, active, inactive, unclaimed, totalScans };
   }, [cards, scans, scansCount]);
 
+  /** Asienta en el inventario local e informa a GA4 una activación ya confirmada por el servidor. */
+  const registrarActivacion = (card: NfcCard, sale: ResultadoVentaTag, paymentType?: string) => {
+    if (sale.synced) {
+      dbLocal.registrarVentaVisita({
+        cardId: card.card_id,
+        precioVenta: Number(card.precio_venta || 0),
+        customerName: card.owner_name,
+        customerEmail: card.owner_email !== 'admin@startap.com.pa' ? card.owner_email : undefined,
+        label: card.label,
+        targetUrl: card.target_url,
+        tipoActivacion: sale.tipo,
+      });
+    }
+    registrarEventoVentaFisicaGA({
+      cardId: card.card_id,
+      total: Number(card.precio_venta || 0),
+      sale,
+      paymentType,
+    });
+    if (sale.error) {
+      alert(`El TAG se guardó, pero su venta no se asentó en pedidos: ${sale.error}`);
+    }
+  };
+
   // Toggle Card Active State Directly
-  const handleToggleActive = (cardId: string, currentStatus: boolean) => {
+  const handleToggleActive = async (cardId: string, currentStatus: boolean) => {
     const nextStatus = !currentStatus;
+    const res = await llamarApiTarjetas({ action: 'toggle_active', card_id: cardId, is_active: nextStatus });
+    if (!res.success) return alert(`No se pudo cambiar el estado del TAG: ${res.error}`);
+
     const updated = cards.map(c => (c.card_id === cardId ? { ...c, is_active: nextStatus } : c));
     setCards(updated);
     dbLocal.setStorageItem('nfc_cards', updated);
 
-    callAdminCardsApi({ action: 'toggle_active', card_id: cardId, is_active: nextStatus });
+    const card = updated.find(c => c.card_id === cardId);
+    // Activar un TAG sin tipo comercial no es una regalía ni una demo: no se informa.
+    // Reactivar un TAG ya vendido tampoco: no debe volver a descontar inventario.
+    if (card?.tipo_activacion && res.sale && (res.sale.isNew || res.sale.error)) {
+      registrarActivacion(card, res.sale);
+    }
   };
 
   // Create New TAG Handler
-  const handleCreateCard = (e: React.FormEvent) => {
+  const handleCreateCard = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCardId.trim()) return alert('Por favor ingresa un código serial para el TAG (ej. STTT-1050)');
 
@@ -258,6 +271,9 @@ export default function CardsManagementPage() {
       created_at: new Date().toISOString(),
     };
 
+    const res = await llamarApiTarjetas({ action: 'upsert', card: newCardObj });
+    if (!res.success) return alert(`No se pudo guardar el TAG ${cleanCode}: ${res.error}`);
+
     const existingIdx = cards.findIndex(c => c.card_id === cleanCode);
     let updated: NfcCard[];
     if (existingIdx !== -1) {
@@ -270,70 +286,7 @@ export default function CardsManagementPage() {
     setCards(updated);
     dbLocal.setStorageItem('nfc_cards', updated);
 
-    callAdminCardsApi({ action: 'upsert', card: newCardObj });
-
-    // Si está activo, sincronizar orden presencial en OMS e Inventario + Disparar Analítica GA4
-    if (newIsActive) {
-      if (newTipoActivacion === 'venta' && numericPrice > 0) {
-        const resVenta = dbLocal.registrarVentaVisita({
-          cardId: cleanCode,
-          precioVenta: numericPrice,
-          customerName: cleanName,
-          customerEmail: cleanEmail || undefined,
-          label: newCardObj.label,
-          targetUrl: newCardObj.target_url,
-          tipoActivacion: 'venta',
-        });
-
-        const txId = resVenta.order?.id || `PED-VISITA-${cleanCode.replace(/[^A-Za-z0-9]/g, '')}`;
-        const prodId = cleanCode.startsWith('STTS-')
-          ? 'stand-nfc-mesa'
-          : cleanCode.startsWith('STTT-')
-          ? 'tarjeta-nfc-bolsillo'
-          : 'placa-nfc-mostrador';
-        const prodName = cleanCode.startsWith('STTS-')
-          ? 'Stand NFC de Mesa'
-          : cleanCode.startsWith('STTT-')
-          ? 'Tarjeta NFC de Bolsillo'
-          : 'Placa NFC para Reseñas de Google';
-
-        trackGA('purchase', {
-          transaction_id: txId,
-          value: numericPrice,
-          currency: 'USD',
-          affiliation: 'Venta Física Presencial',
-          payment_type: newMetodoPago,
-          items: itemsParaGA([
-            {
-              product_id: prodId,
-              sku: cleanCode,
-              item_category: prodId,
-              product_name: prodName,
-              quantity: 1,
-              price: numericPrice,
-            },
-          ]),
-        });
-      } else {
-        if (newTipoActivacion === 'regalia') {
-          dbLocal.registrarVentaVisita({
-            cardId: cleanCode,
-            precioVenta: 0,
-            customerName: cleanName,
-            customerEmail: cleanEmail || undefined,
-            label: newCardObj.label,
-            targetUrl: newCardObj.target_url,
-            tipoActivacion: 'regalia',
-          });
-        }
-
-        // Filtro de Regalías y Demos (total === 0): NO disparar 'purchase'
-        trackGA('regalia_demo', {
-          card_id: cleanCode,
-          tipo_activacion: newTipoActivacion,
-        });
-      }
-    }
+    if (newIsActive && res.sale) registrarActivacion(newCardObj, res.sale, newMetodoPago);
 
     setCreateSuccessMsg(`¡Dispositivo TAG "${cleanCode}" registrado con éxito!`);
     setNewLabel('');
@@ -366,7 +319,7 @@ export default function CardsManagementPage() {
   };
 
   // Save Full Edit Modal
-  const handleSaveCardEdit = (e: React.FormEvent) => {
+  const handleSaveCardEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingCard) return;
 
@@ -391,50 +344,27 @@ export default function CardsManagementPage() {
       estado: isClientEmail || editTipoActivacion === 'venta' || editTipoActivacion === 'regalia' ? (editUrl.trim() ? 'configurado' : 'asignado') : editingCard.estado,
     };
 
+    const res = await llamarApiTarjetas({ action: 'upsert', card: updatedCard });
+    if (!res.success) return alert(`No se pudo guardar el TAG ${editingCard.card_id}: ${res.error}`);
+
     const updatedList = cards.map(c => (c.card_id === editingCard.card_id ? updatedCard : c));
     setCards(updatedList);
     dbLocal.setStorageItem('nfc_cards', updatedList);
 
-    callAdminCardsApi({ action: 'upsert', card: updatedCard });
-
-    if (editIsActive && (editTipoActivacion === 'venta' || editTipoActivacion === 'regalia')) {
-      const resEditVenta = dbLocal.registrarVentaVisita({
-        cardId: editingCard.card_id,
-        precioVenta: numericEditPrice,
-        customerName: updatedCard.owner_name,
-        customerEmail: cleanEmail || undefined,
-        label: sanitizedLabel,
-        targetUrl: editUrl.trim(),
-        tipoActivacion: editTipoActivacion,
-      });
-
-      registrarEventoVentaFisicaGA({
-        transactionId: resEditVenta.order?.id || `PED-VISITA-${editingCard.card_id.replace(/[^A-Za-z0-9]/g, '')}`,
-        cardId: editingCard.card_id,
-        total: numericEditPrice,
-        tipoActivacion: editTipoActivacion,
-        paymentType: 'Master Control (Activación Manual)',
-      });
-    } else if (editIsActive && editTipoActivacion === 'prueba') {
-      registrarEventoVentaFisicaGA({
-        transactionId: `DEMO-${editingCard.card_id}`,
-        cardId: editingCard.card_id,
-        total: 0,
-        tipoActivacion: 'prueba',
-      });
-    }
+    if (editIsActive && res.sale) registrarActivacion(updatedCard, res.sale);
 
     setEditingCard(null);
   };
 
   // Delete Card Handler
-  const handleDeleteCard = (cardId: string) => {
+  const handleDeleteCard = async (cardId: string) => {
     if (window.confirm(`¿Estás seguro de que deseas eliminar permanentemente el TAG "${cardId}"?`)) {
+      const res = await llamarApiTarjetas({ action: 'delete', card_id: cardId });
+      if (!res.success) return alert(`No se pudo eliminar el TAG: ${res.error}`);
+
       const updated = cards.filter(c => c.card_id !== cardId);
       setCards(updated);
       dbLocal.setStorageItem('nfc_cards', updated);
-
-      callAdminCardsApi({ action: 'delete', card_id: cardId });
     }
   };
 

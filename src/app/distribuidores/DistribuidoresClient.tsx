@@ -123,6 +123,7 @@ export default function DistribuidoresClient() {
             </a>
 
             <a
+              data-wa-origen="distribuidores"
               href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP, me interesa información sobre el programa de distribuidores mayoristas de dispositivos NFC')}`}
               target="_blank"
               rel="noopener noreferrer"

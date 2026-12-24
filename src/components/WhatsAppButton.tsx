@@ -145,6 +145,7 @@ export default function WhatsAppButton() {
     >
       {/* Tooltip / Píldora de ayuda en pantallas medianas y grandes */}
       <a
+        data-wa-origen="flotante_texto"
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -157,6 +158,7 @@ export default function WhatsAppButton() {
 
       {/* Botón flotante principal de WhatsApp */}
       <a
+        data-wa-origen="flotante_icono"
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"

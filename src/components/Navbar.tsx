@@ -70,6 +70,7 @@ export default function Navbar() {
           <div className="flex items-center space-x-2 sm:space-x-3">
             {/* WhatsApp Direct CTA */}
             <a
+              data-wa-origen="menu_escritorio"
               href={navbarWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -163,6 +164,7 @@ export default function Navbar() {
           ))}
           <div className="pt-2 border-t border-brand-100 mt-2 space-y-2">
             <a
+              data-wa-origen="menu_movil"
               href={navbarWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"

@@ -467,6 +467,7 @@ export default function IndustriaPage({
                   </Link>
 
                   <a
+                    data-wa-origen="industria_cierre"
                     href={
                       ind.ctaDescriptivo?.mensajeWhatsapp
                         ? `${WHATSAPP}?text=${encodeURIComponent(ind.ctaDescriptivo.mensajeWhatsapp)}`

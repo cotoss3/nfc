@@ -287,6 +287,7 @@ export default function CalculadoraClient() {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
+                    data-wa-origen="calculadora_resultado"
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"

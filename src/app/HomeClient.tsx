@@ -201,6 +201,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
               </a>
 
               <a
+                data-wa-origen="home_hero"
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -478,6 +479,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                         />
                       </button>
                       <a
+                        data-wa-origen="home_tarjeta_producto"
                         href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, quiero pedir o consultar por: ${product.name} ($${product.price.toFixed(2)} USD).`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -599,6 +601,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                   <span>Comprar Pack (${packPrice.toFixed(2)} USD)</span>
                 </button>
                 <a
+                  data-wa-origen="home_pack"
                   href={`https://wa.me/50764839004?text=${encodeURIComponent(`Hola starTAP Panamá, quiero pedir el Pack Comercio Completo (1 Placa + 2 Tarjetas NFC) por $${packPrice.toFixed(2)} USD con envío gratis.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1027,6 +1030,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
               Ver Productos ($20 - $35)
             </a>
             <a
+              data-wa-origen="home_cierre"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -1047,6 +1051,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <a
+            data-wa-origen="home_barra_movil"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"

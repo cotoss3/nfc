@@ -95,6 +95,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
 
           <div className="pt-3 flex justify-center">
             <a
+              data-wa-origen="catalogo_hero"
               href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, estoy en el catálogo y necesito asesoría para elegir el mejor dispositivo NFC para mi negocio.')}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -173,6 +174,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       <span>Comprar Pack Ahora (Envío Gratis)</span>
                     </button>
                     <a
+                      data-wa-origen="catalogo_pack"
                       href={getWhatsAppLink(specialPacks[0])}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -331,6 +333,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <a
+                      data-wa-origen="catalogo_tarjeta_producto"
                       href={getWhatsAppLink(product)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -402,6 +405,7 @@ export default function CatalogoClient({ initialProducts }: CatalogoClientProps 
             </p>
           </div>
           <a
+            data-wa-origen="catalogo_cierre"
             href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, vi el catálogo y quiero hacer un pedido o cotizar dispositivos NFC por WhatsApp.')}`}
             target="_blank"
             rel="noopener noreferrer"

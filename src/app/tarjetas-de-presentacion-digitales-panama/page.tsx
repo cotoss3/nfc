@@ -189,6 +189,7 @@ export default async function TarjetasPresentacionDigitalesPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
+                data-wa-origen="tarjetas_digitales"
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"

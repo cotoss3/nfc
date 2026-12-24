@@ -40,7 +40,8 @@ import {
   ArrowUpRight,
   Download
 } from 'lucide-react';
-import { trackGA, itemsParaGA } from '@/lib/googleanalytics';
+import { registrarEventoVentaFisicaGA } from '@/lib/googleanalytics';
+import type { ResultadoVentaTag } from '@/lib/tag-ventas';
 
 interface TagRecord {
   card_id: string;
@@ -489,63 +490,21 @@ export default function TagScannerWorkstationPage() {
       if (data.success) {
         const cleanSavedId = String(data.card_id || tagId).toUpperCase();
 
-        // ANALÍTICA GA4: Registrar Venta Física (total > 0) o Evento de Regalía/Demo (total === 0)
-        if (isActive) {
-          if (tipoActivacion === 'venta' && numericPrice > 0) {
-            const txId = data.order_id || `PED-VISITA-${cleanSavedId.replace(/[^A-Za-z0-9]/g, '')}`;
-            const prodId =
-              operationMode === 'combo'
-                ? 'pack-trio-comercial'
-                : cleanSavedId.startsWith('STTS-')
-                ? 'stand-nfc-mesa'
-                : cleanSavedId.startsWith('STTT-')
-                ? 'tarjeta-nfc-bolsillo'
-                : 'placa-nfc-mostrador';
-            const prodName =
-              operationMode === 'combo'
-                ? 'Combo Pack Trío (1 Placa + 2 Tarjetas NFC)'
-                : cleanSavedId.startsWith('STTS-')
-                ? 'Stand NFC de Mesa'
-                : cleanSavedId.startsWith('STTT-')
-                ? 'Tarjeta NFC de Bolsillo'
-                : 'Placa NFC para Reseñas de Google';
-
-            trackGA('purchase', {
-              transaction_id: txId,
-              value: numericPrice,
-              currency: 'USD',
-              affiliation: 'Venta Física Presencial',
-              payment_type: metodoPagoFisico,
-              items: itemsParaGA([
-                {
-                  product_id: prodId,
-                  sku: cleanSavedId,
-                  item_category: prodId,
-                  product_name: prodName,
-                  quantity: 1,
-                  price: numericPrice,
-                },
-              ]),
-            });
-
-            // Si es Combo Pack, registrar las tarjetas acompañantes de cortesía como 'regalia_demo' ($0)
-            if (extraCards.length > 0) {
-              extraCards.forEach((extraCode) => {
-                trackGA('regalia_demo', {
-                  item_id: extraCode,
-                  card_id: extraCode,
-                  tipo_activacion: 'regalia',
-                });
-              });
-            }
-          } else {
-            // Filtro de Regalías y Demos (total === 0): NO disparar 'purchase'
-            trackGA('regalia_demo', {
-              card_id: cleanSavedId,
-              tipo_activacion: tipoActivacion,
-            });
-          }
+        // GA4: el servidor confirma si es una venta o regalía nueva antes de informarla
+        if (isActive && data.sale) {
+          registrarEventoVentaFisicaGA({
+            cardId: cleanSavedId,
+            total: numericPrice,
+            sale: data.sale,
+            paymentType: metodoPagoFisico,
+            esCombo: operationMode === 'combo',
+          });
+          // Tarjetas de cortesía del Combo Pack: 'regalia_demo', nunca 'purchase'
+          (data.extra_sales || []).forEach((extra: { card_id: string } & ResultadoVentaTag) => {
+            registrarEventoVentaFisicaGA({ cardId: extra.card_id, total: 0, sale: extra });
+          });
         }
+        const errorVenta = [data.sale, ...(data.extra_sales || [])].find((v) => v?.error)?.error;
 
         const modoTexto = isActive
           ? tipoActivacion === 'venta'
@@ -560,13 +519,14 @@ export default function TagScannerWorkstationPage() {
             ? ` + ${extraCards.length} tarjetas de regalía (${extraCards.join(', ')}) activadas y descontadas de stock.`
             : '';
 
-        setMessage({
-          type: 'success',
-          text: `¡${ data.card_id } guardado exitosamente como ${modoTexto}!${comboTexto}`,
-        });
-
         await fetchDirectoryAndStats();
         await handleSearch(data.card_id);
+        // Va al final porque handleSearch muestra su propio aviso
+        setMessage(
+          errorVenta
+            ? { type: 'error', text: `${data.card_id} se guardó, pero su venta no se asentó en pedidos: ${errorVenta}` }
+            : { type: 'success', text: `¡${data.card_id} guardado exitosamente como ${modoTexto}!${comboTexto}` }
+        );
       } else {
         setMessage({ type: 'error', text: data.error || 'No se pudo guardar el TAG.' });
       }

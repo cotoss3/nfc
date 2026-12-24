@@ -173,6 +173,7 @@ export default function Footer() {
                   <Facebook className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 </a>
                 <a
+                  data-wa-origen="footer_contacto"
                   href="https://wa.me/50764839004"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -249,7 +250,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 text-amber-400 flex-shrink-0" />
-                <a href="https://wa.me/50764839004" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                <a data-wa-origen="footer_enlace" href="https://wa.me/50764839004" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                   +507 6483-9004
                 </a>
               </li>

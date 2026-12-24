@@ -156,6 +156,7 @@ export default function EnviosPage() {
             </p>
             <div className="pt-2">
               <a
+                data-wa-origen="envios"
                 href={`https://wa.me/50764839004?text=${encodeURIComponent('Hola starTAP Panamá, tengo una consulta sobre los envíos y tiempos de entrega.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
