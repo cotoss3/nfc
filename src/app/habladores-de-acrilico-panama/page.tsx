@@ -108,8 +108,8 @@ const FAQS = [
     a: 'Sí. A diferencia de un hablador impreso que debes desechar cuando cambia una promoción o enlace, en starTAP actualizas el destino desde tu panel en segundos sin volver a imprimir ni comprar otro hablador.',
   },
   {
-    q: '¿Sirven como habladores de mesa para restaurantes, cafeterías y recepciones?',
-    a: 'Sí. El formato autoportante se mantiene de pie sobre mesas, barras y escritorios de atención sin perforar ni dañar el mobiliario, y resiste salpicaduras y limpieza diaria con alcohol.',
+    q: '¿Sirven como table tent, tent card, porta menú o exhibidor de mesa en restaurantes?',
+    a: 'Sí. Nuestro hablador de mesa autoportante en PVC técnico funciona como table tent, tent card, porta menú QR o exhibidor de mesa para restaurantes, cafeterías, hoteles y recepciones, resistiendo salpicaduras y limpieza diaria con alcohol.',
   },
   {
     q: '¿Cuánto tarda el envío de los habladores en Panamá?',
@@ -378,7 +378,7 @@ export default function HabladoresAcrilicoPanamaPage() {
                     Stand / Hablador de Mesa NFC + QR
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Estructura rígida autoportante en <strong>PVC técnico</strong> (no se astilla si se cae de la mesa). Ideal para restaurantes, barras, escritorios y recepciones. Disponible para Google Maps e Instagram.
+                    Estructura rígida autoportante en <strong>PVC técnico</strong> (no se astilla si se cae de la mesa). Ideal como <strong>table tent</strong>, <strong>tent card</strong> o exhibidor de mesa en restaurantes, barras y recepciones.
                   </p>
                 </div>
                 <div className="space-y-3 pt-3 border-t border-slate-100">
@@ -543,7 +543,7 @@ export default function HabladoresAcrilicoPanamaPage() {
               <Utensils className="w-6 h-6 text-amber-500" />
               <h3 className="text-sm font-black text-slate-950 uppercase">Restaurantes y Cafeterías</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Úsalos como hablador de mesa para captar reseñas de Google al entregar la cuenta, mostrar tu menú digital QR o sumar seguidores en Instagram.
+                Úsalos como hablador de mesa, table tent o porta menú QR para captar reseñas de Google al entregar la cuenta, mostrar tu carta digital o sumar seguidores en Instagram.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
