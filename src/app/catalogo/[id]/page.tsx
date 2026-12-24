@@ -29,7 +29,7 @@ export async function generateMetadata({
   const PRODUCT_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
     'placa-nfc-mostrador': {
       title: 'Placa NFC Reseñas Google Panamá ($35 Pago Único)',
-      description: 'Placa NFC personalizada en acrílico 3mm con adhesivo 3M ($35 pago único). Letrero NFC + QR para conseguir reseñas en Google Maps en Panamá. Envío 24-48h.',
+      description: 'Placa NFC personalizada en acrílico 3mm ($35 pago único). Letrero NFC + QR para conseguir reseñas en Google Maps en tu mostrador en Panamá. Envío 24-48h.',
     },
     'tarjeta-nfc-bolsillo': {
       title: 'Tarjeta NFC en Panamá ($20) — Reseñas y Contacto',

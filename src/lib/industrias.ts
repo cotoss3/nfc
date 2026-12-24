@@ -226,7 +226,7 @@ export const INDUSTRIAS: Industria[] = [
         {
           lugar: 'Mostrador Principal de Recepción',
           dispositivo: 'Placa Acrílica Adhesiva 3mm',
-          razon: 'Pegada con adhesivo 3M frente al punto de cobro; se limpia con alcohol sin deteriorarse.'
+          razon: 'Colocada frente al punto de cobro; se limpia con alcohol sin deteriorarse.'
         },
         {
           lugar: 'Escritorio de cada Especialista',
@@ -703,7 +703,7 @@ export const INDUSTRIAS: Industria[] = [
         {
           lugar: 'Vitrina o Mostrador de Asesoría',
           dispositivo: 'Placa Acrílica Adhesiva 3mm',
-          razon: 'Fija con adhesivo 3M para locales con alto tráfico diario en centros comerciales.'
+          razon: 'Placa fija de acrílico 3mm para locales con alto tráfico diario en centros comerciales.'
         },
         {
           lugar: 'Entregas a Domicilio / Ferias',

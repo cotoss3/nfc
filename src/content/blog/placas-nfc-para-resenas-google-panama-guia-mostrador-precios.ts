@@ -57,7 +57,7 @@ export const post: BlogPost = {
     },
     {
       q: '¿Cómo se pega la placa al mostrador de mi negocio?',
-      a: 'Viene lista para fijar con adhesivo industrial 3M de doble contacto de alta resistencia ya instalado al reverso. Se adhiere con fuerza a superficies lisas como vidrio, madera lacada, melamina, acero inoxidable, acrílico o mármol.',
+      a: 'Su diseño plano y liviano en acrílico de 3 mm permite colocarla o fijarla fácilmente en mostradores, vidrio, madera lacada, melamina, acero inoxidable o mármol sin taladrar.',
     },
     {
       q: '¿Hacen entregas en el interior de Panamá?',
@@ -91,7 +91,7 @@ Nuestras placas y stands están diseñados para resistir el ritmo de trabajo rea
 - **Acrílico cristalino de 3 mm:** Rígido, pulido en los bordes y libre de deformaciones térmicas. No es un sticker plástico delgado que se despega con las semanas.
 - **Chip NTAG de alta sensibilidad:** Chip NFC integrado protegido bajo la capa de acrílico, calibrado para responder a menos de 4 centímetros a través de fundas convencionales de celular.
 - **Impresión UV de alta definición:** Gráficos nítidos con protección contra rayos solares directos que no se decoloran ni se borran al limpiar con alcohol isopropílico o paños húmedos.
-- **Adhesivo industrial 3M incluido:** En la parte posterior, la placa plana incluye cinta de montaje 3M precortada de grado profesional. Se fija con firmeza sobre vidrio, madera tratada, melamina, metal o mármol sin necesidad de taladrar ni dañar tu mobiliario.
+- **Formato plano y ligero de fácil instalación:** Su perfil de 3 mm permite colocarla o fijarla cómodamente sobre mostradores, vidrio, madera, melamina o mármol sin necesidad de taladrar ni dañar tu mobiliario.
 
 ![Placa acrílica resistente al agua, grasa y limpieza con alcohol para uso en mostradores comerciales](/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp)
 
@@ -120,7 +120,7 @@ A diferencia de plataformas extranjeras que cobran mensualidades de $10 o $20 al
 | Dispositivo | Precio (USD) | Uso recomendado | Formato de instalación |
 | --- | --- | --- | --- |
 | **[Stand de Mesa Inclinado](/catalogo/stand-nfc-mesa)** | **$30.00** | Mesas de restaurantes, cafeterías, barras | Auto-portante (de pie) |
-| **[Placa de Mostrador Acrílico](/catalogo/placa-nfc-mostrador)** | **$35.00** | Cajas de cobro, recepciones, vitrinas | Adhesivo 3M de alta adherencia |
+| **[Placa de Mostrador Acrílico](/catalogo/placa-nfc-mostrador)** | **$35.00** | Cajas de cobro, recepciones, vitrinas | Placa plana rígida de 3 mm |
 | **[Tarjeta de Bolsillo](/catalogo/tarjeta-nfc-bolsillo)** | **$20.00** | Deliveries, meseros, ventas de campo | Portátil en billetera |
 | **[Pack Trío Comercial](/catalogo/pack-trio-comercial)** | **$50.00** | Negocios con caja fija + mesas o repartos | **Placa + Stand + Tarjeta (Envío gratis)** |
 

@@ -105,7 +105,7 @@ No todos los negocios necesitan el mismo tipo de dispositivo. Dependiendo de si 
 ### 2. [Placa NFC para Mostrador](/catalogo/placa-nfc-mostrador) ($35.00 USD)
 ![Placa NFC acrílica de mostrador para reseñas de Google en Panamá](/products/NFC_10001/NFC_10001_Placa.webp)
 * **Para quién es:** Restaurantes, cafeterías, barberías, salones de belleza, talleres mecánicos, farmacias y comercios con caja de cobro.
-* **Dónde va:** Pegada junto a la caja registradora, datáfono o recepción mediante adhesivo industrial 3M (sin taladrar).
+* **Dónde va:** Colocada junto a la caja registradora, datáfono o recepción (sin taladrar).
 * **Material:** Acrílico premium pulido de 3 mm de espesor, resistente al agua y a la limpieza diaria con alcohol o desinfectante.
 * **Uso principal:** Captar reseñas en Google Maps al momento exacto en que el cliente realiza el pago.
 

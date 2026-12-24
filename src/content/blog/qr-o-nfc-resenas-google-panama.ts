@@ -142,7 +142,7 @@ Si entregas a domicilio, el QR va impreso en la factura o en la bolsa, y la tarj
 
 Para evitar perder reseñas por clientes con celulares sin NFC o con fundas metálicas gruesas, todos nuestros dispositivos combinan ambas tecnologías en un solo pago (sin mensualidades ni suscripciones):
 
-- **[Placa de Mostrador de Acrílico ($35.00)](/catalogo/placa-nfc-mostrador):** La más elegida para cajas de cobro, recepciones médicas, salones y mostradores en Panamá. Acrílico rígido de 3 mm con adhesivo industrial 3M incluido.
+- **[Placa de Mostrador de Acrílico ($35.00)](/catalogo/placa-nfc-mostrador):** La más elegida para cajas de cobro, recepciones médicas, salones y mostradores en Panamá. Acrílico rígido de 3 mm listo para colocar en tu caja o recepción.
 - **[Stand de Mesa / Barra ($30.00)](/catalogo/stand-nfc-mesa):** Ideal para mesas de restaurantes, cafeterías o barras donde el cliente espera su pedido. Se mantiene en pie solo sin perforar ni pegar.
 - **[Tarjeta de Bolsillo ($20.00)](/catalogo/tarjeta-nfc-bolsillo):** Tamaño tarjeta de crédito para deliveries, técnicos a domicilio y atención personalizada.
 - **[Pack Trío Comercial ($50.00)](/catalogo/pack-trio-comercial):** Incluye Placa de Mostrador + Stand de Mesa + Tarjeta de Bolsillo con **envío gratis a todo Panamá**. Es el más rentable si tienes caja fija y atención en mesa o entregas.

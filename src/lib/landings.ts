@@ -99,7 +99,7 @@ export const LANDINGS: LandingCopy[] = [
       { titulo: 'Recibes tus 5 estrellas', texto: 'Llega directo a la pantalla de reseña de tu ficha de Google.' },
     ],
     faqs: [
-      { q: '¿Cuál es la diferencia entre un Stand NFC (soporte o display de mesa) y una placa NFC adhesiva?', a: 'El Stand NFC es un soporte o display autoportante que se mantiene de pie sin pegarlo, ideal para mesas, barras y recepciones donde quieres moverlo con facilidad. La placa NFC de acrílico 3mm incluye adhesivo industrial 3M para fijarla plana sobre caja, cristal o pared.' },
+      { q: '¿Cuál es la diferencia entre un Stand NFC (soporte o display de mesa) y una placa NFC de mostrador?', a: 'El Stand NFC es un soporte o display autoportante que se mantiene de pie en mesas, barras y recepciones donde quieres moverlo con facilidad. La placa NFC de acrílico 3mm es plana y ligera, ideal para colocar fija sobre caja, mostrador, cristal o pared.' },
       { q: '¿Necesito pagar alguna mensualidad o suscripción por este soporte NFC?', a: 'No, el pago es único ($30.00 USD). Compras tu Stand NFC una vez y te funciona para siempre, sin cobros ocultos ni renovaciones anuales.' },
       { q: '¿Funciona con iPhone y Android?', a: 'Sí. Todos los smartphones modernos traen lector NFC integrado. Para modelos antiguos o fundas gruesas, el display NFC incluye un código QR impreso HD de respaldo.' },
       { q: '¿Cómo configuran el enlace hacia mi negocio en Google Maps?', a: 'No necesitas enviarnos ningún enlace al comprar. Es auto-configurable: lo vinculas a tu perfil de Google Maps en segundos cuando te llegue.' },
@@ -154,7 +154,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Transforma cada rincón en',
     h1Destacado: 'reseñas de 5 estrellas.',
     subtitulo:
-      'Placa de Acrílico Premium de 3mm con adhesivo 3M industrial. La solución ideal para mostradores, cajas de cobro, puertas de cristal y paredes de atención en Panamá.',
+      'Placa de Acrílico Premium de 3mm. La solución ideal para mostradores, cajas de cobro, puertas de cristal y paredes de atención en Panamá.',
     nombreCorto: 'Placa',
     heroImagenAlt:
       'Placa acrílica NFC starTAP adherida al mostrador de un local comercial en Panamá',
@@ -162,7 +162,7 @@ export const LANDINGS: LandingCopy[] = [
       {
         titulo: 'Fácil instalación en Acrílico Premium 3mm',
         texto:
-          'Todas las placas de acrílico de 3mm incluyen adhesivo 3M de grado industrial en el reverso. Despegas la cinta protectora y la fijas en cristal, madera, azulejo o metal sin taladrar.',
+          'Su cuerpo rígido en acrílico de 3mm es liviano y fácil de colocar en mostradores, puertas de cristal, madera, azulejo o metal sin necesidad de taladrar.',
         icono: 'zap',
         imagenAlt: 'Instalación de una placa NFC adhesiva sobre una puerta de cristal',
       },
@@ -180,8 +180,8 @@ export const LANDINGS: LandingCopy[] = [
       { titulo: 'Llega tu reseña', texto: 'Directo a la pantalla de calificación de tu ficha de Google.' },
     ],
     faqs: [
-      { q: '¿De qué material está hecha la placa NFC para mostrador?', a: 'Está fabricada en Acrílico Premium pulido de 3 mm de grosor con adhesivo 3M ultrarresistente de grado industrial en el reverso, ideal como letrero NFC fijo junto a tu caja de cobro.' },
-      { q: '¿Funciona como letrero NFC en puertas de vidrio, mostradores o paredes en Panamá?', a: 'Sí. Gracias al adhesivo industrial 3M, puedes fijarla sin taladrar sobre cristal, madera, melamina, metal o mármol. El cliente acerca su teléfono o escanea el código QR impreso y califica en Google Maps en 5 segundos.' },
+      { q: '¿De qué material está hecha la placa NFC para mostrador?', a: 'Está fabricada en Acrílico Premium pulido de 3 mm de grosor con impresión de alta definición, ideal como letrero NFC junto a tu caja de cobro.' },
+      { q: '¿Funciona como letrero NFC en puertas de vidrio, mostradores o paredes en Panamá?', a: 'Sí. Por su formato plano y ligero en acrílico de 3 mm, puedes fijarla o colocarla fácilmente sobre mostradores, cristal, madera o pared. El cliente acerca su teléfono o escanea el código QR impreso y califica en Google Maps en 5 segundos.' },
       { q: '¿Puedo pedir una placa NFC personalizada con el logo de mi negocio?', a: 'Sí. La placa viene con el diseño estándar de Google Reviews y puedes solicitarla como placa NFC personalizada con el logo de tu empresa (+ $5.00), con entrega en 24-48h en Ciudad de Panamá y envíos al interior por Uno Express o Servientrega.' },
       { q: '¿Soporta la intemperie o salpicaduras de agua?', a: 'Sí. El chip NFC está sellado dentro del cuerpo de acrílico de 3 mm. Es impermeable, resiste la limpieza con alcohol y el calor de Panamá.' },
       { q: '¿Cobran mensualidades por usar la placa?', a: 'No. Es un pago único ($35.00 USD) por el dispositivo, sin suscripciones obligatorias ni renovaciones anuales.' },
@@ -217,7 +217,7 @@ export const LANDINGS: LandingCopy[] = [
       },
     ],
     pasos: [
-      { titulo: 'Instala la placa en tu caja', texto: 'Adhiérela al mostrador de cobro con la cinta 3M industrial incluida.' },
+      { titulo: 'Coloca la placa en tu caja', texto: 'Ubícala en tu mostrador de cobro o recepción a la vista del cliente.' },
       { titulo: 'Entrega las tarjetas a tu equipo', texto: 'Tus vendedores o repartidores las llevan en la billetera o lanyard.' },
       { titulo: 'Multiplica tus opiniones', texto: 'Captura reseñas desde varios puntos de contacto al mismo tiempo.' },
     ],
@@ -279,7 +279,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Multiplica tus seguidores de Instagram en el mostrador.',
     h1Destacado: 'Sin fricción.',
     subtitulo:
-      'Placa acrílica pulida de 3mm con adhesivo industrial 3M y diseño oficial de Instagram. Colócala en tu caja o mostrador para que cada cliente que pague se convierta en seguidor de tu marca.',
+      'Placa acrílica pulida de 3mm con diseño oficial de Instagram. Colócala en tu caja o mostrador para que cada cliente que pague se convierta en seguidor de tu marca.',
     nombreCorto: 'Placa Instagram',
     heroImagenAlt:
       'Placa acrílica de mostrador starTAP con chip NFC y QR para Instagram en Panamá',
@@ -299,20 +299,20 @@ export const LANDINGS: LandingCopy[] = [
         imagenAlt: 'Acabado en acrílico brillante de la placa de mostrador Instagram',
       },
       {
-        titulo: 'Fijación segura con adhesivo 3M incluido',
+        titulo: 'Instalación rápida en cualquier mostrador',
         texto:
           'Se instala en 30 segundos sobre madera, metal, vidrio o granito sin necesidad de taladros ni tornillos.',
         icono: 'sparkles',
-        imagenAlt: 'Adhesivo 3M posterior en la placa NFC de Instagram starTAP',
+        imagenAlt: 'Placa NFC de Instagram starTAP en acrílico pulido de 3mm',
       },
     ],
     pasos: [
-      { titulo: 'Pégala junto a tu caja', texto: 'Retira la cinta protectora 3M y fíjala firmemente sobre el mostrador o pared.' },
+      { titulo: 'Colócala junto a tu caja', texto: 'Ubícala sobre el mostrador, vitrina o pared donde pagan tus clientes.' },
       { titulo: 'El cliente acerca su móvil', texto: 'La antena NFC envía la señal y abre tu perfil de Instagram en 2 segundos.' },
       { titulo: 'Comunidad en crecimiento', texto: 'Convierte clientes presenciales en seguidores fieles que ven tus historias a diario.' },
     ],
     faqs: [
-      { q: '¿En qué superficies se puede pegar?', a: 'Se adhiere perfectamente a madera, vidrio, mármol, acrílico y melamina gracias a su cinta 3M de alta adherencia.' },
+      { q: '¿En qué superficies se puede instalar?', a: 'Al ser una placa liviana de acrílico de 3mm, puedes colocarla o fijarla fácilmente sobre madera, vidrio, mármol, acrílico y melamina.' },
       { q: '¿El pago incluye mensualidades?', a: 'No. Es un pago único de $35.00 de por vida, sin contratos ni suscripciones mensuales.' },
       { q: '¿Qué garantía tiene?', a: 'Cuenta con 12 meses de garantía de fábrica sobre el funcionamiento del chip NFC.' },
     ],

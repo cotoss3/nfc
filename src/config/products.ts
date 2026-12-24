@@ -59,14 +59,14 @@ export const PRODUCTS: ProductConfig[] = [
     price: 35,
     priceFormatted: '$35.00',
     badge: 'Acrílico Blanco 3mm',
-    description: 'Acrílico blanco pulido de 3mm con adhesivo 3M listo para instalar en tu caja de cobro o pared de atención. Captura reseñas antes de que el cliente abandone tu local.',
+    description: 'Acrílico blanco pulido de 3mm listo para colocar en tu caja de cobro, mostrador o pared de atención. Captura reseñas antes de que el cliente abandone tu local.',
     useCase: 'Caja de cobro, recepción y mostradores de atención.',
     image: '/products/NFC_10001/NFC_10001_Placa.webp',
     images: [
       '/products/NFC_10001/NFC_10001_Placa.webp',
       '/products/NFC_10001/placa-acrilica-resistente-agua-limpieza.webp'
     ],
-    spec: 'Adhesivo 3M Industrial + Chip NTAG Integrado',
+    spec: 'Acrílico 3mm Pulido + Chip NTAG Integrado',
     type: 'google'
   },
   {
@@ -149,13 +149,13 @@ export const PRODUCTS: ProductConfig[] = [
     price: 35,
     priceFormatted: '$35.00',
     badge: 'Acrílico 3mm Degradado Instagram',
-    description: 'Placa acrílica pulida de 3mm con adhesivo industrial 3M y diseño oficial de Instagram. Pégala en tu caja de cobro, vitrina o pared para ganar seguidores directos en tu local.',
+    description: 'Placa acrílica pulida de 3mm con diseño oficial de Instagram. Colócala en tu caja de cobro, vitrina o pared para ganar seguidores directos en tu local.',
     useCase: 'Caja de cobro, recepción, mostrador y vitrina de atención.',
     image: '/products/instagram/placa-nfc-instagram-mostrador.webp',
     images: [
       '/products/instagram/placa-nfc-instagram-mostrador.webp'
     ],
-    spec: 'Adhesivo 3M Industrial + Chip NTAG Integrado',
+    spec: 'Acrílico 3mm Pulido + Chip NTAG Integrado',
     type: 'instagram'
   },
   {

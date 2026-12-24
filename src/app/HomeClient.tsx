@@ -638,7 +638,7 @@ export default function HomeClient({ initialProducts }: HomeClientProps = {}) {
                 <span>Colócala en Caja</span> 📦
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed font-medium">
-                Auto-configurable en 30 segundos. Retiras la protección de la cinta 3M, la vinculas con tu celular y la fijas en tu recepción sin enviarnos links largos.
+                Auto-configurable en 30 segundos. La vinculas con tu celular y la colocas en tu recepción o caja sin enviarnos links largos.
               </p>
             </div>
 

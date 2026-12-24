@@ -28,7 +28,7 @@ const PRODUCTS: ProductOption[] = [
   {
     id: 'placa',
     name: 'Placa Acrílica Mostrador',
-    description: 'Acrílico pulido de 3mm con adhesivo 3M para cajas de cobro, recepciones y mostradores.',
+    description: 'Acrílico pulido de 3mm para cajas de cobro, recepciones y mostradores.',
     basePrice: 30,
     icon: '🏢'
   },
