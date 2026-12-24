@@ -58,21 +58,6 @@ export function trackGA(eventName: GAEventName, params?: Record<string, unknown>
 }
 
 /**
- * Clic hacia WhatsApp: qué botón lo generó y en qué página.
- * La fuente de tráfico (Google, Instagram, directo...) la añade GA4 desde la sesión.
- */
-export function trackWhatsApp(boton: string, texto = ''): void {
-  if (typeof window === 'undefined') return;
-  trackGA('contact', {
-    method: 'whatsapp',
-    boton_origen: boton,
-    pagina_origen: window.location.pathname,
-    // GA4 corta los parámetros a 100 caracteres.
-    boton_texto: texto.replace(/\s+/g, ' ').trim().slice(0, 100),
-  });
-}
-
-/**
  * Formatea los artículos al estándar oficial de GA4 para e-commerce.
  * Nombre y categoría salen del catálogo, para que un mismo producto se agrupe igual
  * venga de la tienda o de Master Control.
@@ -81,6 +66,7 @@ export function itemsParaGA(
   items: {
     product_id: string;
     sku?: string;
+    item_category?: string;
     product_name?: string;
     quantity: number;
     price?: number;
@@ -92,7 +78,7 @@ export function itemsParaGA(
     return {
       item_id: item.sku || item.product_id,
       item_name: producto?.name || item.product_name || item.product_id,
-      item_category: producto?.id || item.product_id,
+      item_category: item.item_category || producto?.id || item.product_id,
       currency: 'USD',
       price: item.price || 0,
       quantity: item.quantity,
