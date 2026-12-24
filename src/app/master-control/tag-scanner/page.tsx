@@ -519,6 +519,8 @@ export default function TagScannerWorkstationPage() {
               items: itemsParaGA([
                 {
                   product_id: prodId,
+                  sku: cleanSavedId,
+                  item_category: prodId,
                   product_name: prodName,
                   quantity: 1,
                   price: numericPrice,
@@ -530,6 +532,7 @@ export default function TagScannerWorkstationPage() {
             if (extraCards.length > 0) {
               extraCards.forEach((extraCode) => {
                 trackGA('regalia_demo', {
+                  item_id: extraCode,
                   card_id: extraCode,
                   tipo_activacion: 'regalia',
                 });

@@ -67,19 +67,22 @@ export function trackPurchaseOnce(params: {
 export function itemsParaGA(
   items: {
     product_id: string;
+    sku?: string;
     product_name?: string;
+    item_category?: string;
     quantity: number;
     price?: number;
     selected_color?: string;
   }[]
 ) {
   return items.map((item, index) => ({
-    item_id: item.product_id,
+    item_id: item.sku || item.product_id,
     item_name: item.product_name || item.product_id,
+    item_category: item.item_category || item.product_id,
     currency: 'USD',
     price: item.price || 0,
     quantity: item.quantity,
-    item_variant: item.selected_color || 'Standard',
+    item_variant: item.selected_color || (item.sku ? item.sku : 'Standard'),
     index,
   }));
 }
@@ -126,17 +129,25 @@ export function registrarEventoVentaFisicaGA(params: {
 
   const gaItems =
     params.items && params.items.length > 0
-      ? itemsParaGA(params.items)
+      ? itemsParaGA(
+          params.items.map((it) => ({
+            ...it,
+            sku: cleanCardId || it.product_id,
+            item_category: it.product_id,
+          }))
+        )
       : itemsParaGA([
           {
             product_id: defaultProductId,
+            sku: cleanCardId || defaultProductId,
+            item_category: defaultProductId,
             product_name: defaultProductName,
             quantity: 1,
             price: monto,
           },
         ]);
 
-  trackGA('purchase', {
+  trackPurchaseOnce({
     transaction_id: params.transactionId || `PED-VISITA-${cleanCardId.replace(/[^A-Za-z0-9]/g, '')}`,
     value: monto,
     currency: 'USD',

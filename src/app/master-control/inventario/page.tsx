@@ -822,6 +822,8 @@ export default function InventarioPage() {
         items: itemsParaGA([
           {
             product_id: prodId,
+            sku: cleanCode,
+            item_category: prodId,
             product_name: prodName,
             quantity: 1,
             price: numericPrice,
