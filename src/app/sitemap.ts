@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 1 },
     { url: `${BASE_URL}/catalogo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/tarjetas-de-presentacion-digitales-panama`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${BASE_URL}/habladores-de-acrilico-panama`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/resenas-google`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE_URL}/calculadora-resenas-google`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/corporativo`, lastModified: LAST_SITE_UPDATE, changeFrequency: 'weekly', priority: 0.9 },

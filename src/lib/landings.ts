@@ -66,7 +66,7 @@ export const LANDINGS: LandingCopy[] = [
     h1: 'Multiplica tus reseñas en Google.',
     h1Destacado: 'Sin esfuerzo.',
     subtitulo:
-      'El Stand NFC autoportante (soporte o display de mesa) es tu vendedor silencioso. Colócalo en tu mostrador, barra o mesas y tus clientes dejan reseñas de 5 estrellas en segundos con NFC o QR.',
+      'El Stand / Hablador NFC de mesa autoportante (soporte o display de mostrador) es tu vendedor silencioso. Colócalo en tu mostrador, barra o mesas y tus clientes dejan reseñas de 5 estrellas en segundos con NFC o código QR.',
     nombreCorto: 'Stand',
     heroImagenAlt:
       'Stand NFC starTAP para reseñas de Google sobre el mostrador de un negocio en Panamá',
@@ -99,7 +99,7 @@ export const LANDINGS: LandingCopy[] = [
       { titulo: 'Recibes tus 5 estrellas', texto: 'Llega directo a la pantalla de reseña de tu ficha de Google.' },
     ],
     faqs: [
-      { q: '¿Cuál es la diferencia entre un Stand NFC (soporte o display de mesa) y una placa NFC de mostrador?', a: 'El Stand NFC es un soporte o display autoportante que se mantiene de pie en mesas, barras y recepciones donde quieres moverlo con facilidad. La placa NFC de acrílico 3mm es plana y ligera, ideal para colocar fija sobre caja, mostrador, cristal o pared.' },
+      { q: '¿Cuál es la diferencia entre un Stand / Hablador NFC de mesa y una placa NFC de mostrador?', a: 'El Stand o hablador de mesa NFC es un soporte o display autoportante que se mantiene de pie en mesas, barras y recepciones donde quieres moverlo con facilidad (también funciona como hablador QR). La placa NFC de acrílico 3mm es plana y ligera, ideal para colocar fija sobre caja, mostrador, cristal o pared.' },
       { q: '¿Necesito pagar alguna mensualidad o suscripción por este soporte NFC?', a: 'No, el pago es único ($30.00 USD). Compras tu Stand NFC una vez y te funciona para siempre, sin cobros ocultos ni renovaciones anuales.' },
       { q: '¿Funciona con iPhone y Android?', a: 'Sí. Todos los smartphones modernos traen lector NFC integrado. Para modelos antiguos o fundas gruesas, el display NFC incluye un código QR impreso HD de respaldo.' },
       { q: '¿Cómo configuran el enlace hacia mi negocio en Google Maps?', a: 'No necesitas enviarnos ningún enlace al comprar. Es auto-configurable: lo vinculas a tu perfil de Google Maps en segundos cuando te llegue.' },

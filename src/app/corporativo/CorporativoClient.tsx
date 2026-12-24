@@ -109,7 +109,7 @@ export default function CorporativoClient() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              Equipa tus sucursales, eventos y equipos comerciales en Panamá con <strong>tarjetas NFC personalizadas, stands de mostrador y señalética promocional con el logo de tu empresa</strong>. Sin mensualidades, con descuentos por volumen y despacho a todo el país.
+              Equipa tus sucursales, eventos y equipos comerciales en Panamá con <strong>tarjetas NFC personalizadas, habladores de acrílico y stands publicitarios con el logo de tu empresa</strong>. Sin mensualidades, con descuentos por volumen y despacho a todo el país.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">

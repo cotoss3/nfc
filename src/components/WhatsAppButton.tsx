@@ -75,6 +75,12 @@ export function getContextualWhatsApp(pathname: string): { message: string; labe
       label: 'Enviar mi meta por WhatsApp',
     };
   }
+  if (pathname.startsWith('/habladores-de-acrilico-panama')) {
+    return {
+      message: 'Hola starTAP Panamá, quiero cotizar habladores de mesa (PVC) o placas de acrílico con NFC y código QR para mi negocio.',
+      label: 'Cotizar Habladores por WhatsApp',
+    };
+  }
   if (pathname.startsWith('/tarjetas-de-presentacion-digitales-panama')) {
     return {
       message: 'Hola starTAP Panamá, me interesan las tarjetas de presentación digitales NFC para mi negocio o equipo.',

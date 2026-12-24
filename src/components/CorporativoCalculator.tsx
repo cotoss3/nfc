@@ -29,14 +29,14 @@ const PRODUCTS: ProductOption[] = [
     id: 'placa',
     name: 'Placa Acrílica Mostrador',
     description: 'Acrílico pulido de 3mm para cajas de cobro, recepciones y mostradores.',
-    basePrice: 30,
+    basePrice: 35,
     icon: '🏢'
   },
   {
     id: 'stand',
-    name: 'Stand NFC Autoportante',
-    description: 'Estructura rígida para mesas de restaurantes, barras y escritorios de atención.',
-    basePrice: 35,
+    name: 'Stand / Hablador NFC de Mesa',
+    description: 'Hablador publicitario autoportante con NFC + QR para mesas de restaurantes, barras y recepciones.',
+    basePrice: 30,
     icon: '⭐'
   },
   {
