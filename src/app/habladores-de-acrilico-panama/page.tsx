@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import Testimonios from '@/components/Testimonios';
+import { aggregateRatingDeProducto, reviewsSchemaDeProducto } from '@/config/testimonios';
 import {
   ArrowRight,
   CheckCircle2,
@@ -116,6 +118,100 @@ const FAQS = [
 ];
 
 export default function HabladoresAcrilicoPanamaPage() {
+  const aggRating = aggregateRatingDeProducto('stand-nfc-mesa');
+  const productReviews = reviewsSchemaDeProducto('stand-nfc-mesa');
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${PAGE_URL}#product`,
+    name: 'Habladores de Acrílico y Habladores de Mesa con QR y NFC en Panamá',
+    description:
+      'Habladores de mesa autoportantes en PVC técnico rígido ($30) y placas de acrílico pulido de 3mm ($35) con código QR HD y chip NFC para reseñas de Google, menú e Instagram en Panamá.',
+    image: [
+      `${BASE_URL}/products/NFC10002/stand-nfc-resenas-google-startap-panama.webp`,
+      `${BASE_URL}/products/NFC_10001/NFC_10001_Placa.webp`,
+      `${BASE_URL}/products/NFC10002/stand-nfc-resenas-google-frontal.webp`,
+    ],
+    material: 'PVC Técnico Rígido / Acrílico Pulido 3mm',
+    brand: { '@type': 'Brand', name: 'starTAP Panamá' },
+    sku: 'STP-HABLADORES-PA',
+    mpn: 'STP-HABLADORES-PA',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Entrega', value: '24 a 48 horas en Panamá' },
+      { '@type': 'PropertyValue', name: 'Mensualidades', value: 'Cero mensualidades (Pago único)' },
+      { '@type': 'PropertyValue', name: 'Garantía', value: '12 meses por defecto de fábrica (no mal uso)' },
+      { '@type': 'PropertyValue', name: 'Mínimo', value: 'Desde 1 unidad (Descuentos B2B desde 5 uds)' },
+    ],
+    ...(aggRating
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ...aggRating,
+          },
+          review: productReviews,
+        }
+      : {}),
+    offers: {
+      '@type': 'AggregateOffer',
+      url: PAGE_URL,
+      lowPrice: '30.00',
+      highPrice: '35.00',
+      priceCurrency: 'USD',
+      offerCount: 3,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      areaServed: { '@type': 'Country', name: 'Panamá' },
+      seller: { '@id': `${BASE_URL}/#organization` },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'PA',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/ReturnShippingFees',
+        returnShippingFeesAmount: {
+          '@type': 'MonetaryAmount',
+          value: '3.75',
+          currency: 'USD',
+        },
+        restockingFee: {
+          '@type': 'MonetaryAmount',
+          value: '4.00',
+          currency: 'USD',
+        },
+        returnPolicyUrl: `${BASE_URL}/devoluciones`,
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '3.75',
+          currency: 'USD',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'PA',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 3,
+            unitCode: 'DAY',
+          },
+        },
+      },
+    },
+  };
+
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -181,6 +277,7 @@ export default function HabladoresAcrilicoPanamaPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -486,6 +583,9 @@ export default function HabladoresAcrilicoPanamaPage() {
               ))}
             </div>
           </section>
+
+          {/* Testimonios visibles (respaldan el aggregateRating y review del Product Rich Snippet) */}
+          <Testimonios titulo="Comercios en Panamá que ya usan nuestros habladores y placas" />
 
           {/* CTA FINAL */}
           <section className="bg-slate-950 text-white rounded-3xl p-7 sm:p-10 shadow-xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">

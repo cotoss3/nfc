@@ -124,8 +124,8 @@ export default function DevolucionesPage() {
             </ul>
           </section>
 
-          {/* Sección 4: Excepciones (Personalizados) y Garantía */}
-          <section className="space-y-3">
+          {/* Sección 4: Excepciones (Personalizados) */}
+          <section className="space-y-3 border-b border-slate-100 pb-6">
             <h2 className="text-lg font-bold text-slate-950 uppercase tracking-wide flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600" />
               4. Excepciones: Productos Personalizados con Logo
@@ -133,9 +133,26 @@ export default function DevolucionesPage() {
             <p className="text-xs text-slate-600 leading-relaxed">
               De acuerdo con las normativas comerciales de productos a medida, aquellos dispositivos fabricados con <strong>impresión de logotipo personalizado o diseño exclusivo del cliente</strong> no son susceptibles de devolución comercial por retracto, ya que han sido elaborados a la medida de su empresa.
             </p>
+          </section>
+
+          {/* Sección 5: Garantía de 12 Meses por Defecto de Fábrica */}
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-slate-950 uppercase tracking-wide flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              5. Garantía de 12 Meses (Solo por Defectos de Fábrica)
+            </h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              <strong>Garantía de Hardware de 12 Meses:</strong> Todos nuestros dispositivos cuentan con 12 meses de garantía directa. Si el microchip NFC presenta algún fallo electrónico de fábrica, starTAP repondrá el dispositivo sin costo para el cliente.
+              Todos los dispositivos starTAP cuentan con una <strong>garantía de 12 meses exclusivamente por defectos de fábrica</strong> (fallo electrónico del microchip NFC sin causa externa o defecto de fabricación en la impresión/laminado). En caso comprobado de daño de fábrica, starTAP repondrá el dispositivo sin costo.
             </p>
+            <p className="text-xs font-bold text-slate-800">
+              La garantía NO cubre daños ocasionados por mal uso del cliente, incluyendo:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
+              <li>Golpes, caídas, fracturas, grietas, dobleces o roturas físicas del acrílico o PVC.</li>
+              <li>Rayaduras, desgaste abrasivo o daños por uso de solventes químicos corrosivos.</li>
+              <li>Exposición prolongada a fuego, calor extremo o condiciones distintas al uso comercial normal.</li>
+              <li>Manipulación indebida, perforación del chip NFC o bloqueo de escritura realizado por terceros con apps externas.</li>
+            </ul>
           </section>
 
           {/* Contacto para devoluciones */}

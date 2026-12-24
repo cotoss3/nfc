@@ -136,7 +136,7 @@ export default function Page({ params }: { params: { id: string } }) {
           {
             '@type': 'PropertyValue',
             name: 'Garantía',
-            value: '12 meses reemplazo directo',
+            value: '12 meses por defecto de fábrica (no mal uso)',
           },
           {
             '@type': 'PropertyValue',
