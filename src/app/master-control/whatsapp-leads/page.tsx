@@ -101,6 +101,7 @@ export default function WhatsAppLeadsPage() {
   const [manualDays, setManualDays] = useState<number>(1);
   const [manualNote, setManualNote] = useState('');
   const [savingManual, setSavingManual] = useState(false);
+  const [crmError, setCrmError] = useState<string | null>(null);
 
   const getAuthHeaders = async (): Promise<Record<string, string>> => {
     const session = await authService.getSession();
@@ -175,6 +176,7 @@ export default function WhatsAppLeadsPage() {
   };
 
   const saveFollowup = async (record: LeadFollowup): Promise<boolean> => {
+    setCrmError(null);
     try {
       const headers = await getAuthHeaders();
       const res = await fetch('/api/admin/lead-followups', {
@@ -182,7 +184,7 @@ export default function WhatsAppLeadsPage() {
         headers: { 'Content-Type': 'application/json', ...headers },
         body: JSON.stringify(record),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.ok && data.success && data.followup) {
         setFollowups((prev) => {
           const rest = prev.filter((f) => f.refCode !== data.followup.refCode);
@@ -190,8 +192,10 @@ export default function WhatsAppLeadsPage() {
         });
         return true;
       }
+      setCrmError(data?.error || `No se pudo guardar (HTTP ${res.status})`);
     } catch (err) {
       console.error('Error guardando seguimiento:', err);
+      setCrmError('Error de conexión al guardar el seguimiento.');
     }
     return false;
   };
@@ -319,6 +323,16 @@ export default function WhatsAppLeadsPage() {
           </button>
         </div>
       </div>
+
+      {/* Mensaje de error si falla guardado */}
+      {crmError && (
+        <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-4 py-3 text-xs font-bold flex items-center justify-between gap-2">
+          <span>⚠️ {crmError}</span>
+          <button type="button" onClick={() => setCrmError(null)} className="text-rose-500 hover:text-rose-800">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* 🔔 Alerta de Seguimientos Pendientes Hoy */}
       {dueTodayLeads.length > 0 && (

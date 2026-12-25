@@ -181,11 +181,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: updateErr.message }, { status: 500 });
     }
   } else {
+    const rowId = `crm_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const { error: insertErr } = await adminClient.from('site_visits').insert({
+      id: rowId,
       session_id: sessionKey,
       page: pagePayload,
       referrer: record.source,
       device: 'CRM Seguimiento',
+      ip: '127.0.0.1',
       country: 'Panamá',
       province: 'Panamá',
       district: 'CRM',
