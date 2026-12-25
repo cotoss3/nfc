@@ -303,10 +303,14 @@ export async function GET(req: Request) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
 
+    const cleanSteps = (data || []).filter(
+      (row) => !String(row.session_id || '').startsWith('revt_crm_')
+    );
+
     return NextResponse.json({
       success: true,
       ref: normalized,
-      steps: data || [],
+      steps: cleanSteps,
     });
   }
 
